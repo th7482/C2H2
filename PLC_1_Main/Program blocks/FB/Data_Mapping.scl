@@ -1,0 +1,915 @@
+﻿FUNCTION_BLOCK "Data_Mapping"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR 
+      wait_1s_On { S7_SetPoint := 'True'} : Bool;
+      wait_03s_On { S7_SetPoint := 'True'} : Bool;
+      "wait 03_7" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 03_6" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 03_5" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 03_4" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 03_3" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 03_2" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 03_1" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 1" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 03" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 05" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      wait_05s_On { S7_SetPoint := 'True'} : Bool;
+   END_VAR
+
+   VAR_TEMP 
+      temp : Int;
+      temp2 : Int;
+   END_VAR
+
+
+BEGIN
+	#"wait 1".TON(IN := #wait_1s_On,
+	              PT := T#0.8S);
+	
+	
+	
+	
+	IF "Data_ModBusData"."MB[751].12_HMI_Test_Comm_Button" = FALSE
+	THEN
+	    "Data_ModBusData"."MB[532]_L_MODE_STATUS" := "Data_MODE".LEFT.MODE.STATUS;
+	    "Data_ModBusData"."MB[533]_R_MODE_STATUS" := "Data_MODE".RIGHT.MODE.STATUS;
+	    
+	    "Data_Netmap".Data[20] := "Data_ModBusData"."MB[532]_L_MODE_STATUS";
+	    "Data_Netmap".Data[21] := "Data_ModBusData"."MB[533]_R_MODE_STATUS";
+	    
+	    "Data_ModBusData"."MB[1334]_Mode_Test_L" := "Data_ModBusData"."MB[532]_L_MODE_STATUS";
+	    "Data_ModBusData"."MB[1335]_Mode_Test_R" := "Data_ModBusData"."MB[533]_R_MODE_STATUS";
+	    
+	ELSE
+	    "Data_ModBusData"."MB[532]_L_MODE_STATUS" := "Data_Netmap".Data[20];
+	    "Data_ModBusData"."MB[533]_R_MODE_STATUS" := "Data_Netmap".Data[21];
+	END_IF;
+	
+	REGION Barcode
+	  //L /R Enable
+	    "Data_Barcode".Common.HMI."Barcode L ENABLE" := "Data_ModBusData"."MB[778].12_Barcode_L_Enable";
+	    "Data_Barcode".Common.HMI."Barcode R ENABLE" := "Data_ModBusData"."MB[778].13_Barcode_R_Enable";
+	    //Keyin Start pos & Stop POS
+	    "Data_Barcode".Common."Start Position Override" := "Data_ModBusData"."MB[1037]_Barcode_Start_Pos1";
+	    "Data_Barcode".Common."End Position Override" := "Data_ModBusData"."MB[1039]_Barcode_Stop_Pos";
+	    
+	    "Data_ModBusData"."MB[780].8_Scale_L1_Barcode_Verify_Pop" := "Data_Barcode".Common.HMI.Show_Verify_L;
+	    "Data_ModBusData"."MB[780].9_Scale_R1_Barcode_Verify_Pop" := "Data_Barcode".Common.HMI.Show_Verify_R;
+	    "Data_Barcode".Common.HMI.Confirm_Verify_L := "Data_ModBusData"."MB[780].10_Scale_L1_Barcode_Verify_Confirm";
+	    "Data_Barcode".Common.HMI.Confirm_Verify_R := "Data_ModBusData"."MB[780].11_Scale_R1_Barcode_Verify_Confirm";
+	    "Data_ModBusData"."MB[780].12_Scale_L1_Barcode_NG" := "Data_Barcode".Common.Barcode_check_NG_L;
+	    "Data_ModBusData"."MB[780].13_Scale_R1_Barcode_NG" := "Data_Barcode".Common.Barcode_check_NG_R;
+	    
+	    REGION exp
+	        // Statement section REGION
+	        "Data_System time".Left1_Enable := "Data_ModBusData"."MB[753].8_Date_EXP_L1_Enable";
+	        "Data_System time".Left2_Enable := "Data_ModBusData"."MB[753].9_Date_EXP_L2_Enable";
+	        "Data_System time".Right1_Enable := "Data_ModBusData"."MB[753].10_Date_EXP_R1_Enable";
+	        "Data_System time".Right2_Enable := "Data_ModBusData"."MB[753].11_Date_EXP_R2_Enable";
+	        
+	        "Data_System time".Left1_Confirm := "Data_ModBusData"."MB[753].12_Date_EXP_L1_Confirm";
+	        "Data_System time".Right1_Confirm := "Data_ModBusData"."MB[753].14_Date_EXP_R1_Confirm";
+	        "Data_System time".Left2_Confirm := "Data_ModBusData"."MB[753].13_Date_EXP_L2_Confirm";
+	        "Data_System time".Right2_Confirm := "Data_ModBusData"."MB[753].15_Date_EXP_R2_Confirm";
+	        
+	        "Data_ModBusData"."MB[753].0_Date_EXP_Page_Show_L" := "Data_System time".HMI_EXP_Page_Show_L;
+	        "Data_ModBusData"."MB[753].1_Date_EXP_Page_Show_R" := "Data_System time".HMI_EXP_Page_Show_R;
+	        
+	        "Data_System time"."L1_EXP Date_1"[0] := "Data_ModBusData"."MB[1043]_L1_EXP Date_1_Year";
+	        "Data_System time"."L1_EXP Date_1"[1] := "Data_ModBusData"."MB[1044]_L1_EXP Date_1_Month";
+	        "Data_System time"."L1_EXP Date_1"[2] := "Data_ModBusData"."MB[1045]_L1_EXP Date_1_Date";
+	        
+	        "Data_System time"."L1_EXP Date_2"[0] := "Data_ModBusData"."MB[1046]_L1_EXP Date_2_Year";
+	        "Data_System time"."L1_EXP Date_2"[1] := "Data_ModBusData"."MB[1047]_L1_EXP Date_2_Month";
+	        "Data_System time"."L1_EXP Date_2"[2] := "Data_ModBusData"."MB[1048]_L1_EXP Date_2_Date";
+	        
+	        "Data_System time"."R1_EXP Date_1"[0] := "Data_ModBusData"."MB[1049]_R1_EXP Date_1_Year";
+	        "Data_System time"."R1_EXP Date_1"[1] := "Data_ModBusData"."MB[1050]_R1_EXP Date_1_Month";
+	        "Data_System time"."R1_EXP Date_1"[2] := "Data_ModBusData"."MB[1051]_R1_EXP Date_1_Date";
+	        
+	        "Data_System time"."R1_EXP Date_2"[0] := "Data_ModBusData"."MB[1052]_R1_EXP Date_2_Year";
+	        "Data_System time"."R1_EXP Date_2"[1] := "Data_ModBusData"."MB[1053]_R1_EXP Date_2_Month";
+	        "Data_System time"."R1_EXP Date_2"[2] := "Data_ModBusData"."MB[1054]_R1_EXP Date_2_Date";
+	        
+	        
+	        
+	    END_REGION
+	    
+	    "Data_System time"."Current Date"[0] := "Data_ModBusData"."MB[1040]_Current_Date_Year";
+	    "Data_System time"."Current Date"[1] := "Data_ModBusData"."MB[1041]_Current_Date_Month";
+	    "Data_System time"."Current Date"[2] := "Data_ModBusData"."MB[1042]_Current_Date_Date";
+	    
+	    
+	END_REGION
+	
+	REGION Prompt
+	    // Statement section REGION
+	    "Data_ModBusData"."MB[800].1_Prompt_Common_On_L" := "Data_Prompt".Prompt_Common_L.On;
+	    "Data_ModBusData"."MB[800].3_Prompt_Common_On_R" := "Data_Prompt".Prompt_Common_R.On;
+	    
+	    "Data_Prompt".Prompt_Common_L.Comfirm := "Data_ModBusData"."MB[800].0_Prompt_Common_Comfirm_L";
+	    "Data_Prompt".Prompt_Common_R.Comfirm := "Data_ModBusData"."MB[800].2_Prompt_Common_Comfirm_R";
+	    
+	    
+	    
+	    
+	    IF "Data_ModBusData"."MB[800].0_Prompt_Common_Comfirm_L"
+	    THEN
+	        #wait_05s_On := TRUE;
+	        IF #"wait 05".Q
+	        THEN
+	            #wait_05s_On := FALSE;
+	            "Data_ModBusData"."MB[800].0_Prompt_Common_Comfirm_L" := FALSE;
+	        END_IF;
+	    END_IF;
+	    
+	    IF "Data_ModBusData"."MB[800].2_Prompt_Common_Comfirm_R"
+	    THEN
+	        #wait_05s_On := TRUE;
+	        IF #"wait 05".Q
+	        THEN
+	            #wait_05s_On := FALSE;
+	            "Data_ModBusData"."MB[800].2_Prompt_Common_Comfirm_R" := FALSE;
+	        END_IF;
+	    END_IF;
+	    
+	END_REGION
+	
+	
+	
+	REGION Test Bypass DI
+	  //Test Bypass
+	
+	    
+	    
+	END_REGION
+	
+	REGION option code
+	    // Statement section REGION
+	    // 
+	    
+	    
+	    "Data_Option_Code"."OP[1]_ProcessPurifier" := "Data_ModBusData"."MB[762].8_OP[1]_ProcessPurifier";
+	    "Data_Option_Code"."OP[2]_Shutboy" := "Data_ModBusData"."MB[762].9_OP[2]_Shutboy";
+	    "Data_Option_Code"."OP[3]_Cylinder Flag" := "Data_ModBusData"."MB[762].10_OP[3]_Cylinder_Flag";
+	    "Data_Option_Code"."OP[4]_Extra_Purge" := "Data_ModBusData"."MB[762].11_OP[4]_Extra_Purge";
+	    "Data_Option_Code"."OP[5]_AXO System" := "Data_ModBusData"."MB[762].12_OP[5]_AXO_System";
+	    "Data_Option_Code"."OP[6]_TricklePurge" := "Data_ModBusData"."MB[762].13_OP[6]_TricklePurge";
+	    "Data_Option_Code"."OP[7]_Left Scale" := "Data_ModBusData"."MB[762].14_OP[7]_Left_Scale";
+	    "Data_Option_Code"."OP[8]_Right Scale" := "Data_ModBusData"."MB[762].15_OP[8]_Right_Scale";
+	    "Data_Option_Code"."OP[9]_HPLeakPanel" := "Data_ModBusData"."MB[762].0_OP[9]_HPLeakPanel";
+	    "Data_Option_Code"."OP[10]_Valve1" := "Data_ModBusData"."MB[762].1_OP[10]_Valve1";
+	    "Data_Option_Code"."OP[11]_Valve44" := "Data_ModBusData"."MB[762].2_OP[11]_Valve44";
+	    "Data_Option_Code"."OP[12]_valve10" := "Data_ModBusData"."MB[762].3_OP[12]_valve10";
+	    "Data_Option_Code"."OP[13]_Valve11" := "Data_ModBusData"."MB[762].4_OP[13]_Valve11";
+	    "Data_Option_Code"."OP[14]_HPLeakMV4" := "Data_ModBusData"."MB[762].5_OP[14]_HPLeakMV4";
+	    "Data_Option_Code"."OP[15]_Vent Switch" := "Data_ModBusData"."MB[762].6_OP[15]_Vent_Switch";
+	    "Data_Option_Code"."OP[16]_DualEnclosure" := "Data_ModBusData"."MB[762].7_OP[16]_DualEnclosure";
+	    "Data_Option_Code"."OP[17]_DualVenturi" := "Data_ModBusData"."MB[763].8_OP[17]_DualVenturi";
+	    "Data_Option_Code"."OP[18]_UVIR" := "Data_ModBusData"."MB[763].9_OP[18]_UVIR";
+	    "Data_Option_Code"."OP[19]_TemperatureSwitch" := "Data_ModBusData"."MB[763].10_OP[19]_TemperatureSwitch";
+	    "Data_Option_Code"."OP[20]_Manual Valve 22" := "Data_ModBusData"."MB[763].11_OP[20]_Manual_Valve_22";
+	    "Data_Option_Code"."OP[21]_PT-3" := "Data_ModBusData"."MB[763].12_OP[21]_PT_3";
+	    "Data_Option_Code"."OP[22]_Exhaust" := "Data_ModBusData"."MB[763].13_OP[22]_Exhaust";
+	    "Data_Option_Code"."OP[23]_PT-8" := "Data_ModBusData"."MB[763].14_OP[23]_PT_8";
+	    "Data_Option_Code"."OP[24]_Manual Valve 9" := "Data_ModBusData"."MB[763].15_OP[24]_Manual_Valve_9";
+	    "Data_Option_Code"."OP[25]_Process Regulator" := "Data_ModBusData"."MB[763].0_OP[25]_Process_Regulator";
+	    "Data_Option_Code"."OP[26]_MV22 UpStream PT5" := "Data_ModBusData"."MB[763].1_OP[26]_MV22_UpStream_PT5";
+	    "Data_Option_Code"."OP[27]_AirOpCylinderValve" := "Data_ModBusData"."MB[763].2_OP[27]_AirOpCylinderValve";
+	    "Data_Option_Code"."OP[28]_V5Lock" := "Data_ModBusData"."MB[763].3_OP[28]_V5Lock";
+	    "Data_Option_Code"."OP[29]_LL Flt Alarm" := "Data_ModBusData"."MB[763].4_OP[29]_LL_Flt_Alarm";
+	    "Data_Option_Code"."OP[30]_MV-29" := "Data_ModBusData"."MB[763].5_OP[30]_MV_29";
+	    "Data_Option_Code"."OP[31]_HeatTrace" := "Data_ModBusData"."MB[763].6_OP[31]_Prompt";
+	    "Data_Option_Code"."OP[32]_Conditioning Step" := "Data_ModBusData"."MB[763].7_OP[32]_Conditioning_Step";
+	    "Data_Option_Code"."OP[33]_Ex. Flow Sw. (LP)" := "Data_ModBusData"."MB[764].8_OP[33]_Ex_Flow_Sw__LP";
+	    "Data_Option_Code"."OP[34]_PT5" := "Data_ModBusData"."MB[764].9_OP[34]_PT5";
+	    "Data_Option_Code"."OP[35]_PT-4" := "Data_ModBusData"."MB[764].10_OP[35]_PT_4";
+	    "Data_Option_Code"."OP[36]_Man Valve 9 Config" := "Data_ModBusData"."MB[764].11_OP[36]_Man_Valve_9_Config";
+	    "Data_Option_Code"."OP[37]_Gas Unav. Relay" := "Data_ModBusData"."MB[764].12_OP[37]_Gas_Unav_Relay";
+	    "Data_Option_Code"."OP[38]_MV9 Prompt in Proc" := "Data_ModBusData"."MB[764].13_OP[38]_MV9_Prompt_in_Proc" :=1; //always true
+	    "Data_Option_Code"."OP[39]_PT1_Delay_Det" := "Data_ModBusData"."MB[764].14_OP[39]_PT1_Delay_Det";
+	    "Data_Option_Code"."OP[40]_V3 Remote" := "Data_ModBusData"."MB[764].15_OP[40]_V3_Remote";
+	    "Data_Option_Code"."OP[41]_Redundant PS" := "Data_ModBusData"."MB[764].0_OP[41]_Redundant_PS";
+	    "Data_Option_Code"."OP[42]_V4_1" := "Data_ModBusData"."MB[764].1_OP[42]_V4_1";
+	    "Data_Option_Code"."OP[43]_Node" := "Data_ModBusData"."MB[764].2_OP[43]_Dual_JKT_LK_SW";
+	    "Data_Option_Code"."OP[44]_PT-9" := "Data_ModBusData"."MB[764].3_OP[44]_PT_9";
+	    "Data_Option_Code"."OP[45]_X-Logix" := "Data_ModBusData"."MB[764].4_OP[45]_X-Logix";
+	    "Data_Option_Code"."OP[46]_Flow_Purge" := "Data_ModBusData"."MB[764].5_OP[46]_Flow_Purge";
+	    "Data_Option_Code"."OP[47]_Active Control" := "Data_ModBusData"."MB[764].6_OP[47]_Active_Control";
+	    "Data_Option_Code"."OP[48]_InletHeater" := "Data_ModBusData"."MB[764].7_OP[48]_InletHeater";
+	    "Data_Option_Code"."OP[49]_PT_Calibration" := "Data_ModBusData"."MB[765].8_OP[49]_PT_Calibration";
+	    "Data_Option_Code"."OP[50]_SHI4" := "Data_ModBusData"."MB[765].9_OP[50]_SHI4";
+	    "Data_Option_Code"."OP[51]_ARS" := "Data_ModBusData"."MB[765].10_OP[51]_ARS";
+	    "Data_Option_Code"."OP[52]_SmokeDet" := "Data_ModBusData"."MB[765].11_OP[52]_SmokeDet";
+	    "Data_Option_Code"."OP[53]_ABS" := "Data_ModBusData"."MB[765].12_OP[53]_ABS";
+	    "Data_Option_Code"."OP[54]_Barcode_Verify" := "Data_ModBusData"."MB[765].13_OP[54]_Barcode_Verify";
+	    "Data_Option_Code"."OP[55] Valve Color" := "Data_ModBusData"."MB[765].14_OP[55]_Valve_Color";
+	    "Data_Option_Code"."OP[56]Pressure Unit 1" := "Data_ModBusData"."MB[765].15_OP[56]_Pressure_Unit_1";
+	    "Data_Option_Code"."OP[57]Pressure Unit 2" := "Data_ModBusData"."MB[765].0_OP[57]_Pressure_Unit_2";
+	    "Data_Option_Code"."OP[58]Weight Unit" := "Data_ModBusData"."MB[765].1_OP[58]_Weight_Unit";
+	    "Data_Option_Code"."OP[59]PT10" := "Data_ModBusData"."MB[765].2_OP[59]_PT10";
+	    "Data_Option_Code"."OP[60]PT11" := "Data_ModBusData"."MB[765].3_OP[60]_PT11";
+	    "Data_Option_Code"."OP[61]CYL_2X2" := "Data_ModBusData"."MB[765].4_OP[61]_2X2_SCALE";
+	    "Data_Option_Code"."OP[62]3CYL" := "Data_ModBusData"."MB[765].5_OP[62]_3CYL";
+	    "Data_Option_Code"."OP[63]CYL_3X3" := "Data_ModBusData"."MB[765].6_OP[63]_3X3";
+	    "Data_Option_Code"."OP[64]CYL_4X4" := "Data_ModBusData"."MB[765].7_OP[64]_4X4";
+	    
+	    "Data_Option_Code"."OP[65]Source_Heater_DI" := "Data_ModBusData"."MB[942].8_OP[65]_Source_Heater_DI";
+	    "Data_Option_Code"."OP[66]I_Valve" := "Data_ModBusData"."MB[942].9_OP[66]_I_Valve";
+	    "Data_Option_Code"."OP[67]IM_Valve" := "Data_ModBusData"."MB[942].10_OP[67]_IM_Valve";
+	    "Data_Option_Code"."OP[68]Door_Open" := "Data_ModBusData"."MB[942].11_OP[68]_Door_Open";
+	    
+	    "Data_Option_Code"."OP[69]V24" := "Data_ModBusData"."MB[942].12_OP[69]_V24";
+	    
+	    "Data_Option_Code"."OP[70]V29" := "Data_ModBusData"."MB[942].13_OP[70]_V29";
+	    "Data_Option_Code"."OP[71]V29-1" := "Data_ModBusData"."MB[942].14_OP[71]_V29-1";
+	    "Data_Option_Code"."OP[72]V29-2" := "Data_ModBusData"."MB[942].15_OP[72]_V29-2";
+	    "Data_Option_Code"."OP[73]V29-3" := "Data_ModBusData"."MB[942].0_OP[73]_V29-3";
+	    
+	    
+	    "Data_Option_Code"."OP[74]C2H2" := "Data_ModBusData"."MB[942].1_OP[74]_C2H2";
+	    
+	    
+	END_REGION
+	
+	
+	
+	
+	
+	REGION IntFlag Map
+	    // Statement section REGION
+	    // 
+	    REGION IO ERROR
+	        // Statement section REGION
+	        "Data_Error data"."IO Error TEST_bypass" := "Data_ModBusData"."MB[786].0_IO_ERROR_BYPASS";
+	    END_REGION
+	    
+	    //Status ENERGIZE / DeENERGIZE
+	    "Data_ModBusData"."MB[997].8_Flag1_PurgeComltL_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[1]_PurgeComplete_L".Trigger;
+	    "Data_ModBusData"."MB[997].9_Flag2_PurgeComltR_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[2]_PurgeComplete_R".Trigger;
+	    "Data_ModBusData"."MB[997].10_Flag3_VENT_L_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[3]_VENT_UNAVAILABLE_L".Trigger;
+	    "Data_ModBusData"."MB[997].11_Flag4_VENT_R_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[4]_VENT_UNAVAILABLE_R".Trigger;
+	    "Data_ModBusData"."MB[997].12_Flag7_ACT_REQ_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED".Trigger;
+	    "Data_ModBusData"."MB[997].13_Flag8_UVIR1AlL_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[8]_UVIR1AlarmFlag_L".Trigger;
+	    "Data_ModBusData"."MB[997].14_Flag9_UVIR2AlR_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[9]_UVIR2AlarmFlag_R".Trigger;
+	    "Data_ModBusData"."MB[997].15_Flag10_UvirFlm_L_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[10]_UVIR_FLAME_VERFY_L".Trigger;
+	    "Data_ModBusData"."MB[997].0_Flag11_UvirFlm_R_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[11]_UVIR_FLAME_VERFY_R".Trigger;
+	    "Data_ModBusData"."MB[997].1_Flag16_HiTemp_L_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[16]_HIGH_TEMPERATURE".Trigger;
+	    "Data_ModBusData"."MB[997].2_Flag17_HiTemp_R_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[17]_HIGH_TEMPERATURE_R".Trigger;
+	    "Data_ModBusData"."MB[997].3_Flag22_LoVac_PT2_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[22]_LOW_VACUUM_PT2_L".Trigger;
+	    "Data_ModBusData"."MB[997].4_Flag23_LoPres_PT2_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[23]_LOW_PRG_PRESS_PT2_L".Trigger;
+	    "Data_ModBusData"."MB[997].5_Flag24_V3NoAct_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[24]_V3_NOT_ACTUATING_L".Trigger;
+	    "Data_ModBusData"."MB[997].6_Flag25_LoVac_PT1_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[25]_LOW_VACUUM_PT1_L".Trigger;
+	    "Data_ModBusData"."MB[997].7_Flag26_PrcBGNL_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[26]_PrcBckgrndL".Trigger;
+	    "Data_ModBusData"."MB[998].8_Flag28_PrcBGNR_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[28]_PrcBckgrndR".Trigger;
+	    "Data_ModBusData"."MB[998].9_Flag30_Cond_L_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[30]_Cond_L".Trigger;
+	    "Data_ModBusData"."MB[998].10_Flag31_Cond_R_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[31]_Cond_R".Trigger;
+	 
+	    "Data_ModBusData"."MB[998].13_Flag56_Ready_XverL_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[56]_Ready_to_Xver_L".Trigger;
+	    "Data_ModBusData"."MB[998].14_Flag57_Ready_XverR_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[57]_Ready_to_Xver_R".Trigger;
+	   
+	    "Data_ModBusData"."MB[998].1_Flag60_CrossInit_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[60]_CrossoverInitiated".Trigger;
+	    "Data_ModBusData"."MB[998].2_Flag65_LoVac_PT2R_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[69]_LOW_VACUUM_PT2_R".Trigger;
+	    "Data_ModBusData"."MB[998].3_Flag66_LoPres_PT2R_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[66]_LOW_PRG_PRESS_PT2_R".Trigger;
+	    "Data_ModBusData"."MB[998].4_Flag67_V3NoAct_R_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[67]_V3_NOT_ACTUATING_R".Trigger;
+	    "Data_ModBusData"."MB[998].5_Flag68_LoVac_PT1R_Sts" := "Data_Internal_Flag_and_Alarm"."Flag[68]_LOW_VACUUM_PT1_R".Trigger;
+	    
+	    //Delay time
+	    
+	    "Data_Internal_Flag_and_Alarm"."Flag[3]_VENT_UNAVAILABLE_L"."Delay Time" := "Data_ModBusData"."MB[726]_Flag3_VENT_L_Dely";
+	    "Data_Internal_Flag_and_Alarm"."Flag[4]_VENT_UNAVAILABLE_R"."Delay Time" := "Data_ModBusData"."MB[727]_Flag4_VENT_R_Dely";
+	    "Data_Internal_Flag_and_Alarm"."Flag[8]_UVIR1AlarmFlag_L"."Delay Time" := "Data_ModBusData"."MB[729]_Flag8_UVIR1AlL_Dely";
+	    "Data_Internal_Flag_and_Alarm"."Flag[9]_UVIR2AlarmFlag_R"."Delay Time" := "Data_ModBusData"."MB[730]_Flag9_UVIR2AlR_Dely";
+	    "Data_Internal_Flag_and_Alarm"."Flag[10]_UVIR_FLAME_VERFY_L"."Delay Time" := "Data_ModBusData"."MB[731]_Flag10_UvirFlm_L_Dely";
+	    "Data_Internal_Flag_and_Alarm"."Flag[11]_UVIR_FLAME_VERFY_R"."Delay Time" := "Data_ModBusData"."MB[732]_Flag11_UvirFlm_R_Dely";
+	    "Data_Internal_Flag_and_Alarm"."Flag[16]_HIGH_TEMPERATURE"."Delay Time" := "Data_ModBusData"."MB[733]_Flag16_HiTemp_L_Dely";
+	    "Data_Internal_Flag_and_Alarm"."Flag[17]_HIGH_TEMPERATURE_R"."Delay Time" := "Data_ModBusData"."MB[734]_Flag17_HiTemp_R_Dely";
+	    "Data_Internal_Flag_and_Alarm"."Flag[25]_LOW_VACUUM_PT1_L"."Delay Time" := "Data_ModBusData"."MB[738]_Flag25_LoVac_PT1_Dely";
+	    "Data_Internal_Flag_and_Alarm"."Flag[26]_PrcBckgrndL"."Delay Time" := "Data_ModBusData"."MB[739]_Flag26_PrcBGNL_Dely";
+	    "Data_Internal_Flag_and_Alarm"."Flag[28]_PrcBckgrndR"."Delay Time" := "Data_ModBusData"."MB[740]_Flag28_PrcBGNR_Dely";
+	    
+	    "Data_Internal_Flag_and_Alarm"."Flag[68]_LOW_VACUUM_PT1_R"."Delay Time" := "Data_ModBusData"."MB[750]_Flag68_LoVac_PT1R_Dely";
+	    
+	    "Data_Internal_Flag_and_Alarm"."Flag[54]_LOW_VAC_PT11_L"."Delay Time" := "Data_ModBusData"."MB[1245]_Flag_54_DelayTime";
+	    "Data_Internal_Flag_and_Alarm"."Flag[55]_LOW_VAC_PT11_R"."Delay Time" := "Data_ModBusData"."MB[1246]_Flag_55_DelayTime";
+	    
+	END_REGION
+	
+	REGION AI OverLoad Error
+	    // Statement section REGION
+	    
+	    "Data_ModBusData"."MB[784].0_PT1_L_ERROR" := "Data_Analog_Data".AI1_PT1_L.Error;
+	    "Data_ModBusData"."MB[784].1_PT2_L_ERROR" := "Data_Analog_Data".AI2_PT2_L.Error;
+	    
+	    IF "Data_Option_Code"."OP[7]_Left Scale"
+	    THEN
+	        "Data_ModBusData"."MB[784].2_SCALE_L_ERROR" := "Data_Analog_Data".AI3_SCALE_L.Error;
+	    END_IF;
+	    IF "Data_Option_Code"."OP[34]_PT5"
+	    THEN
+	        "Data_ModBusData"."MB[784].3_PT5_L_ERROR" := "Data_Analog_Data".AI4_PT5_L.Error;
+	        IF "Data_Option_Code"."OP[17]_DualVenturi"
+	        THEN
+	            "Data_ModBusData"."MB[785].10_PT5_R_ERROR" := "Data_Analog_Data".AI11_PT5_R.Error;
+	        END_IF;
+	    END_IF;
+	    
+	    "Data_ModBusData"."MB[784].4_PT1_R_ERROR" := "Data_Analog_Data".AI5_PT1_R.Error;
+	    "Data_ModBusData"."MB[784].5_PT2_R_ERROR" := "Data_Analog_Data".AI6_PT2_R.Error;
+	    
+	    IF "Data_Option_Code"."OP[8]_Right Scale"
+	    THEN
+	        "Data_ModBusData"."MB[784].6_SCALE_R_ERROR" := "Data_Analog_Data".AI7_SCALE_R.Error;
+	    END_IF;
+	    
+	    IF "Data_Option_Code"."OP[23]_PT-8"
+	    THEN
+	        "Data_ModBusData"."MB[784].7_PT8_ERROR" := "Data_Analog_Data".AI8_PT8.Error;
+	    END_IF;
+	    IF "Data_Option_Code"."OP[21]_PT-3"
+	    THEN
+	        "Data_ModBusData"."MB[785].8_PT3_ERROR" := "Data_Analog_Data".AI9_PT3.Error;
+	    END_IF;
+	    IF "Data_Option_Code"."OP[35]_PT-4"
+	    THEN
+	        "Data_ModBusData"."MB[785].9_PT4_ERROR" := "Data_Analog_Data".AI10_PT4.Error;
+	    END_IF;
+	    
+	    
+	    
+	    IF "Data_Option_Code"."OP[44]_PT-9"
+	    THEN
+	        "Data_ModBusData"."MB[785].11_PT9_ERROR" := "Data_Analog_Data".AI12_PT9.Error;
+	    END_IF;
+	    
+	    IF "Data_Option_Code"."OP[59]PT10"
+	    THEN
+	        "Data_ModBusData"."MB[785].14_PT10_L_ERROR" := "Data_Analog_Data".AI20_PT10_L.Error;
+	        "Data_ModBusData"."MB[785].15_PT10_R_ERROR" := "Data_Analog_Data".AI21_PT10_R.Error;
+	    END_IF;
+	    
+	    IF "Data_Option_Code"."OP[60]PT11"
+	    THEN
+	        "Data_ModBusData"."MB[785].12_PT11_L_ERROR" := "Data_Analog_Data".AI13_PT11_L.Error;
+	        "Data_ModBusData"."MB[785].13_PT11_R_ERROR" := "Data_Analog_Data".AI14_PT11_R.Error;
+	    END_IF;
+	    
+	    
+	END_REGION
+	
+	
+	
+	REGION Prem L
+	    // Statement section REGION
+	    "Data_ModBusData"."MB[768].0_L_Prem_Proc_Gas" := "Data_MODE".LEFT.Prem.PROC_GAS;
+	    "Data_ModBusData"."MB[768].1_L_Prem_Pre_Purge" := "Data_MODE".LEFT.Prem.Pre_Purge;
+	    "Data_ModBusData"."MB[768].2_L_Prem_Change_Cyl" := "Data_MODE".LEFT.Prem.Change_Cyl;
+	    "Data_ModBusData"."MB[768].3_L_Prem_Post_Purge" := "Data_MODE".LEFT.Prem.Post_Purge;
+	    "Data_ModBusData"."MB[768].4_L_Prem_Rough_Line" := "Data_MODE".LEFT.Prem.Rough_Line;
+	    "Data_ModBusData"."MB[768].5_L_Prem_Panel_Purge" := "Data_MODE".LEFT.Prem.Panel_Purge;
+	    "Data_ModBusData"."MB[768].6_Manaul_Prem_L" := "Data_MODE".LEFT.Prem.Manaul;
+	    "Data_ModBusData"."MB[775].0_Valve_Prem_Manaul_L" := "Data_Valve_Out".HMIl_Val_Prem.Manual_Prem_L;
+	    
+	    "Data_ModBusData"."MB[775].4_V3L_Lock" := "Data_Valve_Out".V3_L.Manual.Lock;
+	    "Data_ModBusData"."MB[776].8_V4L_Lock" := "Data_Valve_Out".V4_L.Manual.Lock;
+	    "Data_ModBusData"."MB[776].10_V5L_Lock" := "Data_Valve_Out".V5_L.Manual.Lock;
+	    
+	    "Data_ModBusData"."MB[775].6_V10HP_Lock" := "Data_Valve_Out".V10HP.Manual.Lock;
+	    "Data_ModBusData"."MB[775].7_V11_LP_Lock" := "Data_Valve_Out".V11_LP.Manual.Lock;
+	    
+	    "Data_ModBusData"."MB[780].14_V10HP_Lock_Auto" := "Data_Valve_Out".V10HP.Auto.Lock;
+	    "Data_ModBusData"."MB[780].15_V11_LP_Lock_Auto" := "Data_Valve_Out".V11_LP.Auto.Lock;
+	    
+	    "Data_ModBusData"."MB[776].12_V7L_Lock" := "Data_Valve_Out".V7_L.Manual.Lock;
+	    
+	    
+	END_REGION
+	
+	REGION  Prem R
+	    // Statement section REGION
+	    "Data_ModBusData"."MB[769].0_R_Prem_Proc_Gas" := "Data_MODE".RIGHT.Prem.PROC_GAS;
+	    "Data_ModBusData"."MB[769].1_R_Prem_Pre_Purge" := "Data_MODE".RIGHT.Prem.Pre_Purge;
+	    "Data_ModBusData"."MB[769].2_R_Prem_Change_Cyl" := "Data_MODE".RIGHT.Prem.Change_Cyl;
+	    "Data_ModBusData"."MB[769].3_R_Prem_Post_Purge" := "Data_MODE".RIGHT.Prem.Post_Purge;
+	    "Data_ModBusData"."MB[769].4_R_Prem_Rough_Line" := "Data_MODE".RIGHT.Prem.Rough_Line;
+	    "Data_ModBusData"."MB[769].5_R_Prem_Panel_Purge" := "Data_MODE".RIGHT.Prem.Panel_Purge;
+	    "Data_ModBusData"."MB[769].6_Manaul_Prem_R" := "Data_MODE".RIGHT.Prem.Manaul;
+	    "Data_ModBusData"."MB[775].1_Valve_Prem_Manaul_R" := "Data_Valve_Out".HMIl_Val_Prem.Manual_Prem_R;
+	    
+	    "Data_ModBusData"."MB[775].5_V3R_Lock" := "Data_Valve_Out".V3_R.Manual.Lock;
+	    "Data_ModBusData"."MB[776].9_V4R_Lock" := "Data_Valve_Out".V4_R.Manual.Lock;
+	    "Data_ModBusData"."MB[776].11_V5R_Lock" := "Data_Valve_Out".V5_R.Manual.Lock;
+	    "Data_ModBusData"."MB[776].13_V7R_Lock" := "Data_Valve_Out".V7_R.Manual.Lock;
+	    
+	    
+	END_REGION
+	#"wait 05".TON(IN := #wait_05s_On,
+	               PT := T#1S);
+	
+	
+	REGION Pre-Heater Timer Setting
+	    // Statement section REGION
+	    
+	    "Data_MODBUS_PID"."Pre-Heater Time".Duration_Set := "Data_ModBusData"."MB[1388]_Pre_Heater_TIME_SET";
+	    
+	END_REGION
+	
+	
+	REGION Cycles & Leak Test Setting
+	    // Statement section REGION
+	    
+	    "Data_SEQ".CYL_Leak_Test_L.Delta := "Data_ModBusData"."MB[500]_CYL_Leak_Test_Delta";
+	    "Data_SEQ".CYL_Leak_Test_R.Delta := "Data_ModBusData"."MB[500]_CYL_Leak_Test_Delta";
+	    "Data_SEQ".CYL_Leak_Test_L.Duration_Set := "Data_ModBusData"."MB[502]_CYL_Leak_Test_Duration_Set";
+	    "Data_SEQ".CYL_Leak_Test_R.Duration_Set := "Data_ModBusData"."MB[502]_CYL_Leak_Test_Duration_Set";
+	    
+	    "Data_SEQ".DECAY_Leak_Test_L.Delta := "Data_ModBusData"."MB[503]_DECAY_Leak_Test_Delta";
+	    "Data_SEQ".DECAY_Leak_Test_R.Delta := "Data_ModBusData"."MB[503]_DECAY_Leak_Test_Delta";
+	    "Data_SEQ".DECAY_Leak_Test_L.Duration_Set := "Data_ModBusData"."MB[505]_DECAY_Leak_Test_Duration_Set";
+	    "Data_SEQ".DECAY_Leak_Test_R.Duration_Set := "Data_ModBusData"."MB[505]_DECAY_Leak_Test_Duration_Set";
+	    
+	    
+	    "Data_SEQ".DECAY_Leak_Test_PT11L.Delta := "Data_SEQ".DECAY_Leak_Test_L.Delta;
+	    "Data_SEQ".DECAY_Leak_Test_PT11L.Duration_Set := "Data_SEQ".DECAY_Leak_Test_L.Duration_Set;
+	    
+	    "Data_SEQ".DECAY_Leak_Test_PT11R.Delta := "Data_SEQ".DECAY_Leak_Test_R.Delta;
+	    "Data_SEQ".DECAY_Leak_Test_PT11R.Duration_Set := "Data_SEQ".DECAY_Leak_Test_R.Duration_Set;
+	    
+	    
+	    
+	    "Data_SEQ".V3_Leak_Test_L.Delta := "Data_ModBusData"."MB[506]_V3_Leak_Test_Delta";
+	    "Data_SEQ".V3_Leak_Test_R.Delta := "Data_ModBusData"."MB[506]_V3_Leak_Test_Delta";
+	    "Data_SEQ".V3_Leak_Test_L.Duration_Set := "Data_ModBusData"."MB[508]_V3_Leak_Test_Duration_Set";
+	    "Data_SEQ".V3_Leak_Test_R.Duration_Set := "Data_ModBusData"."MB[508]_V3_Leak_Test_Duration_Set";
+	    
+	    "Data_SEQ".HP_Leak_Test_L.Delta := "Data_ModBusData"."MB[509]_HP_Leak_Test_Delta";
+	    "Data_SEQ".HP_Leak_Test_R.Delta := "Data_ModBusData"."MB[509]_HP_Leak_Test_Delta";
+	    "Data_SEQ".HP_Leak_Test_L.Duration_Set := "Data_ModBusData"."MB[511]_HP_Leak_Test_Duration_Set";
+	    "Data_SEQ".HP_Leak_Test_R.Duration_Set := "Data_ModBusData"."MB[511]_HP_Leak_Test_Duration_Set";
+	    
+	    "Data_SEQ".Stable_Leak_Test_L.Delta := "Data_ModBusData"."MB[1261]_Stable_Leak_Test_Delta";
+	    "Data_SEQ".Stable_Leak_Test_R.Delta := "Data_ModBusData"."MB[1261]_Stable_Leak_Test_Delta";
+	    "Data_SEQ".Stable_Leak_Test_L.Duration_Set := "Data_ModBusData"."MB[1263]_Stable_Leak_Test_Duration_Set";
+	    "Data_SEQ".Stable_Leak_Test_R.Duration_Set := "Data_ModBusData"."MB[1263]_Stable_Leak_Test_Duration_Set";
+	    
+	    
+	    
+	    
+	    //SUB_SEQ L
+	    "Data_SEQ".SubCycle_LP_L.Cycles_Set := "Data_ModBusData"."MB[514]_SubCycle_LP_L_Cycles_Set";
+	    "Data_ModBusData"."MB[515]_SubCycle_LP_L_CV" := "Data_SEQ".SubCycle_LP_L.Cycles.CV;
+	    
+	    "Data_SEQ".SubCycle_HP_L.Cycles_Set := "Data_ModBusData"."MB[512]_SubCycle_HP_L_Cycles_Set";
+	    "Data_ModBusData"."MB[513]_SubCycle_HP_L_CV" := "Data_SEQ".SubCycle_HP_L.Cycles.CV;
+	    
+	    
+	    "Data_SEQ".SubCycle_LP_Panel_L.Cycles_Set := "Data_ModBusData"."MB[516]_SubCycle_LP_Panel_L_Cycles_Set";
+	    "Data_ModBusData"."MB[517]_SubCycle_LP_Panel_L_CV" := "Data_SEQ".SubCycle_LP_Panel_L.Cycles.CV;
+	    
+	    
+	    "Data_SEQ".Subcycle_Cond_CyCle_L.Cycles_Set := "Data_ModBusData"."MB[518]_SubCycle_Cond_L_Cycles_Set";
+	    "Data_ModBusData"."MB[519]_SubCycle_Cond_L_CV" := "Data_SEQ".Subcycle_Cond_CyCle_L.Cycles.CV;
+	    
+	    "Data_SEQ".SubCycle_Outboard_L.Cycles_Set := "Data_ModBusData"."MB[1055]_SubCycle_Outboard_L_Cycle_Set";
+	    "Data_ModBusData"."MB[1056]_SubCycle_Outboard_L_CV" := "Data_SEQ".SubCycle_Outboard_L.Cycles.CV;
+	    
+	    "Data_SEQ".SubCycle_Outboard_R.Cycles_Set := "Data_ModBusData"."MB[1057]_SubCycle_Outboard_R_Cycle_Set";
+	    "Data_ModBusData"."MB[1058]_SubCycle_Outboard_R_CV" := "Data_SEQ".SubCycle_Outboard_R.Cycles.CV;
+	    
+	    
+	    "Data_SEQ".SubCycle_Extra_Purge_L.Cycles_Set := "Data_ModBusData"."MB[1320]_SubCycle_EX_Purge_L_Cycles_Set";
+	    "Data_ModBusData"."MB[1321]_SubCycle_EX_Purge_L_Cycles_CV" := "Data_SEQ".SubCycle_Extra_Purge_L.Cycles.CV;
+	    
+	    
+	    //SUB_SEQ R
+	    
+	    "Data_SEQ".SubCycle_LP_R.Cycles_Set := "Data_ModBusData"."MB[522]_SubCycle_LP_R_Cycles_Set";
+	    "Data_ModBusData"."MB[523]_SubCycle_LP_R_CV" := "Data_SEQ".SubCycle_LP_R.Cycles.CV;
+	    
+	    
+	    "Data_SEQ".SubCycle_HP_R.Cycles_Set := "Data_ModBusData"."MB[520]_SubCycle_HP_R_Cycles_Set";
+	    "Data_ModBusData"."MB[521]_SubCycle_HP_R_CV" := "Data_SEQ".SubCycle_HP_R.Cycles.CV;
+	    
+	    "Data_SEQ".SubCycle_LP_Panel_R.Cycles_Set := "Data_ModBusData"."MB[524]_SubCycle_LP_Panel_R_Cycles_Set";
+	    "Data_ModBusData"."MB[525]_SubCycle_LP_Panel_R_CV" := "Data_SEQ".SubCycle_LP_Panel_R.Cycles.CV;
+	    
+	    
+	    "Data_SEQ".Subcycle_Cond_CyCle_R.Cycles_Set := "Data_ModBusData"."MB[526]_SubCycle_Cond_R_Cycles_Set";
+	    "Data_ModBusData"."MB[527]_SubCycle_Cond_R_CV" := "Data_SEQ".Subcycle_Cond_CyCle_R.Cycles.CV;
+	    
+	    
+	    "Data_SEQ".SubCycle_Extra_Purge_R.Cycles_Set := "Data_ModBusData"."MB[1322]_SubCycle_EX_Purge_R_Cycles_Set";
+	    "Data_ModBusData"."MB[1323]_SubCycle_EX_Purge_R_Cycles_CV" := "Data_SEQ".SubCycle_Extra_Purge_R.Cycles.CV;
+	    
+	    
+	END_REGION
+	    
+	 
+	    
+	REGION Net Product
+	    // Statement section REGION
+	    "Data_ModBusData"."MB[779].0_Scale_L1_Net_Show" := "Data_Analog_Data".HMI.Scale_L1_NET.Show;
+	  
+	    "Data_ModBusData"."MB[779].2_Scale_R1_Net_Show" := "Data_Analog_Data".HMI.Scale_R1_NET.Show;
+	    
+	    "Data_Analog_Data".HMI.Scale_L1_NET.Confirm := "Data_ModBusData"."MB[779].4_Scale_L1_Net_Confirm";
+	   
+	    "Data_Analog_Data".HMI.Scale_R1_NET.Confirm := "Data_ModBusData"."MB[779].6_Scale_R1_Net_Confirm";
+	    
+	    
+	  
+	    
+	    
+	    
+	END_REGION
+	
+	REGION PT Calibration
+	    // Statement section REGION
+	    "Data_Analog_Data".PT1L_Calibration.Base_Value := "Data_ModBusData"."MB[1256]_PT_Calibration_PT1_BaseValue";
+	    "Data_Analog_Data".PT1R_Calibration.Base_Value := "Data_Analog_Data".PT1L_Calibration.Base_Value;
+	    "Data_Analog_Data".PT1L_Calibration.Range_Value := "Data_ModBusData"."MB[1257]_PT_Calibration_PT1_RangeValue";
+	    "Data_Analog_Data".PT1R_Calibration.Range_Value := "Data_Analog_Data".PT1L_Calibration.Range_Value;
+	    
+	    "Data_Analog_Data".PT2L_Calibration.Base_Value := "Data_ModBusData"."MB[1258]_PT_Calibration_PT2_BaseValue";
+	    "Data_Analog_Data".PT2R_Calibration.Base_Value := "Data_Analog_Data".PT2L_Calibration.Base_Value;
+	    "Data_Analog_Data".PT2L_Calibration.Range_Value := "Data_ModBusData"."MB[1259]_PT_Calibration_PT2_RangeValue";
+	    "Data_Analog_Data".PT2R_Calibration.Range_Value := "Data_Analog_Data".PT2L_Calibration.Range_Value;
+	    
+	    #temp := ABS("Data_Analog_Data".AI2_PT2_L.OutPut - "Data_ModBusData"."MB[1258]_PT_Calibration_PT2_BaseValue");
+	    #temp2 := ABS("Data_ModBusData"."MB[1258]_PT_Calibration_PT2_BaseValue" - "Data_Analog_Data".AI2_PT2_L.OutPut);
+	    
+	    
+	    IF "Data_Analog_Data".PT1L_Calibration.End = FALSE AND "Data_Analog_Data".PT2L_Calibration.End = FALSE
+	    THEN
+	        "Data_ModBusData"."MB[999].14_PT_Calibration_L_Run" := FALSE;
+	    ELSE
+	        "Data_ModBusData"."MB[999].14_PT_Calibration_L_Run" := TRUE;
+	    END_IF;
+	    
+	    
+	    IF "Data_Analog_Data".PT1R_Calibration.End = FALSE AND "Data_Analog_Data".PT2R_Calibration.End = FALSE
+	    THEN
+	        "Data_ModBusData"."MB[999].15_PT_Calibration_R_Run" := FALSE;
+	    ELSE
+	        "Data_ModBusData"."MB[999].15_PT_Calibration_R_Run" := TRUE;
+	    END_IF;
+	    
+	    
+	    IF "Data_ModBusData"."MB[999].2_PT_Calibration_PT1_Enable"
+	    THEN
+	        "Data_Analog_Data".PT1L_Calibration.Enable := TRUE;
+	        "Data_Analog_Data".PT1R_Calibration.Enable := TRUE;
+	    ELSE
+	        "Data_Analog_Data".PT1L_Calibration.Enable := FALSE;
+	        "Data_Analog_Data".PT1R_Calibration.Enable := FALSE;
+	    END_IF;
+	    
+	    IF "Data_ModBusData"."MB[999].1_PT_Calibration_Confirm"
+	    THEN
+	        "Data_Analog_Data".PT1L_Calibration.Confirm := TRUE;
+	        "Data_Analog_Data".PT1R_Calibration.Confirm := TRUE;
+	    ELSE
+	        "Data_Analog_Data".PT1L_Calibration.Confirm := FALSE;
+	        "Data_Analog_Data".PT1R_Calibration.Confirm := FALSE;
+	    END_IF;
+	    
+	    
+	    
+	    
+	    IF "Data_Analog_Data".PT1L_Calibration.HMI_show = FALSE
+	        AND "Data_Analog_Data".PT1R_Calibration.HMI_show = FALSE
+	    THEN
+	        "Data_ModBusData"."MB[999].0_PT_Calibration_HMI_Show" := FALSE;
+	    ELSE
+	        "Data_ModBusData"."MB[999].0_PT_Calibration_HMI_Show" := TRUE;
+	    END_IF;
+	    
+	    IF "Data_ModBusData"."MB[999].3_PT_Calibration_PT2_Enable"
+	    THEN
+	        "Data_Analog_Data".PT2L_Calibration.Enable := TRUE;
+	        "Data_Analog_Data".PT2R_Calibration.Enable := TRUE;
+	    ELSE
+	        "Data_Analog_Data".PT2L_Calibration.Enable := FALSE;
+	        "Data_Analog_Data".PT2R_Calibration.Enable := FALSE;
+	    END_IF;
+	    
+	    IF "Data_ModBusData"."MB[999].5_PT_Calibration_PT2_Confirm"
+	    THEN
+	        "Data_Analog_Data".PT2L_Calibration.Confirm := TRUE;
+	        "Data_Analog_Data".PT2R_Calibration.Confirm := TRUE;
+	    ELSE
+	        "Data_Analog_Data".PT2L_Calibration.Confirm := FALSE;
+	        "Data_Analog_Data".PT2R_Calibration.Confirm := FALSE;
+	    END_IF;
+	    
+	    
+	    
+	    IF "Data_Analog_Data".PT2L_Calibration.HMI_show = FALSE
+	        AND "Data_Analog_Data".PT2R_Calibration.HMI_show = FALSE
+	    THEN
+	        "Data_ModBusData"."MB[999].4_PT_Calibration_PT2_HMI_Show" := FALSE;
+	    ELSE
+	        "Data_ModBusData"."MB[999].4_PT_Calibration_PT2_HMI_Show" := TRUE;
+	    END_IF;
+	    
+	    
+	    
+	END_REGION
+	
+	
+	
+	REGION AI_Value mapping
+	    // Statement section REGION
+	    // PT1-L
+	    
+	    "Data_Analog_Data".AI1_PT1_L.SCALE_Min := "Data_ModBusData"."MB[1]_PT1_L_SCALE_Min";
+	    "Data_Analog_Data".AI1_PT1_L.SCALE_Max := "Data_ModBusData"."MB[2]_PT1_L_SCALE_Max";
+	    "Data_Analog_Data".AI1_PT1_L.Offset := "Data_ModBusData"."MB[3]_PT1_L_Offset";
+	    "Data_ModBusData"."MB[4]_PT1_L_Display" := "Data_Analog_Data".AI1_PT1_L.Display;
+	    "Data_ModBusData"."MB[5]_PT1_L_mA" := "Data_Analog_Data".AI1_PT1_L.mA;
+	    "Data_ModBusData"."MB[84]_PT1_L_Output_Value" := "Data_Analog_Data".AI1_PT1_L.OutPut;
+	    
+	    //PT2-L
+	    "Data_Analog_Data".AI2_PT2_L.SCALE_Min := "Data_ModBusData"."MB[6]_PT2_L_SCALE_Min";
+	    "Data_Analog_Data".AI2_PT2_L.SCALE_Max := "Data_ModBusData"."MB[7]_PT2_L_SCALE_Max";
+	    
+	    "Data_Analog_Data".AI2_PT2_L.Offset := "Data_ModBusData"."MB[8]_PT2_L_Offset";
+	    "Data_ModBusData"."MB[9]_PT2_L_Display" := "Data_Analog_Data".AI2_PT2_L.Display;
+	    "Data_ModBusData"."MB[10]_PT2_L_mA" := "Data_Analog_Data".AI2_PT2_L.mA;
+	    "Data_ModBusData"."MB[85]_PT2_L_Output_Value" := "Data_Analog_Data".AI2_PT2_L.OutPut;
+	    
+	    //SCALE-L
+	    "Data_Analog_Data".AI3_SCALE_L.SCALE_Min := "Data_ModBusData"."MB[11]_Scale_L1_SCALE_Min";
+	    "Data_Analog_Data".AI3_SCALE_L.SCALE_Max := "Data_ModBusData"."MB[12]_Scale_L1_SCALE_Max";
+	    
+	    "Data_Analog_Data".AI3_SCALE_L.Offset := "Data_ModBusData"."MB[13]_Scale_L1_Offset";
+	    
+	    IF "Data_Analog_Data".AI3_SCALE_L.Display < 0
+	    THEN
+	        "Data_ModBusData"."MB[14]_Scale_L1_Display" := 0;
+	    ELSIF "Data_Analog_Data".AI3_SCALE_L.Display > 0
+	    THEN
+	        "Data_ModBusData"."MB[14]_Scale_L1_Display" := "Data_Analog_Data".AI3_SCALE_L.Display;
+	    END_IF;
+	    
+	    
+	    "Data_ModBusData"."MB[15]_Scale_L1_mA" := "Data_Analog_Data".AI3_SCALE_L.mA;
+	   "Data_ModBusData"."MB[86]_Scale_L1_Output_Value" := "Data_Analog_Data".AI3_SCALE_L.OutPut;
+	   "Data_Analog_Data".AI3_SCALE_L."Net Product" := "Data_ModBusData"."MB[494]_SCALE_L_Net_Prod";
+	   "Data_Analog_Data".AI3_SCALE_L."Net Bit" := "Data_ModBusData"."MB[778].8_Scale_L_Net_Bit";
+	   
+	   IF "Data_Analog_Data".AI3_SCALE_L.Percentage < 0
+	   THEN
+	       "Data_ModBusData"."MB[104]_Scale_L_Persen_Value" := 0;
+	   ELSIF "Data_Analog_Data".AI3_SCALE_L.Percentage > 0 AND "Data_Analog_Data".AI3_SCALE_L.Percentage < 1000
+	   THEN
+	       "Data_ModBusData"."MB[104]_Scale_L_Persen_Value" := "Data_Analog_Data".AI3_SCALE_L.Percentage;
+	   ELSIF "Data_Analog_Data".AI3_SCALE_L.Percentage > 1000
+	   THEN
+	       "Data_ModBusData"."MB[104]_Scale_L_Persen_Value" := 1000;
+	   END_IF;
+	    
+	   
+	   
+	   
+	   
+	   
+	   
+	   
+	    
+	    //PT-5-L
+	    "Data_Analog_Data".AI4_PT5_L.SCALE_Min := "Data_ModBusData"."MB[16]_PT5_L_SCALE_Min";
+	    "Data_Analog_Data".AI4_PT5_L.SCALE_Max := "Data_ModBusData"."MB[17]_PT5_L_SCALE_Max";
+	    "Data_Analog_Data".AI4_PT5_L.Offset := "Data_ModBusData"."MB[18]_PT5_L_Offset";
+	    "Data_ModBusData"."MB[19]_PT5_L_Display" := "Data_Analog_Data".AI4_PT5_L.Display;
+	    "Data_ModBusData"."MB[20]_PT5_L_mA" := "Data_Analog_Data".AI4_PT5_L.mA;
+	    "Data_ModBusData"."MB[87]_PT5_L_Output_Value" := "Data_Analog_Data".AI4_PT5_L.OutPut;
+	    
+	    //PT1-R
+	    "Data_Analog_Data".AI5_PT1_R.SCALE_Min := "Data_ModBusData"."MB[21]_PT1_R_SCALE_Min";
+	    "Data_Analog_Data".AI5_PT1_R.SCALE_Max := "Data_ModBusData"."MB[22]_PT1_R_SCALE_Max";
+	    "Data_Analog_Data".AI5_PT1_R.Offset := "Data_ModBusData"."MB[23]_PT1_R_Offset";
+	    "Data_ModBusData"."MB[24]_PT1_R_Display" := "Data_Analog_Data".AI5_PT1_R.Display;
+	    "Data_ModBusData"."MB[25]_PT1_R_mA" := "Data_Analog_Data".AI5_PT1_R.mA;
+	    "Data_ModBusData"."MB[88]_PT1_R_Output_Value" := "Data_Analog_Data".AI5_PT1_R.OutPut;
+	    
+	    
+	    //PT2-R
+	    "Data_Analog_Data".AI6_PT2_R.SCALE_Min := "Data_ModBusData"."MB[26]_PT2_R_SCALE_Min";
+	    "Data_Analog_Data".AI6_PT2_R.SCALE_Max := "Data_ModBusData"."MB[27]_PT2_R_SCALE_Max";
+	    "Data_Analog_Data".AI6_PT2_R.Offset := "Data_ModBusData"."MB[28]_PT2_R_Offset";
+	    "Data_ModBusData"."MB[29]_PT2_R_Display" := "Data_Analog_Data".AI6_PT2_R.Display;
+	    "Data_ModBusData"."MB[30]_PT2_R_mA" := "Data_Analog_Data".AI6_PT2_R.mA;
+	    "Data_ModBusData"."MB[89]_PT2_R_Output_Value" := "Data_Analog_Data".AI6_PT2_R.OutPut;
+	    
+	    //SCALE-R
+	    "Data_Analog_Data".AI7_SCALE_R.SCALE_Min := "Data_ModBusData"."MB[31]_Scale_R1_SCALE_Min";
+	    "Data_Analog_Data".AI7_SCALE_R.SCALE_Max := "Data_ModBusData"."MB[32]_Scale_R1_SCALE_Max";
+	    "Data_Analog_Data".AI7_SCALE_R.Offset := "Data_ModBusData"."MB[33]_Scale_R1_Offset";
+	    
+	    IF "Data_Analog_Data".AI7_SCALE_R.Display < 0
+	    THEN
+	        "Data_ModBusData"."MB[34]_Scale_R1_Display" := 0;
+	    ELSIF "Data_Analog_Data".AI7_SCALE_R.Display > 0
+	    THEN
+	        "Data_ModBusData"."MB[34]_Scale_R1_Display" := "Data_Analog_Data".AI7_SCALE_R.Display;
+	    END_IF;
+	    
+	    "Data_ModBusData"."MB[35]_Scale_R1_mA" := "Data_Analog_Data".AI7_SCALE_R.mA;
+	    "Data_ModBusData"."MB[90]_Scale_R1_Output_Value" := "Data_Analog_Data".AI7_SCALE_R.OutPut;
+	    "Data_Analog_Data".AI7_SCALE_R."Net Product" := "Data_ModBusData"."MB[495]_SCALE_R_Net_Prod";
+	    "Data_Analog_Data".AI7_SCALE_R."Net Bit" := "Data_ModBusData"."MB[778].9_Scale_R_Net_Bit";
+	    
+	    IF "Data_Analog_Data".AI7_SCALE_R.Percentage < 0
+	    THEN
+	        "Data_ModBusData"."MB[105]_Scale_R_Persen_Value" := 0;
+	        
+	    ELSIF "Data_Analog_Data".AI7_SCALE_R.Percentage > 0 AND "Data_Analog_Data".AI7_SCALE_R.Percentage < 1000
+	    THEN
+	        "Data_ModBusData"."MB[105]_Scale_R_Persen_Value" := "Data_Analog_Data".AI7_SCALE_R.Percentage;
+	        
+	    ELSIF "Data_Analog_Data".AI7_SCALE_R.Percentage > 1000
+	    THEN
+	        "Data_ModBusData"."MB[105]_Scale_R_Persen_Value" := 1000;
+	    END_IF;
+	    
+	    
+	    
+	   
+	   
+	    
+	    
+	    
+	    
+	    //PT8
+	    
+	    "Data_Analog_Data".AI8_PT8.SCALE_Min := "Data_ModBusData"."MB[36]_PT8_SCALE_Min";
+	    "Data_Analog_Data".AI8_PT8.SCALE_Max := "Data_ModBusData"."MB[37]_PT8_SCALE_Max";
+	    "Data_Analog_Data".AI8_PT8.Offset := "Data_ModBusData"."MB[38]_PT8_Offset";
+	    "Data_ModBusData"."MB[39]_PT8_Display" := "Data_Analog_Data".AI8_PT8.Display;
+	    "Data_ModBusData"."MB[40]_PT8_mA" := "Data_Analog_Data".AI8_PT8.mA;
+	    "Data_ModBusData"."MB[91]_PT8_Output_Value" := "Data_Analog_Data".AI8_PT8.OutPut;
+	    
+	    // //PT3
+	    // "Data_Analog_Data".AI9_PT3.SCALE_Min := "Data_ModBusData"."MB[41]_PT3_SCALE_Min";
+	    // "Data_Analog_Data".AI9_PT3.SCALE_Max := "Data_ModBusData"."MB[42]_PT3_SCALE_Max";
+	    // "Data_Analog_Data".AI9_PT3.Offset := "Data_ModBusData"."MB[43]_PT3_Offset";
+	    // "Data_ModBusData"."MB[44]_PT3_Display" := "Data_Analog_Data".AI9_PT3.Display;
+	    // "Data_ModBusData"."MB[45]_PT3_mA" := "Data_Analog_Data".AI9_PT3.mA;
+	    // "Data_ModBusData"."MB[92]_PT3_Output_Value" := "Data_Analog_Data".AI9_PT3.OutPut;
+	    
+	    
+	    // //PT4
+	    // "Data_Analog_Data".AI10_PT4.SCALE_Min := "Data_ModBusData"."MB[46]_PT4_SCALE_Min";
+	    // "Data_Analog_Data".AI10_PT4.SCALE_Max := "Data_ModBusData"."MB[47]_PT4_SCALE_Max";
+	    // "Data_Analog_Data".AI10_PT4.Offset := "Data_ModBusData"."MB[48]_PT4_Offset";
+	    // "Data_ModBusData"."MB[49]_PT4_Display" := "Data_Analog_Data".AI10_PT4.Display;
+	    // "Data_ModBusData"."MB[50]_PT4_mA" := "Data_Analog_Data".AI10_PT4.mA;
+	    // "Data_ModBusData"."MB[93]_PT4_Output_Value" := "Data_Analog_Data".AI10_PT4.OutPut;
+	    
+	    
+	    // //PT5-R
+	    
+	    // "Data_Analog_Data".AI11_PT5_R.SCALE_Min := "Data_ModBusData"."MB[51]_PT5_R_SCALE_Min";
+	    // "Data_Analog_Data".AI11_PT5_R.SCALE_Max := "Data_ModBusData"."MB[52]_PT5_R_SCALE_Max";
+	    // "Data_Analog_Data".AI11_PT5_R.Offset := "Data_ModBusData"."MB[53]_PT5_R_Offset";
+	    // "Data_ModBusData"."MB[54]_PT5_R_Display" := "Data_Analog_Data".AI11_PT5_R.Display;
+	    // "Data_ModBusData"."MB[55]_PT5_R_mA" := "Data_Analog_Data".AI11_PT5_R.mA;
+	    // "Data_ModBusData"."MB[94]_PT5_R_Output_Value" := "Data_Analog_Data".AI11_PT5_R.OutPut;
+	    
+	    // //PT9
+	    // "Data_Analog_Data".AI12_PT9.SCALE_Min := "Data_ModBusData"."MB[56]_PT9_SCALE_Min";
+	    // "Data_Analog_Data".AI12_PT9.SCALE_Max := "Data_ModBusData"."MB[57]_PT9_SCALE_Max";
+	    // "Data_Analog_Data".AI12_PT9.Offset := "Data_ModBusData"."MB[58]_PT9_Offset";
+	    // "Data_ModBusData"."MB[59]_PT9_Display" := "Data_Analog_Data".AI12_PT9.Display;
+	    // "Data_ModBusData"."MB[60]_PT9_mA" := "Data_Analog_Data".AI12_PT9.mA;
+	    // "Data_ModBusData"."MB[95]_PT9_Output_Value" := "Data_Analog_Data".AI12_PT9.OutPut;
+	    
+	    //PT11-L
+	    "Data_Analog_Data".AI13_PT11_L.SCALE_Min := "Data_ModBusData"."MB[71]_PT11_L_SCALE_Min";
+	    "Data_Analog_Data".AI13_PT11_L.SCALE_Max := "Data_ModBusData"."MB[72]_PT11_L_SCALE_Max";
+	    "Data_Analog_Data".AI13_PT11_L.Offset := "Data_ModBusData"."MB[73]_PT11_L_Offset";
+	    "Data_ModBusData"."MB[74]_PT11_L_Display" := "Data_Analog_Data".AI13_PT11_L.Display;
+	    "Data_ModBusData"."MB[75]_PT11_L_mA" := "Data_Analog_Data".AI13_PT11_L.mA;
+	    "Data_ModBusData"."MB[98]_PT11_L_Output_Value" := "Data_Analog_Data".AI13_PT11_L.OutPut;
+	    
+	    //PT11-R
+	    "Data_Analog_Data".AI14_PT11_R.SCALE_Min := "Data_ModBusData"."MB[76]_PT11_R_SCALE_Min";
+	    "Data_Analog_Data".AI14_PT11_R.SCALE_Max := "Data_ModBusData"."MB[77]_PT11_R_SCALE_Max";
+	    "Data_Analog_Data".AI14_PT11_R.Offset := "Data_ModBusData"."MB[78]_PT11_R_Offset";
+	    "Data_ModBusData"."MB[79]_PT11_R_Display" := "Data_Analog_Data".AI14_PT11_R.Display;
+	    "Data_ModBusData"."MB[80]_PT11_R_mA" := "Data_Analog_Data".AI14_PT11_R.mA;
+	    "Data_ModBusData"."MB[99]_PT11_R_Output_Value" := "Data_Analog_Data".AI14_PT11_R.OutPut;
+	    
+	    //PT10-L
+	    "Data_Analog_Data".AI20_PT10_L.SCALE_Min := "Data_ModBusData"."MB[61]_PT10_L_SCALE_Min";
+	    "Data_Analog_Data".AI20_PT10_L.SCALE_Max := "Data_ModBusData"."MB[62]_PT10_L_SCALE_Max";
+	    "Data_Analog_Data".AI20_PT10_L.Offset := "Data_ModBusData"."MB[63]_PT10_L_Offset";
+	    "Data_ModBusData"."MB[64]_PT10_L_Display" := "Data_Analog_Data".AI20_PT10_L.Display;
+	    "Data_ModBusData"."MB[65]_PT10_L_mA" := "Data_Analog_Data".AI20_PT10_L.mA;
+	    "Data_ModBusData"."MB[96]_PT10_L_Output_Value" := "Data_Analog_Data".AI20_PT10_L.OutPut;
+	    
+	    //PT10-R
+	    
+	    "Data_Analog_Data".AI21_PT10_R.SCALE_Min := "Data_ModBusData"."MB[66]_PT10_R_SCALE_Min";
+	    "Data_Analog_Data".AI21_PT10_R.SCALE_Max := "Data_ModBusData"."MB[67]_PT10_R_SCALE_Max";
+	    "Data_Analog_Data".AI21_PT10_R.Offset := "Data_ModBusData"."MB[68]_PT10_R_Offset";
+	    "Data_ModBusData"."MB[69]_PT10_R_Display" := "Data_Analog_Data".AI21_PT10_R.Display;
+	    "Data_ModBusData"."MB[70]_PT10_R_mA" := "Data_Analog_Data".AI21_PT10_R.mA;
+	    "Data_ModBusData"."MB[97]_PT10_R_Output_Value" := "Data_Analog_Data".AI21_PT10_R.OutPut;
+	    
+	    //PID Heat Trace L 
+	    
+	    "Data_MODBUS_PID".Heat_Trace_L.READ.PV := "Data_ModBusData"."MB[1250]_HeatTrace_L_PV";
+	    "Data_MODBUS_PID".Heat_Trace_R.READ.PV := "Data_ModBusData"."MB[1251]_HeatTrace_R_PV";
+	    "Data_MODBUS_PID".Inlet_Heater.READ.PV := "Data_ModBusData"."MB[1252]_InletHeater_PV";
+	    
+	   
+	    
+	    
+	    
+	END_REGION
+	
+	
+	
+	REGION Valve_out_& Setting
+	    // Statement section REGION
+	  
+	    "Data_ModBusData"."MB[770].9_V2_L_Q_Out" := "V2_L";
+	    "Data_ModBusData"."MB[770].10_V3_L_Q_Out" := "V3_L";
+	    "Data_ModBusData"."MB[770].11_V4_L_Q_Out" := "V4_L";
+	    "Data_ModBusData"."MB[770].12_V5_L_Q_Out" := "V5_L";
+	    "Data_ModBusData"."MB[770].13_V6_L_Q_Out" := "V6_L";
+	    "Data_ModBusData"."MB[770].14_V7_L_Q_Out" := "V7_L";
+	    "Data_ModBusData"."MB[770].15_V0_L_SB_Q_Out" := "V0_L_SB";
+	    
+	    
+	    
+	    //Bypass Valve(V12) use V44 output
+	    IF "Data_Option_Code"."OP[48]_InletHeater" AND "Data_Option_Code"."OP[11]_Valve44" = FALSE AND "Data_Option_Code"."OP[69]V24" = FALSE
+	    THEN
+	        "Data_ModBusData"."MB[769].7_V12_Q_Out" := "V44";
+	        
+	    ELSIF "Data_Option_Code"."OP[48]_InletHeater" = FALSE AND "Data_Option_Code"."OP[11]_Valve44" AND "Data_Option_Code"."OP[69]V24" = FALSE
+	    THEN
+	        "Data_ModBusData"."MB[770].0_V44_Q_Out" := "V44";
+	        
+	    ELSIF "Data_Option_Code"."OP[48]_InletHeater" = FALSE AND "Data_Option_Code"."OP[11]_Valve44" = FALSE AND "Data_Option_Code"."OP[69]V24"
+	    THEN
+	        "Data_ModBusData"."MB[769].15_V24_Q_Out" := "V44";
+	    END_IF;
+	  
+	    
+	    "Data_ModBusData"."MB[770].1_V10HP_Q_Out" := "V10HP";
+	    "Data_ModBusData"."MB[770].2_V11_LP_Q_Out" := "V11_LP";
+	    "Data_ModBusData"."MB[770].3_V4_1_L_Q_Out" := "V4_1_L";
+	    "Data_ModBusData"."MB[770].4_CyFlac_L_Q_Out" := "CyFlac_L";
+	    IF "Data_Option_Code"."OP[10]_Valve1" AND "Data_Option_Code"."OP[64]CYL_4X4" = FALSE
+	    THEN
+	        "Data_ModBusData"."MB[770].5_V1_R_Q_Out" := "V1_R_V04";
+	        "Data_ModBusData"."MB[770].8_V1_L_Q_Out" := "V1_L_V24_V04";
+	    END_IF;
+	    
+	    "Data_ModBusData"."MB[770].6_V2_R_Q_Out" := "V2_R";
+	    "Data_ModBusData"."MB[770].7_V3_R_Q_Out" := "V3_R";
+	    "Data_ModBusData"."MB[771].8_V4_R_Q_Out" := "V4_R";
+	    "Data_ModBusData"."MB[771].9_V5_R_Q_Out" := "V5_R";
+	    "Data_ModBusData"."MB[771].10_V6_R_Q_Out" := "V6_R";
+	    "Data_ModBusData"."MB[771].11_V7_R_Q_Out" := "V7_R";
+	    "Data_ModBusData"."MB[771].12_V0_R_SB_Q_Out" := "V0_R_SB";
+	    "Data_ModBusData"."MB[771].13_V4_1_R_Q_Out" := "V4_1_R";
+	    "Data_ModBusData"."MB[771].14_CyFlac_R_Q_Out" := "CyFlac_R";
+	    
+	    
+	   
+	    "Data_ModBusData"."MB[956].0_V29_Q_Out" := "V29";
+	    "Data_ModBusData"."MB[956].1_V29_1_Q_Out" := "V29-1";
+	    "Data_ModBusData"."MB[956].2_V29_2_Q_Out" := "V29-2";
+	    "Data_ModBusData"."MB[956].3_V29_3_Q_Out" := "V29-3";
+	    
+	    
+	END_REGION
+	
+	REGION DIO TEST
+	    // Statement section REGION
+	    "HMI_Test_DO" := "Data_ModBusData"."MB[751].9_HMI_Test_DO_Button";
+	    
+	  
+	    
+	    
+	    
+	  
+	    
+	    
+	    
+	   
+	    
+	    
+	    
+	    
+	    
+	END_REGION
+	
+END_FUNCTION_BLOCK
+

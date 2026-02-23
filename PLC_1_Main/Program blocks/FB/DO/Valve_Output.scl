@@ -1,0 +1,656 @@
+﻿FUNCTION_BLOCK "Valve_Output"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_TEMP 
+      empty : Bool;
+   END_VAR
+
+
+BEGIN
+	
+	IF "Data_MODE".LEFT.MODE.STATUS = 1 OR "Data_MODE".RIGHT.MODE.STATUS = 1
+	THEN
+	    IF "V3_L" OR "V3_R"
+	    THEN
+	        "Data_RelayDefault".GAS_Flow_Lamp.M_Status := TRUE;
+	        
+	    END_IF;
+	END_IF;
+	
+	IF "Data_MODE".LEFT.MODE.STATUS <> 1 OR "Data_MODE".RIGHT.MODE.STATUS <> 1
+	THEN
+	    IF "V3_L" = false AND "V3_R" = false
+	    THEN
+	        "Data_RelayDefault".GAS_Flow_Lamp.M_Status := FALSE;
+	    END_IF;
+	END_IF;
+	
+	
+	
+	//*****V1L*****//
+	IF "Data_Option_Code"."OP[66]I_Valve" = FALSE
+	THEN
+	    "Valve_output_single_set"(Interlock := "AlwaysFALSE",
+	                              Prem_1 := "Data_Valve_Out".V1_L.Auto.Prem_1,
+	                              Prem_2 := "AlwaysFALSE",
+	                              Side := 0,
+	                              Reset_INFO_NUM := 0,
+	                              InOut_1 := "Data_Valve_Out".V1_L,
+	                              HMI_Show := "Data_ModBusData"."MB[771].15_V1_L/V24_HMI_Show",
+	                              PreMan1 := "Data_ModBusData"."MB[773].13_V1_L/V24_Manaul_On",
+	                              PreMan2 := #empty,
+	                              SD1 := "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1",
+	                              SD2 := "AlwaysFALSE",
+	                              Valve_Output := "V1_L_V24_V04",
+	                              Count_RST := "Data_ModBusData"."MB[776].14_V1_L/V24_Reset",
+	                              Reset_Comfirm_bit := "Data_ModBusData"."MB[782].0_V1_L/V24_Confirm",
+	                              Count_CV := "Data_ModBusData"."MB[1000]_V1L_COUNT",
+	                              Count := "Data_Valve_Out".V1_L.Count);
+	    
+	END_IF;
+	
+	//*****V2L*****//
+	"Valve_output_single_set"(Interlock := "AlwaysFALSE",
+	                          Prem_1 := "Data_Valve_Out".V2_L.Auto.Prem_1,
+	                          Prem_2 := "AlwaysFALSE",
+	                          Side:=0,
+	                          Reset_INFO_NUM:=1,
+	                          InOut_1:="Data_Valve_Out".V2_L,
+	                          HMI_Show:="Data_ModBusData"."MB[771].0_V2_L_HMI_Show",
+	                          PreMan1 := "Data_ModBusData"."MB[773].14_V2_L_Manaul_On",
+	                          PreMan2 := #empty,
+	                          SD1 := "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1",
+	                          SD2 := "AlwaysFALSE",
+	                          Valve_Output := "V2_L",
+	                          Count_RST := "Data_ModBusData"."MB[776].15_V2_L_Reset",
+	                          Reset_Comfirm_bit:="Data_ModBusData"."MB[782].1_V2_L_Confirm",
+	                          Count_CV := "Data_ModBusData"."MB[1001]_V2L_COUNT",
+	                          Count := "Data_Valve_Out".V2_L.Count);
+	
+	//*****V3L*****//
+	"Valve_output_single_set"(Interlock := "Data_Valve_Out".V3_L.Manual.Lock,
+	                          Prem_1 := "Data_Valve_Out".V3_L.Auto.Prem_1,
+	                          Prem_2 := "AlwaysFALSE",
+	                          Side := 0,
+	                          Reset_INFO_NUM:=2,
+	                          InOut_1 := "Data_Valve_Out".V3_L,
+	                          HMI_Show := "Data_ModBusData"."MB[771].1_V3_L_HMI_Show",
+	                          PreMan1 := "Data_ModBusData"."MB[773].15_V3_L_Manaul_On",
+	                          PreMan2 := #empty,
+	                          SD1 := "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1",
+	                          SD2 := "AlwaysFALSE",
+	                          Valve_Output := "V3_L",
+	                          Count_RST := "Data_ModBusData"."MB[776].0_V3_L_Reset",
+	                          Reset_Comfirm_bit:="Data_ModBusData"."MB[782].2_V3_L_Confirm",
+	                          Count_CV := "Data_ModBusData"."MB[1002]_V3L_COUNT",
+	                          Count := "Data_Valve_Out".V3_L.Count);
+	
+	// //*****V4L*****//
+	"Valve_output_single_set"(Interlock := "Data_Valve_Out".V4_L.Manual.Lock,
+	                          Prem_1 := "Data_Valve_Out".V4_L.Auto.Prem_1,
+	                          Prem_2 := "AlwaysFALSE",
+	                          Side:=0,
+	                          Reset_INFO_NUM:=3,
+	                          InOut_1:="Data_Valve_Out".V4_L,
+	                          HMI_Show:="Data_ModBusData"."MB[771].2_V4_L_HMI_Show",
+	                          PreMan1 := "Data_ModBusData"."MB[773].0_V4_L_Manaul_On",
+	                          PreMan2 := #empty,
+	                          SD1 := "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1",
+	                          SD2 := "AlwaysFALSE",
+	                          Valve_Output := "V4_L",
+	                          Count_RST := "Data_ModBusData"."MB[776].1_V4_L_Reset",
+	                          Reset_Comfirm_bit:= "Data_ModBusData"."MB[782].3_V4_L_Confirm",
+	                          Count_CV := "Data_ModBusData"."MB[1003]_V4L_COUNT",
+	                          Count := "Data_Valve_Out".V4_L.Count);
+	
+	//*****V5L*****//
+	"Valve_output_single_set"(Interlock := "Data_Valve_Out".V5_L.Manual.Lock,
+	                          Prem_1 := "Data_Valve_Out".V5_L.Auto.Prem_1,
+	                          Prem_2 := "AlwaysFALSE",
+	                          Side:=0,
+	                          Reset_INFO_NUM:=4,
+	                          InOut_1:="Data_Valve_Out".V5_L,
+	                          HMI_Show:="Data_ModBusData"."MB[771].3_V5_L_HMI_Show",
+	                          PreMan1 := "Data_ModBusData"."MB[773].1_V5_L_Manaul_On",
+	                          PreMan2 := #empty,
+	                          SD1 := "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1",
+	                          SD2 := "AlwaysFALSE",
+	                          Valve_Output := "V5_L",
+	                          Count_RST := "Data_ModBusData"."MB[776].2_V5_L_Reset",
+	                          Reset_Comfirm_bit:="Data_ModBusData"."MB[782].4_V5_L_Confirm",
+	                          Count_CV := "Data_ModBusData"."MB[1004]_V5L_COUNT",
+	                          Count := "Data_Valve_Out".V5_L.Count);
+	
+	//*****V6L*****//
+	"Valve_output_single_set"(Interlock := "AlwaysFALSE",
+	                          Prem_1 := "Data_Valve_Out".V6_L.Auto.Prem_1,
+	                          Prem_2 := "AlwaysFALSE",
+	                          Side:=0,
+	                          Reset_INFO_NUM:=5,
+	                          InOut_1:="Data_Valve_Out".V6_L,
+	                          HMI_Show:="Data_ModBusData"."MB[771].4_V6_L_HMI_Show",
+	                          PreMan1 := "Data_ModBusData"."MB[773].2_V6_L_Manaul_On",
+	                          PreMan2 := #empty,
+	                          SD1 := "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1",
+	                          SD2 := "AlwaysFALSE",
+	                          Valve_Output := "V6_L",
+	                          Count_RST := "Data_ModBusData"."MB[776].3_V6_L_Reset",
+	                          Reset_Comfirm_bit:="Data_ModBusData"."MB[782].5_V6_L_Confirm",
+	                          Count_CV := "Data_ModBusData"."MB[1005]_V6L_COUNT",
+	                          Count := "Data_Valve_Out".V6_L.Count);
+	
+	//*****V7L*****//
+	"Valve_output_single_set"(Interlock := "AlwaysFALSE",
+	                          Prem_1 := "Data_Valve_Out".V7_L.Auto.Prem_1,
+	                          Prem_2 := "AlwaysFALSE",
+	                          Side:=0,
+	                          Reset_INFO_NUM:=6,
+	                          InOut_1:="Data_Valve_Out".V7_L,
+	                          HMI_Show:="Data_ModBusData"."MB[771].5_V7_L_HMI_Show",
+	                          PreMan1 := "Data_ModBusData"."MB[773].3_V7_L_Manaul_On",
+	                          PreMan2 := #empty,
+	                          SD1 := "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1",
+	                          SD2 :="AlwaysFALSE",
+	                          Valve_Output := "Data_Valve_Out".Valve_7_Temp_L,
+	                          Count_RST := "Data_ModBusData"."MB[776].4_V7_L_Reset",
+	                          Reset_Comfirm_bit:="Data_ModBusData"."MB[782].6_V7_L_Confirm",
+	                          Count_CV := "Data_ModBusData"."MB[1006]_V7L_COUNT",
+	                          Count := "Data_Valve_Out".V7_L.Count);
+	
+	REGION "OP[17]_DualVenturi" V7L/R Setting
+	    IF "Data_Option_Code"."OP[17]_DualVenturi"
+	    THEN
+	        "V7_L" := "Data_Valve_Out".Valve_7_Temp_L;
+	        "V7_R" := "Data_Valve_Out".Valve_7_Temp_R;
+	    ELSE
+	        "V7_L" := "Data_Valve_Out".Valve_7_Temp_L OR "Data_Valve_Out".Valve_7_Temp_R;
+	        
+	    END_IF;
+	END_REGION
+	
+	
+	IF "Data_Option_Code"."OP[27]_AirOpCylinderValve"
+	THEN
+	    "Data_Valve_Out".V0_SB_INFO_L := 7;
+	  
+	    
+	ELSE
+	    "Data_Valve_Out".V0_SB_INFO_L := 23;
+	   
+	    
+	END_IF;
+	
+	//*****V0L/SB*****//
+	"Valve_output_single_set"(Interlock := "AlwaysFALSE",
+	                          Prem_1 := "Data_Valve_Out".V0_L_SB.Auto.Prem_1,
+	                          Prem_2 := "AlwaysFALSE",
+	                          Side:=0,
+	                          Reset_INFO_NUM:="Data_Valve_Out".V0_SB_INFO_L,
+	                          InOut_1:="Data_Valve_Out".V0_L_SB,
+	                          HMI_Show:="Data_ModBusData"."MB[771].6_V0_L_SB_HMI_Show",
+	                          PreMan1 := "Data_ModBusData"."MB[773].4_V0_L_SB_Manaul_On",
+	                          PreMan2 := #empty,
+	                          SD1 := "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1",
+	                          SD2 :="AlwaysFALSE",
+	                          Valve_Output := "V0_L_SB",
+	                          Count_RST := "Data_ModBusData"."MB[776].5_V0_L_SB_Reset",
+	                          Reset_Comfirm_bit:="Data_ModBusData"."MB[782].7_V0_L_SB_Confirm",
+	                          Count_CV := "Data_ModBusData"."MB[1007]_V0L_COUNT",
+	                          Count := "Data_Valve_Out".V0_L_SB.Count);
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	//Bypass Valve(V12) use V44 output
+	IF "Data_Option_Code"."OP[48]_InletHeater" AND "Data_Option_Code"."OP[11]_Valve44" = FALSE AND "Data_Option_Code"."OP[69]V24" = FALSE
+	THEN
+	    "V44" := "Data_Valve_Out".Valve_12_Temp;
+	    
+	ELSIF "Data_Option_Code"."OP[48]_InletHeater" = FALSE AND "Data_Option_Code"."OP[11]_Valve44"  AND "Data_Option_Code"."OP[69]V24" = FALSE
+	THEN
+	    "V44" := "Data_Valve_Out".Valve_44_Temp;
+	    
+	ELSIF "Data_Option_Code"."OP[48]_InletHeater" = FALSE AND "Data_Option_Code"."OP[11]_Valve44" = FALSE  AND "Data_Option_Code"."OP[69]V24"
+	THEN
+	    "V44" := "Data_Valve_Out".Valve_24_Temp;
+	END_IF;
+	    
+	    
+	
+	
+	//*****V44*****//
+	"Valve_output_single_set"(Interlock := "AlwaysFALSE",
+	                          Prem_1 := "Data_Valve_Out".V44.Auto.Prem_1,
+	                          Prem_2 := "Data_Valve_Out".V44.Auto.Prem_2,
+	                          Side:=2,
+	                          Reset_INFO_NUM:=8,
+	                          InOut_1:="Data_Valve_Out".V44,
+	                          HMI_Show:="Data_ModBusData"."MB[771].7_V44_HMI_Show",
+	                          PreMan1 := "Data_ModBusData"."MB[773].5_V44_Manaul_On",
+	                          PreMan2 := "Data_ModBusData"."MB[784].15_V44_Manual_on_R",
+	                          SD1 := "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1",
+	                          SD2 :=  "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3",
+	                          Valve_Output := "Data_Valve_Out".Valve_44_Temp,
+	                          Count_RST := "Data_ModBusData"."MB[776].6_V44_Reset",
+	                          Reset_Comfirm_bit:="Data_ModBusData"."MB[783].8_V44_Confirm",
+	                          Count_CV := "Data_ModBusData"."MB[1008]_V44_COUNT",
+	                          Count := "Data_Valve_Out".V44.Count);
+	
+	
+	//*****V24*****//
+	"Valve_output_single_set"(Interlock := "AlwaysFALSE",
+	                          Prem_1 := "Data_Valve_Out".V24.Auto.Prem_1,
+	                          Prem_2 := "Data_Valve_Out".V24.Auto.Prem_2,
+	                          Side := 2,
+	                          Reset_INFO_NUM := 52,
+	                          InOut_1 := "Data_Valve_Out".V24,
+	                          HMI_Show := "Data_ModBusData"."MB[800].8_V24_Show_bit",
+	                          PreMan1 := "Data_ModBusData"."MB[800].9_V24_Manaul_On_L",
+	                          PreMan2 := "Data_ModBusData"."MB[800].12_V24_Manaul_On_R",
+	                          SD1 := "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1",
+	                          SD2 := "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3",
+	                          Valve_Output := "Data_Valve_Out".Valve_24_Temp,
+	                          Count_RST := "Data_ModBusData"."MB[800].10_V24_Reset",
+	                          Reset_Comfirm_bit := "Data_ModBusData"."MB[800].11_V24_Confirm",
+	                          Count_CV := "Data_ModBusData"."MB[1423]_V24_Valve_Count",
+	                          Count := "Data_Valve_Out".V24.Count);
+	
+	
+	// //*****V12_bypass*****//
+	// "Valve_output_single_set"(Interlock := "AlwaysFALSE",
+	//                           Prem_1 := "Data_Valve_Out".V12_Bypass.Auto.Prem_1,
+	//                           Prem_2 := "Data_Valve_Out".V12_Bypass.Auto.Prem_2,
+	//                           Side := 2,
+	//                           Reset_INFO_NUM:=43,
+	//                           InOut_1 := "Data_Valve_Out".V12_Bypass,
+	//                           HMI_Show := "Data_ModBusData"."MB[772].6_V12_HMI_Show",
+	//                           PreMan1 := "Data_ModBusData"."MB[773].12_V12_Manaul_On",
+	//                           PreMan2 := #empty,
+	//                           SD1 := "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1",
+	//                           SD2 := "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3",
+	//                           Valve_Output := "Data_Valve_Out".Valve_12_Temp,
+	//                           Count_RST := "Data_ModBusData"."MB[777].5_V12_Reset",
+	//                           Reset_Comfirm_bit:="Data_ModBusData".MB784_10_V12_Confirm,
+	//                           Count_CV := "Data_ModBusData"."MB[1033]_V12_COUNT",
+	//                           Count := "Data_Valve_Out".V12_Bypass.Count);
+	
+	
+	
+	
+	// //*****V10HP*****//
+	// "Valve_output_single_set"(Interlock := "Data_Valve_Out".V10HP.Manual.Lock,
+	//                           Prem_1 := "Data_Valve_Out".V10HP.Auto.Prem_1,
+	//                           Prem_2 := "Data_Valve_Out".V10HP.Auto.Prem_2,
+	//                           Side := 2,
+	//                           Reset_INFO_NUM:=9,
+	//                           InOut_1 := "Data_Valve_Out".V10HP,
+	//                           HMI_Show := "Data_ModBusData"."MB[772].8_V10HP_HMI_Show",
+	//                           PreMan1 := "Data_ModBusData"."MB[773].6_V10HP_Manaul_On",
+	//                           PreMan2 := "Data_ModBusData"."MB[784].13_V10HP_Manual_on_R",
+	//                           SD1 := "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1",
+	//                           SD2 := "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3",
+	//                           Valve_Output := "V10HP",
+	//                           Count_RST := "Data_ModBusData"."MB[776].7_V10HP_Reset",
+	//                           Reset_Comfirm_bit:="Data_ModBusData"."MB[783].9_V10HP_Confirm",
+	//                           Count_CV := "Data_ModBusData"."MB[1009]_V10HP_COUNT",
+	//                           Count := "Data_Valve_Out".V10HP.Count);
+	
+	//*****V11LP*****//
+	"Valve_output_single_set"(Interlock := "Data_Valve_Out".V11_LP.Manual.Lock,
+	                          Prem_1 := "Data_Valve_Out".V11_LP.Auto.Prem_1,
+	                          Prem_2 := "Data_Valve_Out".V11_LP.Auto.Prem_2,
+	                          Side:=2,
+	                          Reset_INFO_NUM:=10,
+	                          InOut_1:="Data_Valve_Out".V11_LP,
+	                          HMI_Show:="Data_ModBusData"."MB[772].9_V11_LP_HMI_Show",
+	                          PreMan1 := "Data_ModBusData"."MB[773].7_V11_LP_Manaul_On",
+	                          PreMan2 := "Data_ModBusData"."MB[784].14_V11_LP_Manual_on_R",
+	                          SD1 := "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1",
+	                          SD2 :=  "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3",
+	                          Valve_Output := "V11_LP",
+	                          Count_RST := "Data_ModBusData"."MB[777].8_V11_LP_Reset",
+	                          Reset_Comfirm_bit:="Data_ModBusData"."MB[783].10_V11_LP_Confirm",
+	                          Count_CV := "Data_ModBusData"."MB[1010]_V11LP_COUNT",
+	                          Count := "Data_Valve_Out".V11_LP.Count);
+	
+	//*****V4_1_L*****//
+	"Valve_output_single_set"(Interlock := "AlwaysFALSE",
+	                          Prem_1 := "Data_Valve_Out".V4_1_L.Auto.Prem_1,
+	                          Prem_2 := "AlwaysFALSE",
+	                          Side:=0,
+	                          Reset_INFO_NUM:=11,
+	                          InOut_1:="Data_Valve_Out".V4_1_L,
+	                          HMI_Show:="Data_ModBusData"."MB[772].10_V4_1_L_HMI_Show",
+	                          PreMan1 := "Data_ModBusData"."MB[774].8_V4_1_L_Manaul_On",
+	                          PreMan2 := #empty,
+	                          SD1 := "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1",
+	                          SD2 := "AlwaysFALSE",
+	                          Valve_Output := "V4_1_L",
+	                          Count_RST := "Data_ModBusData"."MB[777].9_V4_1_L_Reset",
+	                          Reset_Comfirm_bit:="Data_ModBusData"."MB[783].11_V4_1_L_Confirm",
+	                          Count_CV := "Data_ModBusData"."MB[1011]_V4_1L_COUNT",
+	                          Count := "Data_Valve_Out".V4_1_L.Count);
+	
+	//*****CyFlac_L*****//
+	"Valve_output_single_set"(Interlock := "AlwaysFALSE",
+	                          Prem_1 := "Data_Valve_Out".CyFlac_L.Auto.Prem_1,
+	                          Prem_2 := "AlwaysFALSE",
+	                          Side:=0,
+	                          Reset_INFO_NUM:=12,
+	                          InOut_1:="Data_Valve_Out".CyFlac_L,
+	                          HMI_Show:="Data_ModBusData"."MB[772].11_CyFlac_L_HMI_Show",
+	                          PreMan1 := "Data_ModBusData"."MB[774].9_CyFlac_L_Manaul_On",
+	                          PreMan2 := #empty,
+	                          SD1 := "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1",
+	                          SD2 := "AlwaysFALSE",
+	                          Valve_Output := "CyFlac_L",
+	                          Count_RST := "Data_ModBusData"."MB[777].10_CyFlac_L_Reset",
+	                          Reset_Comfirm_bit:="Data_ModBusData"."MB[783].12_CyFlac_L_Confirm",
+	                          Count_CV := "Data_ModBusData"."MB[1012]_CYFLAG_L_COUNT",
+	                          Count := "Data_Valve_Out".CyFlac_L.Count);
+	
+	
+	
+	IF "Data_Option_Code"."OP[66]I_Valve" = FALSE
+	THEN
+	    
+	    //*****V1_R*****//
+	    "Valve_output_single_set"(Interlock := "AlwaysFALSE",
+	                              Prem_1 := "Data_Valve_Out".V1_R.Auto.Prem_1,
+	                              Prem_2 := "AlwaysFALSE",
+	                              Side := 1,
+	                              Reset_INFO_NUM := 13,
+	                              InOut_1 := "Data_Valve_Out".V1_R,
+	                              HMI_Show := "Data_ModBusData"."MB[772].12_V1_R_HMI_Show",
+	                              PreMan1 := #empty,
+	                              PreMan2 := "Data_ModBusData"."MB[774].10_V1_R_Manaul_On",
+	                              SD1 := "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3",
+	                              SD2 := "AlwaysFALSE",
+	                              Valve_Output := "V1_R_V04",
+	                              Count_RST := "Data_ModBusData"."MB[777].11_V1_R_Reset",
+	                              Reset_Comfirm_bit := "Data_ModBusData"."MB[783].13_V1_R_Confirm",
+	                              Count_CV := "Data_ModBusData"."MB[1013]_V1R_COUNT",
+	                              Count := "Data_Valve_Out".V1_R.Count);
+	    
+	END_IF;
+	
+	
+	//*****V2_R*****//
+	"Valve_output_single_set"(Interlock := "AlwaysFALSE",
+	                          Prem_1 := "Data_Valve_Out".V2_R.Auto.Prem_1,
+	                          Prem_2 := "AlwaysFALSE",
+	                          Side:=1,
+	                          Reset_INFO_NUM:=14,
+	                          InOut_1:="Data_Valve_Out".V2_R,
+	                          HMI_Show:="Data_ModBusData"."MB[772].13_V2_R_HMI_Show",
+	                          PreMan1 := #empty,
+	                          PreMan2 := "Data_ModBusData"."MB[774].11_V2_R_Manaul_On",
+	                          SD1 :=  "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3",
+	                          SD2 := "AlwaysFALSE",
+	                          Valve_Output := "V2_R",
+	                          Count_RST := "Data_ModBusData"."MB[777].12_V2_R_Reset",
+	                          Reset_Comfirm_bit:="Data_ModBusData"."MB[783].14_V2_R_Confirm",
+	                          Count_CV := "Data_ModBusData"."MB[1014]_V2R_COUNT",
+	                          Count := "Data_Valve_Out".V2_R.Count);
+	
+	
+	//*****V3_R*****//
+	"Valve_output_single_set"(Interlock := "Data_Valve_Out".V3_R.Manual.Lock,
+	                          Prem_1 := "Data_Valve_Out".V3_R.Auto.Prem_1,
+	                          Prem_2 := "AlwaysFALSE",
+	                          Side:=1,
+	                          Reset_INFO_NUM:=15,
+	                          InOut_1:="Data_Valve_Out".V3_R,
+	                          HMI_Show:="Data_ModBusData"."MB[772].14_V3_R_HMI_Show",
+	                          PreMan1 := #empty,
+	                          PreMan2 := "Data_ModBusData"."MB[774].12_V3_R_Manaul_On",
+	                          SD1 :=  "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3",
+	                          SD2 := "AlwaysFALSE",
+	                          Valve_Output := "V3_R",
+	                          Count_RST := "Data_ModBusData"."MB[777].13_V3_R_Reset",
+	                          Reset_Comfirm_bit:="Data_ModBusData"."MB[783].15_V3_R_Confirm",
+	                          Count_CV := "Data_ModBusData"."MB[1015]_V3R_COUNT",
+	                          Count := "Data_Valve_Out".V3_R.Count);
+	
+	
+	//*****V4_R*****//
+	"Valve_output_single_set"(Interlock := "Data_Valve_Out".V4_R.Manual.Lock,
+	                          Prem_1 := "Data_Valve_Out".V4_R.Auto.Prem_1,
+	                          Prem_2 := "AlwaysFALSE",
+	                          Side:=1,
+	                          Reset_INFO_NUM:=16,
+	                          InOut_1:="Data_Valve_Out".V4_R,
+	                          HMI_Show:="Data_ModBusData"."MB[772].15_V4_R_HMI_Show",
+	                          PreMan1 := #empty,
+	                          PreMan2 := "Data_ModBusData"."MB[774].13_V4_R_Manaul_On",
+	                          SD1 :=  "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3",
+	                          SD2 := "AlwaysFALSE",
+	                          Valve_Output := "V4_R",
+	                          Count_RST := "Data_ModBusData"."MB[777].14_V4_R_Reset",
+	                          Reset_Comfirm_bit:="Data_ModBusData"."MB[783].0_V4_R_Confirm",
+	                          Count_CV := "Data_ModBusData"."MB[1016]_V4R_COUNT",
+	                          Count := "Data_Valve_Out".V4_R.Count);
+	
+	
+	//*****V5_R*****//
+	"Valve_output_single_set"(Interlock := "Data_Valve_Out".V5_R.Manual.Lock,
+	                          Prem_1 := "Data_Valve_Out".V5_R.Auto.Prem_1,
+	                          Prem_2 := "AlwaysFALSE",
+	                          Side:=1,
+	                          Reset_INFO_NUM:=17,
+	                          InOut_1:="Data_Valve_Out".V5_R,
+	                          HMI_Show:="Data_ModBusData"."MB[772].0_V5_R_HMI_Show",
+	                          PreMan1 := #empty,
+	                          PreMan2 :=  "Data_ModBusData"."MB[774].14_V5_R_Manaul_On",
+	                          SD1 :=  "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3",
+	                          SD2 := "AlwaysFALSE",
+	                          Valve_Output := "V5_R",
+	                          Count_RST := "Data_ModBusData"."MB[777].15_V5_R_Reset",
+	                          Reset_Comfirm_bit:= "Data_ModBusData"."MB[783].1_V5_R_Confirm",
+	                          Count_CV := "Data_ModBusData"."MB[1017]_V5R_COUNT",
+	                          Count := "Data_Valve_Out".V5_R.Count);
+	
+	
+	//*****V6_R*****//
+	"Valve_output_single_set"(Interlock := "AlwaysFALSE",
+	                          Prem_1 := "Data_Valve_Out".V6_R.Auto.Prem_1,
+	                          Prem_2 := "AlwaysFALSE",
+	                          Side:=1,
+	                          Reset_INFO_NUM:=18,
+	                          InOut_1:="Data_Valve_Out".V6_R,
+	                          HMI_Show:="Data_ModBusData"."MB[772].1_V6_R_HMI_Show",
+	                          PreMan1 := #empty,
+	                          PreMan2 := "Data_ModBusData"."MB[774].15_V6_R_Manaul_On",
+	                          SD1 :=  "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3",
+	                          SD2 := "AlwaysFALSE",
+	                          Valve_Output := "V6_R",
+	                          Count_RST := "Data_ModBusData"."MB[777].0_V6_R_Reset",
+	                          Reset_Comfirm_bit:="Data_ModBusData"."MB[783].2_V6_R_Confirm",
+	                          Count_CV := "Data_ModBusData"."MB[1018]_V6R_COUNT",
+	                          Count := "Data_Valve_Out".V6_R.Count);
+	
+	
+	//*****V7_R*****//
+	
+	    "Valve_output_single_set"(Interlock := "AlwaysFALSE",
+	                              Prem_1 := "Data_Valve_Out".V7_R.Auto.Prem_1,
+	                              Prem_2 := "AlwaysFALSE",
+	                              Side := 1,
+	                              Reset_INFO_NUM:=19,
+	                              InOut_1 := "Data_Valve_Out".V7_R,
+	                              HMI_Show := "Data_ModBusData"."MB[772].2_V7_R_HMI_Show",
+	                              PreMan1 := #empty,
+	                              PreMan2 := "Data_ModBusData"."MB[774].0_V7_R_Manaul_On",
+	                              SD1 :=  "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3",
+	                              SD2 := "AlwaysFALSE",
+	                              Valve_Output := "Data_Valve_Out".Valve_7_Temp_R,
+	                              Count_RST := "Data_ModBusData"."MB[777].1_V7_R_Reset",
+	                              Reset_Comfirm_bit:="Data_ModBusData"."MB[783].3_V7_R_Confirm",
+	                              Count_CV := "Data_ModBusData"."MB[1019]_V7R_COUNT",
+	                              Count := "Data_Valve_Out".V7_R.Count);
+	
+	    IF "Data_Option_Code"."OP[27]_AirOpCylinderValve"
+	    THEN
+	        "Data_Valve_Out".V0_SB_INFO_R := 20;
+	    
+	    ELSE
+	        "Data_Valve_Out".V0_SB_INFO_R := 24;
+	      
+	    END_IF;
+	
+	//*****V0_R_SB*****//
+	//
+	
+	    IF "Data_Option_Code"."OP[66]I_Valve" = FALSE
+	    THEN
+	        "Valve_output_single_set"(Interlock := "AlwaysFALSE",
+	                                  Prem_1 := "Data_Valve_Out".V0_R_SB.Auto.Prem_1,
+	                                  Prem_2 := "AlwaysFALSE",
+	                                  Side := 1,
+	                                  Reset_INFO_NUM := "Data_Valve_Out".V0_SB_INFO_R,
+	                                  InOut_1 := "Data_Valve_Out".V0_R_SB,
+	                                  HMI_Show := "Data_ModBusData"."MB[772].3_V0_R_SB_HMI_Show",
+	                                  PreMan1 := #empty,
+	                                  PreMan2 := "Data_ModBusData"."MB[774].1_V0_R_SB_Manaul_On",
+	                                  SD1 := "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3",
+	                                  SD2 := "AlwaysFALSE",
+	                                  Valve_Output := "V0_R_SB",
+	                                  Count_RST := "Data_ModBusData"."MB[777].2_V0_R_SB_Reset",
+	                                  Reset_Comfirm_bit := "Data_ModBusData"."MB[783].4_V0_R_SB_Confirm",
+	                                  Count_CV := "Data_ModBusData"."MB[1020]_V0R_COUNT",
+	                                  Count := "Data_Valve_Out".V0_R_SB.Count);
+	        
+	        
+	        
+	    
+	        
+	    END_IF;
+	
+	//*****V4_1_R*****//
+	"Valve_output_single_set"(Interlock := "AlwaysFALSE",
+	                          Prem_1 := "Data_Valve_Out".V4_1_R.Auto.Prem_1,
+	                          Prem_2 := "AlwaysFALSE",
+	                          Side:=1,
+	                          Reset_INFO_NUM:=21,
+	                          InOut_1:="Data_Valve_Out".V4_1_R,
+	                          HMI_Show:="Data_ModBusData"."MB[772].4_V4_1_R_HMI_Show",
+	                          PreMan1 :=#empty,
+	                          PreMan2 := "Data_ModBusData"."MB[774].2_V4_1_R_Manaul_On",
+	                          SD1 :=  "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3",
+	                          SD2 := "AlwaysFALSE",
+	                          Valve_Output := "V4_1_R",
+	                          Count_RST := "Data_ModBusData"."MB[777].3_V4_1_R_Reset",
+	                          Reset_Comfirm_bit:="Data_ModBusData"."MB[783].5_V4_1_R_Confirm",
+	                          Count_CV := "Data_ModBusData"."MB[1021]_V4_1R_COUNT",
+	                          Count := "Data_Valve_Out".V4_1_R.Count);
+	
+	//*****CyFlac_R*****//
+	"Valve_output_single_set"(Interlock := "AlwaysFALSE",
+	                          Prem_1 := "Data_Valve_Out".CyFlac_R.Auto.Prem_1,
+	                          Prem_2 := "AlwaysFALSE",
+	                          Side:=1,
+	                          Reset_INFO_NUM:=22,
+	                          InOut_1:="Data_Valve_Out".CyFlac_R,
+	                          HMI_Show:="Data_ModBusData"."MB[772].5_CyFlac_R_HMI_Show",
+	                          PreMan1 := #empty,
+	                          PreMan2 := "Data_ModBusData"."MB[774].3_CyFlac_R_Manaul_On",
+	                          SD1 :=  "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3",
+	                          SD2 := "AlwaysFALSE",
+	                          Valve_Output := "CyFlac_R",
+	                          Count_RST := "Data_ModBusData"."MB[777].4_CyFlac_R_Reset",
+	                          Reset_Comfirm_bit:="Data_ModBusData"."MB[783].6_CyFlac_R_Confirm",
+	                          Count_CV := "Data_ModBusData"."MB[1022]_CYFLAG_R_COUNT",
+	                          Count := "Data_Valve_Out".CyFlac_R.Count);
+	
+	
+	
+	
+	"Valve_output_single_set_V29"(Interlock := "AlwaysFALSE",
+	                          Prem_1 := "Data_Valve_Out".V29.Auto.Prem_1,
+	                          Prem_2 := "Data_Valve_Out".V29.Auto.Prem_2,
+	                          Side := 2,
+	                          Reset_INFO_NUM := 53,
+	                          Enable:="Data_ModBusData"."MB[800].4_V29_Enable",
+	                          Requst:="Data_Digital_Alarm".REMOTE_V29.NL_AL,
+	                          InOut_1 := "Data_Valve_Out".V29,
+	                          HMI_Show := "Data_ModBusData".MB_Bool2[795].%X8,
+	                          PreMan1 := "Data_ModBusData".MB_Bool2[795].%X9,
+	                          PreMan2 := "Data_ModBusData"."MB[787].4_V29_Manaul_On_R",
+	                          SD1 := "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1",
+	                          SD2 :=  "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3",
+	                          Valve_Output := "V29",
+	                          Count_RST := "Data_ModBusData".MB_Bool2[795].%X10,
+	                          Reset_Comfirm_bit := "Data_ModBusData".MB_Bool2[795].%X11,
+	                          Count_CV := "Data_ModBusData"."MB[1358]_V29_Valve_Count",
+	                          Count := "Data_Valve_Out".V29.Count);
+	
+	
+	"Valve_output_single_set_V29"(Interlock := "AlwaysFALSE",
+	                          Prem_1 := "Data_Valve_Out"."V29-1".Auto.Prem_1,
+	                          Prem_2 := "Data_Valve_Out"."V29-1".Auto.Prem_2,
+	                          Side := 2,
+	                          Reset_INFO_NUM := 54,
+	                          Enable:="Data_ModBusData"."MB[800].5_V29_1_Enable",
+	                          Requst:="Data_Digital_Alarm".REMOTE_V29_1.NL_AL,
+	                          InOut_1 := "Data_Valve_Out"."V29-1",
+	                          HMI_Show := "Data_ModBusData".MB_Bool2[795].%X12,
+	                          PreMan1 := "Data_ModBusData".MB_Bool2[795].%X13,
+	                          PreMan2 := "Data_ModBusData"."MB[787].5_V29-1_Manaul_On_R",
+	                          SD1 := "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1",
+	                          SD2 :=  "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3",
+	                          Valve_Output := "V29-1",
+	                          Count_RST := "Data_ModBusData".MB_Bool2[795].%X14,
+	                          Reset_Comfirm_bit := "Data_ModBusData".MB_Bool2[795].%X15,
+	                          Count_CV := "Data_ModBusData"."MB[1359]_V29-1_Valve_Count",
+	                          Count := "Data_Valve_Out"."V29-1".Count);
+	
+	"Valve_output_single_set_V29"(Interlock := "AlwaysFALSE",
+	                          Prem_1 := "Data_Valve_Out"."V29-2".Auto.Prem_1,
+	                          Prem_2 := "Data_Valve_Out"."V29-2".Auto.Prem_2,
+	                          Side := 2,
+	                          Reset_INFO_NUM := 55,
+	                          Enable:="Data_ModBusData"."MB[800].6_V29_2_Enable",
+	                          Requst:="Data_Digital_Alarm".REMOTE_V29_2.NL_AL,
+	                          InOut_1 := "Data_Valve_Out"."V29-2",
+	                          HMI_Show := "Data_ModBusData".MB_Bool2[795].%X0,
+	                          PreMan1 := "Data_ModBusData".MB_Bool2[795].%X1,
+	                          PreMan2 := "Data_ModBusData"."MB[787].6_V29-2_Manaul_On_R",
+	                          SD1 := "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1",
+	                          SD2 :=  "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3",
+	                          Valve_Output := "V29-2",
+	                          Count_RST := "Data_ModBusData".MB_Bool2[795].%X2,
+	                          Reset_Comfirm_bit := "Data_ModBusData".MB_Bool2[795].%X3,
+	                          Count_CV := "Data_ModBusData"."MB[1360]_V29-2_Valve_Count",
+	                          Count := "Data_Valve_Out"."V29-2".Count);
+	
+	
+	"Valve_output_single_set_V29"(Interlock := "AlwaysFALSE",
+	                          Prem_1 := "Data_Valve_Out"."V29-3".Auto.Prem_1,
+	                          Prem_2 := "Data_Valve_Out"."V29-3".Auto.Prem_2,
+	                          Side := 2,
+	                          Reset_INFO_NUM := 56,
+	                          Enable:="Data_ModBusData"."MB[800].7_V29_3_Enable",
+	                          Requst:="Data_Digital_Alarm".REMOTE_V29_3.NL_AL,
+	                          InOut_1 := "Data_Valve_Out"."V29-3",
+	                          HMI_Show := "Data_ModBusData".MB_Bool2[795].%X4,
+	                          PreMan1 := "Data_ModBusData".MB_Bool2[795].%X5,
+	                          PreMan2 := "Data_ModBusData"."MB[787].7_V29-3_Manaul_On_R",
+	                          SD1 := "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1",
+	                          SD2 :=  "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3",
+	                          Valve_Output := "V29-3",
+	                          Count_RST := "Data_ModBusData".MB_Bool2[795].%X6,
+	                          Reset_Comfirm_bit := "Data_ModBusData".MB_Bool2[795].%X7,
+	                          Count_CV := "Data_ModBusData"."MB[1361]_V29-3_Valve_Count",
+	                          Count := "Data_Valve_Out"."V29-3".Count);
+	
+	
+END_FUNCTION_BLOCK
+

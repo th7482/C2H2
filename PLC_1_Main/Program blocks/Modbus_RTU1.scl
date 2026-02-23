@@ -1,0 +1,62 @@
+﻿ORGANIZATION_BLOCK "Modbus_RTU1"
+TITLE = "Main Program Sweep (Cycle)"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_TEMP 
+      RDREC_DONE : Bool;
+   END_VAR
+
+
+BEGIN
+	"MB_COMM_LOAD_DB"(REQ:="Modbus_On_Starup",
+	                  "PORT":="Local~CB_1241_(RS485)",
+	                  BAUD:=115200,
+	                  PARITY:=0,
+	                  DONE=>"Modbus_Port Set OK",
+	                  MB_DB:="MB_SLAVE_DB");
+	
+	
+	"MB_SLAVE_DB"(MB_ADDR:=1,
+	              MB_HOLD_REG:=P#DB100.DBX0.0 word 1600);
+	
+	"IEC_Timer_0_DB".TON(IN := "Modbus_Port Set OK",
+	                     PT := T#50ms);
+	"IEC_Timer_0_DB_1".TON(IN:="Modbus_On_Starup",
+	                       PT:=T#50ms);
+	
+	
+	REGION CPU IP GSV
+	    "RDREC_DB"(REQ := "RDREC_ON",
+	               ID := "Local~PROFINET_interface_1",
+	               INDEX := 16#8080,
+	               MLEN := 0,
+	               RECORD := "RDREC_DATA_DB".RDREC_M0);
+	    
+	    IF "RDREC_DB".VALID
+	    THEN
+	        #RDREC_DONE := TRUE;
+	    END_IF;
+	        
+	       IF #RDREC_DONE
+	    THEN
+	        "RDREC_ON" := FALSE;
+	    END_IF;
+	END_REGION
+	
+	
+	IF "IEC_Timer_0_DB".Q = TRUE
+	THEN
+	    "Modbus_On_Starup" := FALSE;
+	END_IF;
+	
+	
+	IF "IEC_Timer_0_DB_1".Q = TRUE
+	THEN
+	    "Modbus_Port Set OK" := FALSE;
+	END_IF;
+	
+	
+	//Test3
+	
+END_ORGANIZATION_BLOCK
+

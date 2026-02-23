@@ -1,0 +1,1713 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V18" />
+  <SW.Blocks.GlobalDB ID="0">
+    <AttributeList>
+      <AutoNumber>true</AutoNumber>
+      <DBAccessibleFromOPCUA>false</DBAccessibleFromOPCUA>
+      <HeaderAuthor />
+      <HeaderFamily />
+      <HeaderName />
+      <HeaderVersion>0.1</HeaderVersion>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Static">
+    <Member Name="V1_L" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int">
+                  <StartValue>0</StartValue>
+                </Member>
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V2_L" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int">
+                  <StartValue>0</StartValue>
+                </Member>
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V3_L" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V4_L" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V5_L" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V6_L" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V7_L" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V0_L_SB" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V44" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V10HP" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V11_LP" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V4_1_L" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="CyFlac_L" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V1_R" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V2_R" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V3_R" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V4_R" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V5_R" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V6_R" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V7_R" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V0_R_SB" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V4_1_R" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="CyFlac_R" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V24" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V29" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V29-1" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V29-2" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V29-3" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Common_Valve" Datatype="&quot;Valve_Out&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Auto" Datatype="Struct">
+            <Member Name="Prem_1" Datatype="Bool" />
+            <Member Name="Prem_2" Datatype="Bool" />
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Manual" Datatype="Struct">
+            <Member Name="HMI_Show" Datatype="Bool" />
+            <Member Name="On" Datatype="Bool" />
+            <Member Name="RisingEdge1" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge2" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="RisingEdge3" Datatype="Struct">
+              <Member Name="temp" Datatype="Bool" />
+              <Member Name="Q" Datatype="Bool" />
+            </Member>
+            <Member Name="Lock" Datatype="Bool" />
+          </Member>
+          <Member Name="Count" Datatype="IEC_COUNTER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="CU" Datatype="Bool" />
+                <Member Name="CD" Datatype="Bool" />
+                <Member Name="R" Datatype="Bool" />
+                <Member Name="LD" Datatype="Bool" />
+                <Member Name="QU" Datatype="Bool" />
+                <Member Name="QD" Datatype="Bool" />
+                <Member Name="PV" Datatype="Int" />
+                <Member Name="CV" Datatype="Int" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="HMI_Valve_TEMP" Datatype="Struct" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Member Name="POP_Off_Bit" Datatype="Bool">
+        <AttributeList>
+          <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+        </AttributeList>
+      </Member>
+    </Member>
+    <Member Name="HMIl_Val_Prem" Datatype="Struct" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Member Name="Manual_Prem_L" Datatype="Bool">
+        <AttributeList>
+          <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+        </AttributeList>
+      </Member>
+      <Member Name="Manual_Prem_R" Datatype="Bool">
+        <AttributeList>
+          <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+        </AttributeList>
+      </Member>
+      <Member Name="RisingData" Datatype="Struct">
+        <AttributeList>
+          <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+        </AttributeList>
+        <Member Name="temp" Datatype="Bool">
+          <AttributeList>
+            <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+          </AttributeList>
+        </Member>
+        <Member Name="Q" Datatype="Bool">
+          <AttributeList>
+            <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+          </AttributeList>
+        </Member>
+      </Member>
+      <Member Name="RisingData1" Datatype="Struct">
+        <AttributeList>
+          <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+        </AttributeList>
+        <Member Name="temp" Datatype="Bool">
+          <AttributeList>
+            <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+          </AttributeList>
+        </Member>
+        <Member Name="Q" Datatype="Bool">
+          <AttributeList>
+            <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+          </AttributeList>
+        </Member>
+      </Member>
+      <Member Name="RisingData2" Datatype="Struct">
+        <AttributeList>
+          <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+        </AttributeList>
+        <Member Name="temp" Datatype="Bool">
+          <AttributeList>
+            <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+          </AttributeList>
+        </Member>
+        <Member Name="Q" Datatype="Bool">
+          <AttributeList>
+            <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+          </AttributeList>
+        </Member>
+      </Member>
+      <Member Name="RisingData3" Datatype="Struct">
+        <AttributeList>
+          <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+        </AttributeList>
+        <Member Name="temp" Datatype="Bool">
+          <AttributeList>
+            <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+          </AttributeList>
+        </Member>
+        <Member Name="Q" Datatype="Bool">
+          <AttributeList>
+            <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+          </AttributeList>
+        </Member>
+      </Member>
+    </Member>
+    <Member Name="Valve_7_Temp_L" Datatype="Bool" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Valve_7_Temp_R" Datatype="Bool" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Valve_44_Temp" Datatype="Bool" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Valve_12_Temp" Datatype="Bool" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Valve_24_Temp" Datatype="Bool" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="Reset_Ons" Datatype="Struct" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Member Name="temp" Datatype="Bool">
+        <AttributeList>
+          <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+        </AttributeList>
+      </Member>
+      <Member Name="q" Datatype="Bool">
+        <AttributeList>
+          <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+        </AttributeList>
+      </Member>
+    </Member>
+    <Member Name="Reset_Ons_1" Datatype="Struct" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Member Name="temp" Datatype="Bool">
+        <AttributeList>
+          <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+        </AttributeList>
+      </Member>
+      <Member Name="q" Datatype="Bool">
+        <AttributeList>
+          <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+        </AttributeList>
+      </Member>
+    </Member>
+    <Member Name="V0_SB_INFO_R" Datatype="Int" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="V0_SB_INFO_L" Datatype="Int" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="V24_Lock_L" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="V24_Lock_R" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+  </Section>
+</Sections></Interface>
+      <IsOnlyStoredInLoadMemory>false</IsOnlyStoredInLoadMemory>
+      <IsRetainMemResEnabled>false</IsRetainMemResEnabled>
+      <IsWriteProtectedInAS>false</IsWriteProtectedInAS>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <MemoryReserve>0</MemoryReserve>
+      <Name>Data_Valve_Out</Name>
+      <Namespace />
+      <Number>5</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="4" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="5" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="6" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.GlobalDB>
+</Document>

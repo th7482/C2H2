@@ -1,0 +1,33 @@
+﻿FUNCTION "Expiration Date" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      Enable : Bool;
+   END_VAR
+
+   VAR_IN_OUT 
+      "Current Year" : Word;
+      "Current Month" : Word;
+      "Current Date" : Word;
+      EXP_Year : Word;
+      EXP_Month : Word;
+      EXP_Date : Word;
+      "Expiration date Alarm" : Bool;
+   END_VAR
+
+
+BEGIN
+	IF #Enable = TRUE
+	THEN
+	    IF #"Current Year" > #EXP_Year
+	        OR ((#"Current Year" = #EXP_Year) AND (#"Current Month" > #EXP_Month))
+	        OR ((#"Current Year" = #EXP_Year) AND (#"Current Month" = #EXP_Month) AND (#"Current Date" > #EXP_Date))
+	    THEN
+	        #"Expiration date Alarm" := TRUE;
+	    ELSE
+	        #"Expiration date Alarm" := FALSE;
+	    END_IF;
+	END_IF;
+	    
+END_FUNCTION
+

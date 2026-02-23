@@ -1,0 +1,659 @@
+﻿FUNCTION_BLOCK "Analog_Alarm"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+
+BEGIN
+	    
+	    REGION AI Delay
+	        //AI Value SCALE  *ERROR已加進去analog Data type與PT/WT的FC內
+	        //
+	        //PT1_L 
+	        
+	        "AI_Converter_PT"(AI_Input := "PT1_L",
+	                          InOut_1 := "Data_Analog_Data".AI1_PT1_L);
+	        
+	        
+	        IF "Data_ModBusData"."MB[784].11_PT1_L_Net_Bit"
+	        THEN
+	            
+	            "Data_Analog_Data".PT1_NetPRoduct_temp_L := "Data_ModBusData"."MB[221]_PT1_L_Net_Prod" * 10;
+	            "Data_ModBusData"."MB[784].11_PT1_L_Net_Bit" := FALSE;
+	        END_IF;
+	        
+	        
+	        
+	        IF "Data_MODE".LEFT.MODE.STATUS = 1
+	        THEN
+	            IF "Data_Analog_Data".AI1_PT1_L.Display > 0 AND "Data_Analog_Data".PT1_NetPRoduct_temp_L > "Data_Analog_Data".AI1_PT1_L.Display
+	            THEN
+	                "Data_ModBusData"."MB[82]_PT1_L_Persen_Value" := REAL_TO_INT((INT_TO_REAL("Data_Analog_Data".AI1_PT1_L.Display) / INT_TO_REAL("Data_Analog_Data".PT1_NetPRoduct_temp_L)) * 1000);
+	            ELSIF "Data_Analog_Data".AI1_PT1_L.Display > 0 AND "Data_Analog_Data".PT1_NetPRoduct_temp_L < "Data_Analog_Data".AI1_PT1_L.Display
+	            THEN
+	                "Data_ModBusData"."MB[82]_PT1_L_Persen_Value" := 1000;
+	                
+	            ELSIF
+	                "Data_Analog_Data".AI1_PT1_L.Display < 0
+	            THEN
+	                "Data_ModBusData"."MB[82]_PT1_L_Persen_Value" := 0;
+	            END_IF;
+	        ELSE
+	            "Data_ModBusData"."MB[82]_PT1_L_Persen_Value" := 0;
+	        END_IF;
+	        
+	        
+	        
+	        
+	        //PT2_L
+	        "AI_Converter_PT"(AI_Input := "PT2_L",
+	                          InOut_1 := "Data_Analog_Data".AI2_PT2_L);
+	        
+	        
+	        //Scale_L_1  // WT///
+	        "AI_Converter_WT"(AI_Input := "Scale_L_1",
+	                          InOut_1 := "Data_Analog_Data".AI3_SCALE_L);
+	        
+	        
+	        
+	        
+	        //清掉Net Bit first time set mapping
+	        IF "Data_ModBusData"."MB[778].8_Scale_L_Net_Bit"
+	        THEN
+	            "Data_ModBusData"."MB[778].8_Scale_L_Net_Bit" := FALSE;
+	        END_IF;
+	        IF "Data_ModBusData"."MB[779].14_Scale_L2_Net_Bit"
+	        THEN
+	            "Data_ModBusData"."MB[779].14_Scale_L2_Net_Bit" := FALSE;
+	        END_IF;
+	        
+	        
+	        
+	        //PT5_L
+	        "AI_Converter_PT"(AI_Input := "PT5_L",
+	                          InOut_1 := "Data_Analog_Data".AI4_PT5_L);
+	        
+	        //PT1_R/////////////
+	        "AI_Converter_PT"(AI_Input := "PT1_R",
+	                          InOut_1 := "Data_Analog_Data".AI5_PT1_R);
+	        
+	        IF "Data_ModBusData"."MB[784].12_PT1_R_Net_Bit"
+	        THEN
+	            
+	            "Data_Analog_Data".PT1_NetPRoduct_temp_R := "Data_ModBusData"."MB[222]_PT1_R_Net_Prod" * 10;
+	            "Data_ModBusData"."MB[784].12_PT1_R_Net_Bit" := FALSE;
+	        END_IF;
+	        
+	        IF "Data_MODE".RIGHT.MODE.STATUS = 1
+	        THEN
+	            IF "Data_Analog_Data".AI5_PT1_R.Display > 0 AND "Data_Analog_Data".PT1_NetPRoduct_temp_R > "Data_Analog_Data".AI5_PT1_R.Display
+	            THEN
+	                "Data_ModBusData"."MB[83]_PT1_R_Persen_Value" := REAL_TO_INT((INT_TO_REAL("Data_Analog_Data".AI5_PT1_R.Display) / INT_TO_REAL("Data_Analog_Data".PT1_NetPRoduct_temp_R)) * 1000);
+	                
+	            ELSIF "Data_Analog_Data".AI5_PT1_R.Display > 0 AND "Data_Analog_Data".PT1_NetPRoduct_temp_R < "Data_Analog_Data".AI5_PT1_R.Display
+	            THEN
+	                "Data_ModBusData"."MB[83]_PT1_R_Persen_Value" := 1000;
+	                
+	            ELSIF "Data_Analog_Data".AI5_PT1_R.Display < 0
+	            THEN
+	                "Data_ModBusData"."MB[83]_PT1_R_Persen_Value" := 0;
+	            END_IF;
+	        ELSE
+	            "Data_ModBusData"."MB[83]_PT1_R_Persen_Value" := 0;
+	        END_IF;
+	        
+	        //PT2_R/////////////
+	        "AI_Converter_PT"(AI_Input := "PT2_R",
+	                          InOut_1 := "Data_Analog_Data".AI6_PT2_R);
+	        
+	        //Scale_R_1  // WT///
+	        "AI_Converter_WT"(AI_Input := "Scale_R_1",
+	                          InOut_1 := "Data_Analog_Data".AI7_SCALE_R);
+	        
+	        
+	        
+	        
+	        //清掉Net Bit first time set mapping
+	        IF "Data_ModBusData"."MB[778].9_Scale_R_Net_Bit"
+	        THEN
+	            "Data_ModBusData"."MB[778].9_Scale_R_Net_Bit" := FALSE;
+	        END_IF;
+	        
+	        
+	        
+	        IF "Data_ModBusData"."MB[779].15_Scale_R2_Net_Bit"
+	        THEN
+	            "Data_ModBusData"."MB[779].15_Scale_R2_Net_Bit" := FALSE;
+	        END_IF;
+	        
+	        
+	        //PT8/////////////
+	        "AI_Converter_PT"(AI_Input := "PT8",
+	                          InOut_1 := "Data_Analog_Data".AI8_PT8);
+	        
+	        // //PT3/////////////
+	        // "AI_Converter_PT"(AI_Input := "PT3",
+	        //                   InOut_1 := "Data_Analog_Data".AI9_PT3);
+	        
+	        // //PT4/////////////
+	        // "AI_Converter_PT"(AI_Input := "PT4",
+	        //                   InOut_1 := "Data_Analog_Data".AI10_PT4);
+	        
+	        // IF "Data_Option_Code"."OP[17]_DualVenturi"
+	        // THEN
+	        //     //PT5_R/////////////
+	        //     "AI_Converter_PT"(AI_Input := "PT5_R",
+	        //                       InOut_1 := "Data_Analog_Data".AI11_PT5_R);
+	        // END_IF;
+	        
+	        // IF "Data_Option_Code"."OP[44]_PT-9"
+	        // THEN
+	        
+	        //     //PT9/////////////
+	        //     "AI_Converter_PT"(AI_Input := "PT9",
+	        //                       InOut_1 := "Data_Analog_Data".AI12_PT9);
+	        // END_IF;
+	        
+	        
+	        
+	        IF "Data_Option_Code"."OP[60]PT11"
+	        THEN
+	            "AI_Converter_PT"(AI_Input := "PT11_L",
+	                              InOut_1 := "Data_Analog_Data".AI13_PT11_L);
+	            
+	            "AI_Converter_PT"(AI_Input := "PT11_R",
+	                              InOut_1 := "Data_Analog_Data".AI14_PT11_R);
+	            
+	            
+	        END_IF;
+	        
+	        
+	        
+	        //HEAT TRACE L
+	        //
+	        
+	        
+	        
+	        //AI 多狀態Alarm
+	        
+	        
+	        ////////////////////AI1_PT1-L////////////////////////////////////////////////
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI1_PT1_L.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI1_1,
+	                           InOut_1 := "Data_Analog_Alarm"."AI1_1_LOW_PROCESS_CYL_PT1-L_F");
+	        
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI1_PT1_L.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI1_2,
+	                           InOut_1 := "Data_Analog_Alarm"."AI1_2_V_LOW_PROCESS_CYL_PT1-L_F");
+	        
+	        REGION AI1_3_LOW_VACUUM_PT1-L_NL
+	            "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI1_PT1_L.Display,
+	                               Map_Source := "Data_ModBusData".MB_AI1_3,
+	                               InOut_1 := "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL");
+	            
+	        END_REGION
+	        
+	        
+	        REGION AI1_4_LOW_PURGE_PRES_PT1-L_S
+	            "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI1_PT1_L.Display,
+	                               Map_Source := "Data_ModBusData".MB_AI1_4,
+	                               InOut_1 := "Data_Analog_Alarm"."AI1_4_LOW_PURGE_PRES_PT1-L_S");
+	            
+	            
+	        END_REGION
+	        
+	        
+	        REGION AI1_5_HIGH_PRESS_PT1-L_S
+	            "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI1_PT1_L.Display,
+	                               Map_Source := "Data_ModBusData".MB_AI1_5,
+	                               InOut_1 := "Data_Analog_Alarm"."AI1_5_HIGH_PRESS_PT1-L_S");
+	            
+	        END_REGION
+	        
+	        
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI1_PT1_L.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI1_6,
+	                           InOut_1 := "Data_Analog_Alarm"."AI1_6_LOW_HP_PURGE_PT1-L_F");
+	        
+	        REGION "Data_Analog_Alarm"."AI1_7_RgtSideNotInStdby_PT1-L_F"
+	            "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI1_PT1_L.Display,
+	                               Map_Source := "Data_ModBusData".MB_AI1_7,
+	                               InOut_1 := "Data_Analog_Alarm"."AI1_7_RgtSideNotInStdby_PT1-L_F");
+	            
+	        END_REGION
+	        
+	        
+	        
+	        REGION AI1_8_VALVE_4_LOCK-OUT_PT1-L_NL
+	            "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI1_PT1_L.Display,
+	                               Map_Source := "Data_ModBusData".MB_AI1_8,
+	                               InOut_1 := "Data_Analog_Alarm"."AI1_8_VALVE_4_LOCK-OUT_PT1-L_NL");
+	            
+	            
+	        END_REGION
+	        
+	        
+	        REGION AI1_9_Valve 5_Lock-Out _PT1-L_NL
+	            "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI1_PT1_L.Display,
+	                               Map_Source := "Data_ModBusData".MB_AI1_9,
+	                               InOut_1 := "Data_Analog_Alarm"."AI1_9_Valve 5_Lock-Out _PT1-L_NL");
+	            
+	        END_REGION
+	        
+	        
+	        
+	        
+	        
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI1_PT1_L.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI1_10,
+	                           InOut_1 := "Data_Analog_Alarm"."AI1_10_HIGH_HP_PURGE_PT1-L_F");
+	        
+	        // REGION AI1_17_OVERLAP_PID-L_PT1-L_SC
+	        //     "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI1_PT1_L.Display,
+	        //                        Map_Codition:=_int_in_,
+	        //                        Map_Type:=_int_in_,
+	        //                        Map_DelayTime:=_int_in_,
+	        //                        Map_Setpoint:=_int_in_,
+	        //                        InOut_1 := "Data_Analog_Alarm"."AI1_17_OVERLAP_PID-L_PT1-L_SC");
+	        
+	        
+	        // END_REGION
+	        
+	        
+	        // REGION AI1_18_V3_OPEN_OVRLP-L_PT1-L_SC
+	        //     "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI1_PT1_L.Display,
+	        //                        Map_Codition:=_int_in_,
+	        //                        Map_Type:=_int_in_,
+	        //                        Map_DelayTime:=_int_in_,
+	        //                        Map_Setpoint:=_int_in_,
+	        //                        InOut_1 := "Data_Analog_Alarm"."AI1_18_V3_OPEN_OVRLP-L_PT1-L_SC");
+	        
+	        // END_REGION
+	        
+	        
+	        
+	        ////////////////////AI2_PT2-L////////////////////////////////////////////////
+	        
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI2_PT2_L.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI2_1,
+	                           InOut_1 := "Data_Analog_Alarm"."AI2_1_HIGH_PROCESS_DEL_PT2-L_F");
+	        
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI2_PT2_L.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI2_2,
+	                           InOut_1 := "Data_Analog_Alarm"."AI2_2_LOW_PROCESS_DEL_PT2-L_F");
+	        
+	        REGION AI2_3_LOW_VACUUM_PT2-L_S
+	            "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI2_PT2_L.Display,
+	                               Map_Source := "Data_ModBusData".MB_AI2_3,
+	                               InOut_1 := "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S");
+	            
+	            
+	        END_REGION
+	        
+	        
+	        
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI2_PT2_L.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI2_5,
+	                           InOut_1 := "Data_Analog_Alarm"."AI2_5_V_LOW_PROCESS_DEL_PT2-L_F");
+	        
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI2_PT2_L.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI2_6,
+	                           InOut_1 := "Data_Analog_Alarm"."AI2_6_RgtSideNotInStdby_PT2-L_F");
+	        
+	        
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI2_PT2_L.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI2_7,
+	                           InOut_1 := "Data_Analog_Alarm"."AI2_7_V_HIGH_PROCESS_DEL_PT2-L_S");
+	        
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI2_PT2_L.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI2_8,
+	                           InOut_1 := "Data_Analog_Alarm"."AI2_8_VACUUM_CHECK_PT2-L_NL");
+	        
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI2_PT2_L.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI2_9,
+	                           InOut_1 := "Data_Analog_Alarm"."AI2_9_V3_ACTUATING_CHECK_PT2-L_NL");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI2_PT2_L.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI2_10,
+	                           InOut_1 := "Data_Analog_Alarm"."AI2_10_PT2_PURGE_CHECK_PT2-L_NL");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI2_PT2_L.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI2_11,
+	                           InOut_1 := "Data_Analog_Alarm"."AI2_11_V_HI_PROC_DEL_USER_PT2-L_S");
+	        
+	        
+	        
+	        ////////////////////AI3_SCALE-L////////////////////////////////////////////////
+	        "Analog_Alarm_Box_WT"(AI_Display := "Data_Analog_Data".AI3_SCALE_L.Display,
+	                              Map_Source := "Data_ModBusData".MB_AI3_1,
+	                              InOut_1 := "Data_Analog_Alarm"."AI3_1_LOW_CYL_WEIGHT_SCALE-L_F");
+	        "Analog_Alarm_Box_WT"(AI_Display := "Data_Analog_Data".AI3_SCALE_L.Display,
+	                              Map_Source := "Data_ModBusData".MB_AI3_2,
+	                              InOut_1 := "Data_Analog_Alarm"."AI3_2_V_LOW_CYL_WEIGHT_SCALE-L_F");
+	        "Analog_Alarm_Box_WT"(AI_Display := "Data_Analog_Data".AI3_SCALE_L.Display,
+	                              Map_Source := "Data_ModBusData".MB_AI3_3,
+	                              InOut_1 := "Data_Analog_Alarm"."AI3_3_RgtSideNotInStdby_SCALE-L_F");
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        ////////////////////AI4_PT5-L////////////////////////////////////////////////
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI4_PT5_L.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI4_1,
+	                           InOut_1 := "Data_Analog_Alarm"."AI4_1_LOW_VACUUM_PT5_L_F");
+	        
+	        
+	        
+	        REGION AI4_2_HI_VENT_PRESS_PT5_L_F
+	            "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI4_PT5_L.Display,
+	                               Map_Source := "Data_ModBusData".MB_AI4_2,
+	                               InOut_1 := "Data_Analog_Alarm"."AI4_2_HI_VENT_PRESS_PT5_L_F");
+	            
+	        END_REGION
+	        
+	        
+	        
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI4_PT5_L.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI4_3,
+	                           InOut_1 := "Data_Analog_Alarm"."AI4_3_V5_OPEN_PT5_L_F");
+	        
+	        
+	        ////////////////////AI5_PT1-R////////////////////////////////////////////////
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI5_PT1_R.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI5_1,
+	                           InOut_1 := "Data_Analog_Alarm"."AI5_1_LOW_PROCESS_CYL_PT1-R_F");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI5_PT1_R.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI5_2,
+	                           InOut_1 := "Data_Analog_Alarm"."AI5_2_V_LOW_PROCESS_CYL_PT1-R_F");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI5_PT1_R.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI5_3,
+	                           InOut_1 := "Data_Analog_Alarm"."AI5_3_LOW_VACUUM_PT1-R_NL");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI5_PT1_R.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI5_4,
+	                           InOut_1 := "Data_Analog_Alarm"."AI5_4_LOW_PURGE_PRES_PT1-R_S");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI5_PT1_R.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI5_5,
+	                           InOut_1 := "Data_Analog_Alarm"."AI5_5_HIGH_PRESS_PT1-R_S");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI5_PT1_R.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI5_6,
+	                           InOut_1 := "Data_Analog_Alarm"."AI5_6_LOW HP PURGE PT1-R_F");
+	        
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI5_PT1_R.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI5_1,
+	                           InOut_1 := "Data_Analog_Alarm"."AI5_7_LeftSideNotInStdby_PT1-R_F");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI5_PT1_R.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI5_8,
+	                           InOut_1 := "Data_Analog_Alarm"."AI5_8_VALVE_4/5_LOCK-OUT_PT1-R_NL");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI5_PT1_R.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI5_9,
+	                           InOut_1 := "Data_Analog_Alarm"."AI5_9_Valve_5_LockOut _PT1-R_NL");
+	        
+	        
+	        
+	        ////////////////////AI6_PT2-R////////////////////////////////////////////////
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI6_PT2_R.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI6_1,
+	                           InOut_1 := "Data_Analog_Alarm"."AI6_1_HIGH_PROCESS_DEL_PT2-R_F");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI6_PT2_R.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI6_2,
+	                           InOut_1 := "Data_Analog_Alarm"."AI6_2_LOW_PROCESS_DEL_PT2-R_F");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI6_PT2_R.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI6_3,
+	                           InOut_1 := "Data_Analog_Alarm"."AI6_3_LOW_VACUUM_PT2-R_S");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI6_PT2_R.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI6_5,
+	                           InOut_1 := "Data_Analog_Alarm"."AI6_5_V_LOW_PROCESS_DEL_PT2-R_F");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI6_PT2_R.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI6_6,
+	                           InOut_1 := "Data_Analog_Alarm"."AI6_6_LftSideNotInStdby_PT2-R_F");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI6_PT2_R.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI6_7,
+	                           InOut_1 := "Data_Analog_Alarm"."AI6_7_V_HIGH_PROCESS_DEL_PT2-R_S");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI6_PT2_R.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI6_8,
+	                           InOut_1 := "Data_Analog_Alarm"."AI6_8_VACUUM_CHECK_PT2-R_NL");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI6_PT2_R.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI6_9,
+	                           InOut_1 := "Data_Analog_Alarm"."AI6_9_V3_ACTUATING_CHECK_PT2-R_NL");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI6_PT2_R.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI6_10,
+	                           InOut_1 := "Data_Analog_Alarm"."AI6_10_PT2_PURGE_CHECK_PT2-R_NL");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI6_PT2_R.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI6_11,
+	                           InOut_1 := "Data_Analog_Alarm"."AI6_11_V_HI_PROC_DEL_USER_PT2-R_S");
+	        
+	        
+	        
+	        ////////////////////AI7_SCALE-R////////////////////////////////////////////////
+	        "Analog_Alarm_Box_WT"(AI_Display := "Data_Analog_Data".AI7_SCALE_R.Display,
+	                              Map_Source := "Data_ModBusData".MB_AI7_1,
+	                              InOut_1 := "Data_Analog_Alarm"."AI7_1_LOW_CYL_WEIGHT_SCALE-R_F");
+	        "Analog_Alarm_Box_WT"(AI_Display := "Data_Analog_Data".AI7_SCALE_R.Display,
+	                              Map_Source := "Data_ModBusData".MB_AI7_2,
+	                              InOut_1 := "Data_Analog_Alarm"."AI7_2_V_LOW_CYL_WEIGHT_SCALE-R_F");
+	        "Analog_Alarm_Box_WT"(AI_Display := "Data_Analog_Data".AI7_SCALE_R.Display,
+	                              Map_Source := "Data_ModBusData".MB_AI7_3,
+	                              InOut_1 := "Data_Analog_Alarm"."AI7_3_LeftSideNotInStdby_SCALE-R_F");
+	        
+	        
+	        
+	        
+	        
+	        ////////////////////AI8_PT8////////////////////////////////////////////////
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI8_PT8.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI8_1,
+	                           InOut_1 := "Data_Analog_Alarm"."AI8_1_LOW_PURGE_DEL_PT8_F");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI8_PT8.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI8_2,
+	                           InOut_1 := "Data_Analog_Alarm"."AI8_2_HIGH_PURGE_DEL_PT8_F");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI8_PT8.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI8_3,
+	                           InOut_1 := "Data_Analog_Alarm"."AI8_3_HI_BACK_PRESS_PT8_F");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI8_PT8.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI8_4,
+	                           InOut_1 := "Data_Analog_Alarm"."AI8_4_V_HI_BACK_PRES_PT8_F");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI8_PT8.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI8_5,
+	                           InOut_1 := "Data_Analog_Alarm"."AI8_5_LOW_VACUUM_PT8_F");
+	        "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI8_PT8.Display,
+	                           Map_Source := "Data_ModBusData".MB_AI8_6,
+	                           InOut_1 := "Data_Analog_Alarm"."AI8_6_LOW_HP_PURGE_PT8_F");
+	        
+	        
+	        // ////////////////////AI9_PT3////////////////////////////////////////////////
+	        // "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI9_PT3.Display,
+	        //                    Map_Source := "Data_ModBusData".MB_AI9_1,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI9_1_LOW_PURGE_CYL_PT3_F");
+	        // "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI9_PT3.Display,
+	        //                    Map_Source := "Data_ModBusData".MB_AI9_2,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI9_2_V_LOW_PURGE_CYL_PT3_F");
+	        
+	        // ////////////////////AI10_PT4////////////////////////////////////////////////
+	        // "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI10_PT4.Display,
+	        //                    Map_Source := "Data_ModBusData".MB_AI10_1,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI10_1_LOW_PURGE_DEL_PT4_F");
+	        // "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI10_PT4.Display,
+	        //                    Map_Source := "Data_ModBusData".MB_AI10_2,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI10_2_HIGH_PURGE_DEL_PT4_F");
+	        // "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI10_PT4.Display,
+	        //                    Map_Source := "Data_ModBusData".MB_AI10_3,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI10_3_HIGH_PRESSURE_PT4_F");
+	        // "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI10_PT4.Display,
+	        //                    Map_Source := "Data_ModBusData".MB_AI10_4,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI10_4_V_HIGH_PRESS_PT4_F");
+	        
+	        // ////////////////////AI11_PT5_R////////////////////////////////////////////////
+	        // "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI11_PT5_R.Display,
+	        //                    Map_Source := "Data_ModBusData".MB_AI11_1,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI11_1_LOW_VACUUM_PT5-R_F");
+	        // "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI11_PT5_R.Display,
+	        //                    Map_Source := "Data_ModBusData".MB_AI11_2,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI11_2_HI_VENT_PRESS_PT5-R_F");
+	        // "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI11_PT5_R.Display,
+	        //                    Map_Source := "Data_ModBusData".MB_AI11_3,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI11_3_V5_OPEN_PT5-R_F");
+	        
+	        
+	        REGION PT10
+	            // Statement section REGION
+	            IF "Data_Option_Code"."OP[59]PT10"
+	            THEN
+	                "AI_Converter_PT"(AI_Input := "PT10_L",
+	                                  InOut_1 := "Data_Analog_Data".AI20_PT10_L);
+	                
+	                "AI_Converter_PT"(AI_Input := "PT10_R",
+	                                  InOut_1 := "Data_Analog_Data".AI21_PT10_R);
+	                
+	                
+	                "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI20_PT10_L.Display,
+	                                   Map_Source := "Data_ModBusData".MB_AI20_1,
+	                                   InOut_1 := "Data_Analog_Alarm".AI20_1_HIGH_INTERSTAGE_PT10L_F);
+	                "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI20_PT10_L.Display,
+	                                   Map_Source := "Data_ModBusData".MB_AI20_2,
+	                                   InOut_1 := "Data_Analog_Alarm".AI20_2_V_HIGH_INTERSTAGE_PT10L_S);
+	                
+	                
+	                "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI21_PT10_R.Display,
+	                                   Map_Source := "Data_ModBusData".MB_AI21_1,
+	                                   InOut_1 := "Data_Analog_Alarm".AI21_1_HIGH_INTERSTAGE_PT10R_F);
+	                "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI21_PT10_R.Display,
+	                                   Map_Source := "Data_ModBusData".MB_AI21_2,
+	                                   InOut_1 := "Data_Analog_Alarm".AI21_2_V_HIGH_INTERSTAGE_PT10R_S);
+	                
+	            END_IF;
+	        END_REGION
+	        
+	        
+	        
+	        REGION PT11
+	            // Statement section REGION
+	            // 
+	            "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI13_PT11_L.Display,
+	                               Map_Source := "Data_ModBusData".MB_AI13_1,
+	                               InOut_1 := "Data_Analog_Alarm".AI13_1_HIGH_PRESSURE_PT11L_F);
+	            "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI13_PT11_L.Display,
+	                               Map_Source := "Data_ModBusData".MB_AI13_2,
+	                               InOut_1 := "Data_Analog_Alarm".AI13_2_LOW_VACUUM_PT11L_NL);
+	            
+	            
+	            
+	            "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI14_PT11_R.Display,
+	                               Map_Source := "Data_ModBusData".MB_AI14_1,
+	                               InOut_1 := "Data_Analog_Alarm".AI14_1_HIGH_PRESSURE_PT11R_F);
+	            
+	            "Analog_Alarm_Box"(AI_Display := "Data_Analog_Data".AI14_PT11_R.Display,
+	                               Map_Source := "Data_ModBusData".MB_AI14_2,
+	                               InOut_1 := "Data_Analog_Alarm".AI14_2_LOW_VACUUM_PT11R_NL);
+	            
+	            
+	        END_REGION
+	        
+	        
+	        
+	        
+	        
+	        
+	        // //HEAT TRACE L   A51_1
+	        // //
+	        // "Analog_Alarm_Box"(AI_Display := "Data_MODBUS_PID".Heat_Trace_L.READ.PV,
+	        //                    Map_Source := "Data_ModBusData".MB_AI51_1,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI51_1_V_LOW_PNL_HT_L__F");
+	        // //HEAT TRACE L   A51_2
+	        // //
+	        // "Analog_Alarm_Box"(AI_Display := "Data_MODBUS_PID".Heat_Trace_L.READ.PV,
+	        //                    Map_Source := "Data_ModBusData".MB_AI51_2,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI51_2_LOW_PNL_HT_L__F");
+	        
+	        
+	        // //HEAT TRACE L   A51_3
+	        // //
+	        // "Analog_Alarm_Box"(AI_Display := "Data_MODBUS_PID".Heat_Trace_L.READ.PV,
+	        //                    Map_Source := "Data_ModBusData".MB_AI51_3,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI51_3_HIGH_PNL_HT_L__F");
+	        
+	        // //HEAT TRACE L   A51_4
+	        // //
+	        // "Analog_Alarm_Box"(AI_Display := "Data_MODBUS_PID".Heat_Trace_L.READ.PV,
+	        //                    Map_Source := "Data_ModBusData".MB_AI51_4,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI51_4_V_HIGH_PNL_HT_L__F");
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        // //HEAT TRACE L   A52_1
+	        // //
+	        // "Analog_Alarm_Box"(AI_Display := "Data_MODBUS_PID"."Heat_Trace_R".READ.PV,
+	        //                    Map_Source := "Data_ModBusData".MB_AI52_1,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI52_1_V_LOW_PNL_HT_R__F");
+	        // //HEAT TRACE L   A52_2
+	        // //
+	        // "Analog_Alarm_Box"(AI_Display := "Data_MODBUS_PID".Heat_Trace_R.READ.PV,
+	        //                    Map_Source := "Data_ModBusData".MB_AI52_2,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI52_2_LOW_PNL_HT_R__F");
+	        
+	        
+	        // //HEAT TRACE L   A52_3
+	        // //
+	        // "Analog_Alarm_Box"(AI_Display := "Data_MODBUS_PID".Heat_Trace_R.READ.PV,
+	        //                    Map_Source := "Data_ModBusData".MB_AI52_3,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI52_3_HIGH_PNL_HT_R__F");
+	        
+	        // //HEAT TRACE L   A52_4
+	        // //
+	        // "Analog_Alarm_Box"(AI_Display := "Data_MODBUS_PID".Heat_Trace_R.READ.PV,
+	        //                    Map_Source := "Data_ModBusData".MB_AI52_4,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI52_4_V_HIGH_PNL_HT_R__F");
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        // //"Inlet_Heater"   A53_1
+	        // //
+	        // "Analog_Alarm_Box"(AI_Display := "Data_MODBUS_PID"."Inlet_Heater".READ.PV,
+	        //                    Map_Source := "Data_ModBusData".MB_AI53_1,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI53_1_V_LOW_IntetHeater_F");
+	        // //"Inlet_Heater"  A53_2
+	        // //
+	        // "Analog_Alarm_Box"(AI_Display := "Data_MODBUS_PID".Inlet_Heater.READ.PV,
+	        //                    Map_Source := "Data_ModBusData".MB_AI53_2,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI53_2_LOW_IntetHeater_F");
+	        
+	        
+	        // //"Inlet_Heater"   A53_3
+	        // //
+	        // "Analog_Alarm_Box"(AI_Display := "Data_MODBUS_PID".Inlet_Heater.READ.PV,
+	        //                    Map_Source := "Data_ModBusData".MB_AI53_3,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI53_3_HIGH_IntetHeater_F");
+	        
+	        // //"Inlet_Heater"  A53_4
+	        // //
+	        // "Analog_Alarm_Box"(AI_Display := "Data_MODBUS_PID".Inlet_Heater.READ.PV,
+	        //                    Map_Source := "Data_ModBusData".MB_AI53_4,
+	        //                    InOut_1 := "Data_Analog_Alarm"."AI53_4_V_HIGH_IntetHeater_F");
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	    END_REGION
+	    
+	    
+	
+END_FUNCTION_BLOCK
+

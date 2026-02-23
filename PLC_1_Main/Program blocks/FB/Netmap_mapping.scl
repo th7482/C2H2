@@ -1,0 +1,429 @@
+﻿FUNCTION_BLOCK "Netmap_mapping"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_TEMP 
+      TT : Bool;
+   END_VAR
+
+
+BEGIN
+	"Data_Netmap".Data[0] :=  "Data_Analog_Data".AI1_PT1_L.Display;
+	"Data_Netmap".Data[1] := "Data_Analog_Data".AI2_PT2_L.Display;
+	"Data_Netmap".Data[2] := "Data_Analog_Data".AI3_SCALE_L.Display;
+	"Data_Netmap".Data[3] := "Data_Analog_Data".AI4_PT5_L.Display;
+	"Data_Netmap".Data[4] := "Data_Analog_Data".AI5_PT1_R.Display;
+	"Data_Netmap".Data[5] := "Data_Analog_Data".AI6_PT2_R.Display;
+	"Data_Netmap".Data[6] := "Data_Analog_Data".AI7_SCALE_R.Display;
+	"Data_Netmap".Data[7] := "Data_Analog_Data".AI8_PT8.Display;
+	"Data_Netmap".Data[8] := "Data_Analog_Data".AI9_PT3.Display;
+	"Data_Netmap".Data[9] := "Data_Analog_Data".AI10_PT4.Display;
+	"Data_Netmap".Data[10] := "Data_Analog_Data".AI11_PT5_R.Display;
+	"Data_Netmap".Data[11] := "Data_Analog_Data".AI12_PT9.Display;
+	"Data_Netmap".Data[12] := "Data_Analog_Data".AI13_PT11_L.Display;
+	"Data_Netmap".Data[13] := "Data_Analog_Data".AI14_PT11_R.Display;
+	"Data_Netmap".Data[14] := "Data_Analog_Data".AI20_PT10_L.Display;
+	"Data_Netmap".Data[15] := "Data_Analog_Data".AI21_PT10_R.Display;
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	"Data_Netmap".Data[20] := "Data_ModBusData"."MB[1334]_Mode_Test_L";
+	
+	"Data_Netmap".Data[21] := "Data_ModBusData"."MB[1335]_Mode_Test_R";
+	
+	
+	
+	
+	
+	"Data_Netmap".Data[22] := "Data_ModBusData"."MB[104]_Scale_L_Persen_Value";
+	"Data_Netmap".Data[23] := "Data_ModBusData"."MB[105]_Scale_R_Persen_Value";
+	
+	IF "Data_Option_Code"."OP[61]CYL_2X2" AND "Data_Option_Code"."OP[7]_Left Scale" AND "Data_Option_Code"."OP[8]_Right Scale"
+	THEN
+	    "Data_Netmap".Data[25] := "Data_ModBusData"."MB[109]_Scale_L2_Persen_Value";
+	    "Data_Netmap".Data[26] := "Data_ModBusData"."MB[110]_Scale_R2_Persen_Value";
+	END_IF;
+	
+	"Data_Netmap".Data[27] := "Data_ModBusData"."MB[82]_PT1_L_Persen_Value";
+	
+	"Data_Netmap".Data[28] := "Data_ModBusData"."MB[83]_PT1_R_Persen_Value";
+	
+	// WatchDog
+	//"Data_Netmap".Data[24]
+	//
+	
+	
+	
+	
+	REGION TO SCADA Alarm mapping
+	    
+	    "Data_Netmap".Data[40].%X0 := "Data_ModBusData"."MB[982].8_AI1_1_LOW_PROCESS_CYL_PT1_L_F_SD_AL";
+	    "Data_Netmap".Data[40].%X1 := "Data_ModBusData"."MB[982].9_AI1_2_V_LOW_PROCESS_CYL_PT1_L_F_SD_AL";
+	    "Data_Netmap".Data[40].%X2 := "Data_ModBusData"."MB[994].1_Flag[25]_LOW_VACUUM_PT1L_SD_AL";
+	    "Data_Netmap".Data[40].%X3 := "Data_ModBusData"."MB[982].11_AI1_4_LOW_PURGE_PRES_PT1_L_S_SD_AL";
+	    "Data_Netmap".Data[40].%X4 := "Data_ModBusData"."MB[982].12_AI1_5_HIGH_PRESS_PT1_L_S_SD_AL";
+	    "Data_Netmap".Data[40].%X5 := "Data_ModBusData"."MB[981].7_AI1_6_LOW_HP_PURGE_PT1_L_F_SD_AL";
+	    "Data_Netmap".Data[40].%X6 := "Data_ModBusData"."MB[982].13_AI1_7_RgtSideNotInStdby_PT1_L_F_SD_AL";
+	    "Data_Netmap".Data[40].%X7 := "Data_ModBusData"."MB[982].14_AI1_8_VALVE_4/5_LOCK_OUT_PT1_L_NL_SD_AL";
+	    "Data_Netmap".Data[40].%X8 := "Data_ModBusData"."MB[982].15_AI1_9_Valve 5_Lock-Out _PT1-L_NL_SD_AL";
+	    "Data_Netmap".Data[40].%X9 := "Data_ModBusData"."MB[987].0_AI1_10_HIGH_HP_PURGE_PT1_L_F_SD_AL";
+	    "Data_Netmap".Data[40].%X10 := "Data_ModBusData"."MB[982].2_AI2_1_HIGH_PROCESS_DEL_PT2_L_F_SD_AL";
+	    "Data_Netmap".Data[40].%X11 := "Data_ModBusData"."MB[982].3_AI2_2_LOW_PROCESS_DEL_PT2_L_F_SD_AL";
+	    "Data_Netmap".Data[40].%X12 := "Data_ModBusData"."MB[982].4_AI2_3_LOW_VACUUM_PT2_L_S_SD_AL";
+	    "Data_Netmap".Data[40].%X13 := "Data_ModBusData"."MB[982].5_AI2_5_V_LOW_PROCESS_DEL_PT2_L_F_SD_AL";
+	    "Data_Netmap".Data[40].%X14 := "Data_ModBusData"."MB[982].6_AI2_6_RgtSideNotInStdby_PT2_L_F_SD_AL";
+	    "Data_Netmap".Data[40].%X15 := "Data_ModBusData"."MB[982].7_AI2_7_V_HIGH_PROCESS_DEL_PT2_L_S_SD_AL";
+	    
+	    "Data_Netmap".Data[41].%X0 := "Data_ModBusData"."MB[994].14_Flag[22]_LOW_VACUUM_PT2L_SD_AL";
+	    "Data_Netmap".Data[41].%X1 := "Data_ModBusData"."MB[994].0_Flag[24]_V3_NOT_ACTUATING_L_SD_AL";
+	    "Data_Netmap".Data[41].%X2 := "Data_ModBusData"."MB[994].15_Flag[23]_LOW_PRG_PRESS_PT2L_SD_AL";
+	    
+	    "Data_Netmap".Data[41].%X3 := "Data_ModBusData"."MB[983].11_AI2_11_V_HI_PROC_DEL_USER_PT2_L_S_SD_AL";
+	    "Data_Netmap".Data[41].%X4 := "Data_ModBusData"."MB[983].13_AI3_1_LOW_CYL_WEIGHT_SCALE_L_F_SD_AL";
+	    "Data_Netmap".Data[41].%X5 := "Data_ModBusData"."MB[983].14_AI3_2_V_LOW_CYL_WEIGHT_SCALE_L_F_SD_AL";
+	    "Data_Netmap".Data[41].%X6 := "Data_ModBusData"."MB[983].15_AI3_3_RgtSideNotInStdby_SCALE_L_F_SD_AL";
+	    "Data_Netmap".Data[41].%X7 := "Data_ModBusData"."MB[983].0_AI4_1_LOW_VACUUM_PT5_L_F_#1_SD_AL";
+	    "Data_Netmap".Data[41].%X8 := "Data_ModBusData"."MB[983].1_AI4_2_HI_VENT_PRESS_PT5_L_F_#1_SD_AL";
+	    "Data_Netmap".Data[41].%X9 := "Data_ModBusData"."MB[983].2_AI4_3_V5_OPEN_PT5_L_F_#1_SD_AL";
+	    "Data_Netmap".Data[41].%X10 := "Data_ModBusData"."MB[983].3_AI5_1_LOW_PROCESS_CYL_PT1_R_F_SD_AL";
+	    "Data_Netmap".Data[41].%X11 := "Data_ModBusData"."MB[983].4_AI5_2_V_LOW_PROCESS_CYL_PT1_R_F_SD_AL";
+	    
+	    "Data_Netmap".Data[41].%X12 := "Data_ModBusData"."MB[994].5_Flag[68]_LOW_VACUUM_PT1_R_SD_AL";
+	    
+	    "Data_Netmap".Data[41].%X13 := "Data_ModBusData"."MB[983].6_AI5_4_LOW_PURGE_PRES_PT1_R_S_SD_AL";
+	    "Data_Netmap".Data[41].%X14 := "Data_ModBusData"."MB[983].7_AI5_5_HIGH_PRESS_PT1_R_S_SD_AL";
+	    "Data_Netmap".Data[41].%X15 :=  "Data_ModBusData"."MB[986].0_AI5_6_LOW HP_PURGE_PT1_R_F_SD_AL";
+	    "Data_Netmap".Data[42].%X0 := "Data_ModBusData"."MB[984].8_AI5_7_LeftSideNotInStdby_PT1_R_F_SD_AL";
+	    "Data_Netmap".Data[42].%X1 := "Data_ModBusData"."MB[984].9_AI5_8_VALVE_4/5_LOCK_OUT_PT1_R_NL_SD_AL";
+	    "Data_Netmap".Data[42].%X2 := "Data_ModBusData"."MB[984].10_AI5_9_Valve_5_LockOut_PT1-R_NL_SD_AL";
+	    "Data_Netmap".Data[42].%X3 := "Data_ModBusData"."MB[987].1_AI5_10_HIGH_HP_PURGE_PT1_R_F_SD_AL";
+	    
+	    "Data_Netmap".Data[42].%X4 := "Data_ModBusData"."MB[984].13_AI6_1_HIGH_PROCESS_DEL_PT2_R_F_SD_AL";
+	    "Data_Netmap".Data[42].%X5 := "Data_ModBusData"."MB[984].14_AI6_2_LOW_PROCESS_DEL_PT2_R_F_SD_AL";
+	    "Data_Netmap".Data[42].%X6 := "Data_ModBusData"."MB[984].15_AI6_3_LOW_VACUUM_PT2_R_S_SD_AL";
+	    "Data_Netmap".Data[42].%X7 := "Data_ModBusData"."MB[984].0_AI6_5_V_LOW_PROCESS_DEL_PT2_R_F_SD_AL";
+	    "Data_Netmap".Data[42].%X8 := "Data_ModBusData"."MB[984].1_AI6_6_LftSideNotInStdby_PT2_R_F_SD_AL";
+	    "Data_Netmap".Data[42].%X9 := "Data_ModBusData"."MB[984].2_AI6_7_V_HIGH_PROCESS_DEL_PT2_R_S_SD_AL";
+	    
+	    "Data_Netmap".Data[42].%X10 := "Data_ModBusData"."MB[994].2_Flag[65]_LOW_VACUUM_PT2_R_SD_AL";
+	    "Data_Netmap".Data[42].%X11 := "Data_ModBusData"."MB[994].4_Flag[67]_V3_NOT_ACTUATING_R_SD_AL";
+	    "Data_Netmap".Data[42].%X12 := "Data_ModBusData"."MB[994].3_Flag[66]_LOW_PRG_PRESS_PT2_R_SD_AL";
+	    
+	    "Data_Netmap".Data[42].%X13 := "Data_ModBusData"."MB[984].6_AI6_11_V_HI_PROC_DEL_USER_PT2_R_S_SD_AL";
+	    "Data_Netmap".Data[42].%X14 := "Data_ModBusData"."MB[985].8_AI7_1_LOW_CYL_WEIGHT_SCALE_R_F_SD_AL";
+	    "Data_Netmap".Data[42].%X15 := "Data_ModBusData"."MB[985].9_AI7_2_V_LOW_CYL_WEIGHT_SCALE_R_F_SD_AL";
+	    "Data_Netmap".Data[43].%X0 := "Data_ModBusData"."MB[985].10_AI7_3_LeftSideNotInStdby_SCALE_R_F_SD_AL";
+	    "Data_Netmap".Data[43].%X1 := "Data_ModBusData"."MB[985].11_AI8_1_LOW_PURGE_DEL_PT8_F_#1_SD_AL";
+	    "Data_Netmap".Data[43].%X2 := "Data_ModBusData"."MB[985].12_AI8_2_HIGH_PURGE_DEL_PT8_F_#1_SD_AL";
+	    "Data_Netmap".Data[43].%X3 := "Data_ModBusData"."MB[985].13_AI8_3_HI_BACK_PRESS_PT8_F_#1_SD_AL";
+	    "Data_Netmap".Data[43].%X4 := "Data_ModBusData"."MB[985].14_AI8_4_V_HI_BACK_PRES_PT8_F_#1_SD_AL";
+	    "Data_Netmap".Data[43].%X5 := "Data_ModBusData"."MB[985].15_AI8_5_LOW_VACUUM_PT8_F_#1_SD_AL";
+	    "Data_Netmap".Data[43].%X6 := "Data_ModBusData"."MB[985].0_AI8_6_LOW_HP_PURGE_PT8_F_#1_SD_AL";
+	    "Data_Netmap".Data[43].%X7 := "Data_ModBusData"."MB[985].1_AI9_1_LOW_PURGE_CYL_PT3_F_#1_SD_AL";
+	    "Data_Netmap".Data[43].%X8 := "Data_ModBusData"."MB[985].2_AI9_2_V_LOW_PURGE_CYL_PT3_F_#1_SD_AL";
+	    "Data_Netmap".Data[43].%X9 := "Data_ModBusData"."MB[985].3_AI10_1_LOW_PURGE_DEL_PT4_F_#1_SD_AL";
+	    "Data_Netmap".Data[43].%X10 := "Data_ModBusData"."MB[985].4_AI10_2_HIGH_PURGE_DEL_PT4_F_#1_SD_AL";
+	    "Data_Netmap".Data[43].%X11 := "Data_ModBusData"."MB[985].5_AI10_3_HIGH_PRESSURE_PT4_F_#1_SD_AL";
+	    "Data_Netmap".Data[43].%X12 := "Data_ModBusData"."MB[985].6_AI10_4_V_HIGH_PRESS_PT4_F_#1_SD_AL";
+	    "Data_Netmap".Data[43].%X13 := "Data_ModBusData"."MB[985].7_AI11_1_LOW_VACUUM_PT5_R_F_SD_AL";
+	    "Data_Netmap".Data[43].%X14 := "Data_ModBusData"."MB[986].8_AI11_2_HI_VENT_PRESS_PT5_R_F_SD_AL";
+	    "Data_Netmap".Data[43].%X15 := "Data_ModBusData"."MB[986].9_AI11_3_V5_OPEN_PT5_R_F_SD_AL";
+	    "Data_Netmap".Data[44].%X0 := "Data_ModBusData"."MB[986].10_AI12_1_LOW_PRESSURE_PT9_F_SD_AL";
+	    "Data_Netmap".Data[44].%X1 := "Data_ModBusData"."MB[986].11_AI12_2_HIGH_PRESSURE_PT9_F_SD_AL";
+	    
+	    "Data_Netmap".Data[44].%X2 := "Data_ModBusData"."MB[987].4_AI13_1_Hi_Pressure_SD_AL";
+	    "Data_Netmap".Data[44].%X3 := "Data_ModBusData"."MB[994].6_Flag[54]_LOW_VACUUM_PT11L_SD_AL";
+	    "Data_Netmap".Data[44].%X4 := "Data_ModBusData"."MB[987].5_AI14_1_Hi_Pressure_SD_AL";
+	    "Data_Netmap".Data[44].%X5 := "Data_ModBusData"."MB[994].7_Flag[55]_LOW_VACUUM_PT11R_SD_AL";
+	    
+	    "Data_Netmap".Data[44].%X6 := "Data_ModBusData"."MB[971].1_AI17_1_LOW_CYL_WEIGHT_SCALE-L2_F_SD_AL";
+	    "Data_Netmap".Data[44].%X7 := "Data_ModBusData"."MB[971].2_AI17_2_V_LOW_CYL_WEIGHT_SCALE-L2_F_SD_AL";
+	    "Data_Netmap".Data[44].%X8 := "Data_ModBusData"."MB[971].3_AI17_3_RgtSideNotInStdby_SCALE-L2_F_SD_AL";
+	    "Data_Netmap".Data[44].%X9 := "Data_ModBusData"."MB[971].4_AI18_1_LOW_CYL_WEIGHT_SCALE-R2_F_SD_AL";
+	    "Data_Netmap".Data[44].%X10 := "Data_ModBusData"."MB[971].5_AI18_2_V_LOW_CYL_WEIGHT_SCALE-R2_F_SD_AL";
+	    "Data_Netmap".Data[44].%X11 := "Data_ModBusData"."MB[971].6_AI18_3_LeftSideNotInStdby_SCALE-R2_F_SD_AL";
+	    
+	    
+	    "Data_Netmap".Data[60].%X0 := "Data_ModBusData"."MB[988].8_AI1_1_LOW_PROCESS_CYL_PT1_L_F_FT_AL";
+	    "Data_Netmap".Data[60].%X1 := "Data_ModBusData"."MB[988].9_AI1_2_V_LOW_PROCESS_CYL_PT1_L_F_FT_AL";
+	    // "Data_Netmap".Data[60].%X2 := "Data_ModBusData"."MB[988].10_AI1_3_LOW_VACUUM_PT1_L_NL_FT_AL";
+	    "Data_Netmap".Data[60].%X3 := "Data_ModBusData"."MB[988].11_AI1_4_LOW_PURGE_PRES_PT1_L_S_FT_AL";
+	    "Data_Netmap".Data[60].%X4 := "Data_ModBusData"."MB[988].12_AI1_5_HIGH_PRESS_PT1_L_S_FT_AL";
+	    "Data_Netmap".Data[60].%X5 := "Data_ModBusData"."MB[987].7_AI1_6_LOW_HP_PURGE_PT1_L_F_FT_AL";
+	    "Data_Netmap".Data[60].%X6 := "Data_ModBusData"."MB[988].13_AI1_7_RgtSideNotInStdby_PT1_L_F_FT_AL";
+	    "Data_Netmap".Data[60].%X7 := "Data_ModBusData"."MB[988].14_AI1_8_VALVE_4/5_LOCK_OUT_PT1_L_NL_FT_AL";
+	    "Data_Netmap".Data[60].%X8 := "Data_ModBusData"."MB[988].15_AI1_9_Valve 5_Lock-Out _PT1-L_NL_FT_AL";
+	    "Data_Netmap".Data[60].%X9 := "Data_ModBusData"."MB[993].0_AI1_10_HIGH_HP_PURGE_PT1_L_F_FT_AL";
+	    "Data_Netmap".Data[60].%X10 := "Data_ModBusData"."MB[988].2_AI2_1_HIGH_PROCESS_DEL_PT2_L_F_FT_AL";
+	    "Data_Netmap".Data[60].%X11 := "Data_ModBusData"."MB[988].3_AI2_2_LOW_PROCESS_DEL_PT2_L_F_FT_AL";
+	    "Data_Netmap".Data[60].%X12 := "Data_ModBusData"."MB[988].4_AI2_3_LOW_VACUUM_PT2_L_S_FT_AL";
+	    "Data_Netmap".Data[60].%X13 := "Data_ModBusData"."MB[988].5_AI2_5_V_LOW_PROCESS_DEL_PT2_L_F_FT_AL";
+	    "Data_Netmap".Data[60].%X14 := "Data_ModBusData"."MB[988].6_AI2_6_RgtSideNotInStdby_PT2_L_F_FT_AL";
+	    "Data_Netmap".Data[60].%X15 := "Data_ModBusData"."MB[988].7_AI2_7_V_HIGH_PROCESS_DEL_PT2_L_S_FT_AL";
+	    
+	    // "Data_Netmap".Data[61].%X0 := "Data_ModBusData"."MB[989].8_AI2_8_VACUUM_CHECK_PT2_L_NL_FT_AL";
+	    // "Data_Netmap".Data[61].%X1 := "Data_ModBusData"."MB[989].9_AI2_9_V3_ACTUATING_CHECK_PT2_L_NL_FT_AL";
+	    // "Data_Netmap".Data[61].%X2 := "Data_ModBusData"."MB[989].10_AI2_10_PT2_PURGE_CHECK_PT2_L_NL_FT_AL";
+	    
+	    "Data_Netmap".Data[61].%X3 := "Data_ModBusData"."MB[989].11_AI2_11_V_HI_PROC_DEL_USER_PT2_L_S_FT_AL";
+	    "Data_Netmap".Data[61].%X4 := "Data_ModBusData"."MB[989].13_AI3_1_LOW_CYL_WEIGHT_SCALE_L_F_FT_AL";
+	    "Data_Netmap".Data[61].%X5 := "Data_ModBusData"."MB[989].14_AI3_2_V_LOW_CYL_WEIGHT_SCALE_L_F_FT_AL";
+	    "Data_Netmap".Data[61].%X6 := "Data_ModBusData"."MB[989].15_AI3_3_RgtSideNotInStdby_SCALE_L_F_FT_AL";
+	    "Data_Netmap".Data[61].%X7 := "Data_ModBusData"."MB[989].0_AI4_1_LOW_VACUUM_PT5_L_F_#1_FT_AL";
+	    "Data_Netmap".Data[61].%X8 := "Data_ModBusData"."MB[989].1_AI4_2_HI_VENT_PRESS_PT5_L_F_#1_FT_AL";
+	    "Data_Netmap".Data[61].%X9 := "Data_ModBusData"."MB[989].2_AI4_3_V5_OPEN_PT5_L_F_#1_FT_AL";
+	    "Data_Netmap".Data[61].%X10 := "Data_ModBusData"."MB[989].3_AI5_1_LOW_PROCESS_CYL_PT1_R_F_FT_AL";
+	    "Data_Netmap".Data[61].%X11 := "Data_ModBusData"."MB[989].4_AI5_2_V_LOW_PROCESS_CYL_PT1_R_F_FT_AL";
+	    // "Data_Netmap".Data[61].%X12 := "Data_ModBusData"."MB[989].5_AI5_3_LOW_VACUUM_PT1_R_NL_FT_AL";
+	    "Data_Netmap".Data[61].%X13 := "Data_ModBusData"."MB[989].6_AI5_4_LOW_PURGE_PRES_PT1_R_S_FT_AL";
+	    "Data_Netmap".Data[61].%X14 := "Data_ModBusData"."MB[989].7_AI5_5_HIGH_PRESS_PT1_R_S_FT_AL";
+	    "Data_Netmap".Data[61].%X15 := "Data_ModBusData"."MB[992].0_AI5_6_LOW HP_PURGE_PT1_R_F_FT_AL";
+	    "Data_Netmap".Data[62].%X0 := "Data_ModBusData"."MB[990].8_AI5_7_LeftSideNotInStdby_PT1_R_F_FT_AL";
+	    "Data_Netmap".Data[62].%X1 := "Data_ModBusData"."MB[990].9_AI5_8_VALVE_4_LOCK_OUT_PT1_R_NL_FT_AL";
+	    "Data_Netmap".Data[62].%X2 := "Data_ModBusData"."MB[990].10_AI5_9_VALVE_5_LOCK_OUT_PT1_R_S_FT_AL";
+	    "Data_Netmap".Data[62].%X3 := "Data_ModBusData"."MB[993].1_AI5_10_HIGH_HP_PURGE_PT1_R_F_FT_AL";
+	    "Data_Netmap".Data[62].%X4 := "Data_ModBusData"."MB[990].13_AI6_1_HIGH_PROCESS_DEL_PT2_R_F_FT_AL";
+	    "Data_Netmap".Data[62].%X5 := "Data_ModBusData"."MB[990].14_AI6_2_LOW_PROCESS_DEL_PT2_R_F_FT_AL";
+	    "Data_Netmap".Data[62].%X6 := "Data_ModBusData"."MB[990].15_AI6_3_LOW_VACUUM_PT2_R_S_FT_AL";
+	    "Data_Netmap".Data[62].%X7 := "Data_ModBusData"."MB[990].0_AI6_5_V_LOW_PROCESS_DEL_PT2_R_F_FT_AL";
+	    "Data_Netmap".Data[62].%X8 := "Data_ModBusData"."MB[990].1_AI6_6_LftSideNotInStdby_PT2_R_F_FT_AL";
+	    "Data_Netmap".Data[62].%X9 := "Data_ModBusData"."MB[990].2_AI6_7_V_HIGH_PROCESS_DEL_PT2_R_S_FT_AL";
+	    
+	    // "Data_Netmap".Data[62].%X10 := "Data_ModBusData"."MB[990].3_AI6_8_VACUUM_CHECK_PT2_R_NL_FT_AL";
+	    // "Data_Netmap".Data[62].%X11 := "Data_ModBusData"."MB[990].4_AI6_9_V3_ACTUATING_CHECK_PT2_R_NL_FT_AL";
+	    // "Data_Netmap".Data[62].%X12 := "Data_ModBusData"."MB[990].5_AI6_10_PT2_PURGE_CHECK_PT2_R_NL_FT_AL";
+	    
+	    "Data_Netmap".Data[62].%X13 := "Data_ModBusData"."MB[990].6_AI6_11_V_HI_PROC_DEL_USER_PT2_R_S_FT_AL";
+	    "Data_Netmap".Data[62].%X14 := "Data_ModBusData"."MB[991].8_AI7_1_LOW_CYL_WEIGHT_SCALE_R_F_FT_AL";
+	    "Data_Netmap".Data[62].%X15 := "Data_ModBusData"."MB[991].9_AI7_2_V_LOW_CYL_WEIGHT_SCALE_R_F_FT_AL";
+	    "Data_Netmap".Data[63].%X0 := "Data_ModBusData"."MB[991].10_AI7_3_LeftSideNotInStdby_SCALE_R_F_FT_AL";
+	    "Data_Netmap".Data[63].%X1 := "Data_ModBusData"."MB[991].11_AI8_1_LOW_PURGE_DEL_PT8_F_#1_FT_AL";
+	    "Data_Netmap".Data[63].%X2 := "Data_ModBusData"."MB[991].12_AI8_2_HIGH_PURGE_DEL_PT8_F_#1_FT_AL";
+	    "Data_Netmap".Data[63].%X3 := "Data_ModBusData"."MB[991].13_AI8_3_HI_BACK_PRESS_PT8_F_#1_FT_AL";
+	    "Data_Netmap".Data[63].%X4 := "Data_ModBusData"."MB[991].14_AI8_4_V_HI_BACK_PRES_PT8_F_#1_FT_AL";
+	    "Data_Netmap".Data[63].%X5 := "Data_ModBusData"."MB[991].15_AI8_5_LOW_VACUUM_PT8_F_#1_FT_AL";
+	    "Data_Netmap".Data[63].%X6 := "Data_ModBusData"."MB[991].0_AI8_6_LOW_HP_PURGE_PT8_F_#1_FT_AL";
+	    "Data_Netmap".Data[63].%X7 := "Data_ModBusData"."MB[991].1_AI9_1_LOW_PURGE_CYL_PT3_F_#1_FT_AL";
+	    "Data_Netmap".Data[63].%X8 := "Data_ModBusData"."MB[991].2_AI9_2_V_LOW_PURGE_CYL_PT3_F_#1_FT_AL";
+	    "Data_Netmap".Data[63].%X9 := "Data_ModBusData"."MB[991].3_AI10_1_LOW_PURGE_DEL_PT4_F_#1_FT_AL";
+	    "Data_Netmap".Data[63].%X10 := "Data_ModBusData"."MB[991].4_AI10_2_HIGH_PURGE_DEL_PT4_F_#1_FT_AL";
+	    "Data_Netmap".Data[63].%X11 := "Data_ModBusData"."MB[991].5_AI10_3_HIGH_PRESSURE_PT4_F_#1_FT_AL";
+	    "Data_Netmap".Data[63].%X12 := "Data_ModBusData"."MB[991].6_AI10_4_V_HIGH_PRESS_PT4_F_#1_FT_AL";
+	    "Data_Netmap".Data[63].%X13 := "Data_ModBusData"."MB[991].7_AI11_1_LOW_VACUUM_PT5_R_F_FT_AL";
+	    "Data_Netmap".Data[63].%X14 := "Data_ModBusData"."MB[992].8_AI11_2_HI_VENT_PRESS_PT5_R_F_FT_AL";
+	    "Data_Netmap".Data[63].%X15 := "Data_ModBusData"."MB[992].9_AI11_3_V5_OPEN_PT5_R_F_FT_AL";
+	    "Data_Netmap".Data[64].%X0 := "Data_ModBusData"."MB[992].10_AI12_1_LOW_PRESSURE_PT9_F_FT_AL";
+	    "Data_Netmap".Data[64].%X1 := "Data_ModBusData"."MB[992].11_AI12_2_HIGH_PRESSURE_PT9_F_FT_AL";
+	  
+	    "Data_Netmap".Data[64].%X2 := "Data_ModBusData"."MB[993].4_AI13_1_Hi_Pressure_FT_AL";
+	    "Data_Netmap".Data[64].%X4 := "Data_ModBusData"."MB[993].5_AI14_1_Hi_Pressure_FT_AL";
+	    
+	    "Data_Netmap".Data[64].%X6 := "Data_ModBusData"."MB[981].1_AI17_1_LOW_CYL_WEIGHT_SCALE-L2_F_FT_AL";
+	    "Data_Netmap".Data[64].%X7 := "Data_ModBusData"."MB[981].2_AI17_2_V_LOW_CYL_WEIGHT_SCALE-L2_F_FT_AL";
+	    "Data_Netmap".Data[64].%X8 := "Data_ModBusData"."MB[971].3_AI17_3_RgtSideNotInStdby_SCALE-L2_F_SD_AL";
+	    "Data_Netmap".Data[64].%X9 := "Data_ModBusData"."MB[981].4_AI18_1_LOW_CYL_WEIGHT_SCALE-R2_F_FT_AL";
+	    "Data_Netmap".Data[64].%X10 := "Data_ModBusData"."MB[981].5_AI18_2_V_LOW_CYL_WEIGHT_SCALE-R2_F_FT_AL";
+	    "Data_Netmap".Data[64].%X11 := "Data_ModBusData"."MB[981].6_AI18_3_LeftSideNotInStdby_SCALE-R2_F_FT_AL";
+	END_REGION
+	
+	REGION To SCADA DI_Alarm_Mapping
+	    // Statement section REGION
+	    
+	    "Data_Netmap".Data[70].%X0 := "Data_ModBusData"."MB[970].8_Emergency_Stop_SD_AL";
+	    "Data_Netmap".Data[70].%X1 := "Data_ModBusData"."MB[970].9_VENT_UNAVAILABLE_SD_AL";
+	    "Data_Netmap".Data[70].%X2 := "Data_ModBusData"."MB[970].10_Remote_Shutdown_SD_AL";
+	    "Data_Netmap".Data[70].%X3 := "Data_ModBusData"."MB[970].11_Z_Purge_SD_AL";
+	    "Data_Netmap".Data[70].%X4 := "Data_ModBusData"."MB[970].12_Low_Pneumatics_SD_AL";
+	    "Data_Netmap".Data[70].%X5 := "Data_ModBusData"."MB[970].13_Excess_Flow_L_SD_AL";
+	    "Data_Netmap".Data[70].%X6 := "Data_ModBusData"."MB[970].14_Excess_Flow_R_SD_AL";
+	    "Data_Netmap".Data[70].%X7 := "Data_ModBusData"."MB[970].15_Low_Exhaust_L_SD_AL";
+	    "Data_Netmap".Data[70].%X8 := "Data_ModBusData"."MB[970].0_Uvir_Fault_L_SD_AL";
+	    "Data_Netmap".Data[70].%X9 := "Data_ModBusData"."MB[970].1_High_Temperature_L_SD_AL";
+	    "Data_Netmap".Data[70].%X10 := "Data_ModBusData"."MB[970].2_Flame_Detect_L_SD_AL";
+	    "Data_Netmap".Data[70].%X11 := "Data_ModBusData"."MB[970].4_Life_Safety_L_SD_AL";
+	    "Data_Netmap".Data[70].%X12 := "Data_ModBusData"."MB[970].5_Uvir_Fault_R_SD_AL";
+	    "Data_Netmap".Data[70].%X13 := "Data_ModBusData"."MB[970].6_High_Temperature_R_SD_AL";
+	    "Data_Netmap".Data[70].%X14 := "Data_ModBusData"."MB[970].7_Low_Exhaust_R_SD_AL";
+	    "Data_Netmap".Data[70].%X15 := "Data_ModBusData"."MB[971].8_Flame_Detect_R_SD_AL";
+	    "Data_Netmap".Data[71].%X0 := "Data_ModBusData"."MB[971].9_Hardwire Shutdown_SD_AL";
+	    "Data_Netmap".Data[71].%X1 := "Data_ModBusData"."MB[971].10_Life_Safety_R_SD_AL";
+	    "Data_Netmap".Data[71].%X2 := "Data_ModBusData"."MB[971].11_MV9_DI_L_SD_AL";
+	    "Data_Netmap".Data[71].%X3 := "Data_ModBusData"."MB[971].12_MV9_DI_R_SD_AL";
+	    "Data_Netmap".Data[71].%X4 := "Data_ModBusData"."MB[971].13_POWER_SUPPLY_#1_SD_AL";
+	    "Data_Netmap".Data[71].%X5 := "Data_ModBusData"."MB[971].14_SMOKE_Detect_L_SD_AL";
+	    "Data_Netmap".Data[71].%X6 := "Data_ModBusData"."MB[971].15_SMOKE_Detect_R_SD_AL";
+	    
+	    "Data_Netmap".Data[71].%X7 := "Data_ModBusData".MB_Bool7[973].%X9; //Door open L
+	    "Data_Netmap".Data[71].%X8 := "Data_ModBusData".MB_Bool7[973].%X13; //Door open R
+	    
+	    
+	    
+	    "Data_Netmap".Data[74].%X0 := "Data_ModBusData"."MB[980].8_Emergency_Stop_FT_AL";
+	    "Data_Netmap".Data[74].%X1 := "Data_ModBusData"."MB[980].9_VENT_UNAVAILABLE_FT_AL";
+	    "Data_Netmap".Data[74].%X2 := "Data_ModBusData"."MB[980].10_Remote_Shutdown_FT_AL";
+	    "Data_Netmap".Data[74].%X3 := "Data_ModBusData"."MB[980].11_Z_Purge_FT_AL";
+	    "Data_Netmap".Data[74].%X4 := "Data_ModBusData"."MB[980].12_Low_Pneumatics_FT_AL";
+	    "Data_Netmap".Data[74].%X5 := "Data_ModBusData"."MB[980].13_Excess_Flow_L_FT_AL";
+	    "Data_Netmap".Data[74].%X6 := "Data_ModBusData"."MB[980].14_Excess_Flow_R_FT_AL";
+	    "Data_Netmap".Data[74].%X7 := "Data_ModBusData"."MB[980].15_Low_Exhaust_L_FT_AL";
+	    "Data_Netmap".Data[74].%X8 := "Data_ModBusData"."MB[980].0_Uvir_Fault_L_FT_AL";
+	    "Data_Netmap".Data[74].%X9 := "Data_ModBusData"."MB[980].1_High_Temperature_L_FT_AL";
+	    "Data_Netmap".Data[74].%X10 := "Data_ModBusData"."MB[980].2_Flame_Detect_L_FT_AL";
+	    "Data_Netmap".Data[74].%X11 := "Data_ModBusData"."MB[980].4_Life_Safety_L_FT_AL";
+	    "Data_Netmap".Data[74].%X12 := "Data_ModBusData"."MB[980].5_Uvir_Fault_R_FT_AL";
+	    "Data_Netmap".Data[74].%X13 := "Data_ModBusData"."MB[980].6_High_Temperature_R_FT_AL";
+	    "Data_Netmap".Data[74].%X14 := "Data_ModBusData"."MB[980].7_Low_Exhaust_R_FT_AL";
+	    "Data_Netmap".Data[74].%X15 := "Data_ModBusData"."MB[981].8_Flame_Detect_R_FT_AL";
+	    "Data_Netmap".Data[75].%X0 := "Data_ModBusData"."MB[981].9_Hardwire Shutdown_FT_AL";
+	    "Data_Netmap".Data[75].%X1 := "Data_ModBusData"."MB[981].10_Life_Safety_R_FT_AL";
+	    "Data_Netmap".Data[75].%X2 := "Data_ModBusData"."MB[981].11_MV9_DI_L_FT_AL";
+	    "Data_Netmap".Data[75].%X3 := "Data_ModBusData"."MB[981].12_MV9_DI_R_FT_AL";
+	    "Data_Netmap".Data[75].%X4 := "Data_ModBusData"."MB[981].13_POWER_SUPPLY_#1_FT_AL";
+	    "Data_Netmap".Data[75].%X5 := "Data_ModBusData"."MB[981].14_SMOKE_Detect_L_FT_AL";
+	    "Data_Netmap".Data[75].%X6 := "Data_ModBusData"."MB[981].15_SMOKE_Detect_R_FT_AL";
+	    
+	    "Data_Netmap".Data[75].%X7 := "Data_ModBusData".MB_Bool7[973].%X10;//Door open L
+	    "Data_Netmap".Data[75].%X8 := "Data_ModBusData".MB_Bool7[973].%X14;//Door open R
+	    
+	    
+	    
+	END_REGION
+	
+	
+	
+	
+	
+	
+	REGION TO SCADA DO Mapping
+	    // Statement section REGION
+	    "Data_Netmap".Data[80].%X0 := "Hrdw_Mstr_Res";        //UVIR RESET
+	    "Data_Netmap".Data[80].%X1 := "Fault_Alarm_Lamp";
+	    "Data_Netmap".Data[80].%X2 := "ShutDown_Alarm_Lamp";
+	    "Data_Netmap".Data[80].%X3 := "Buzzer";
+	    "Data_Netmap".Data[80].%X4 := "Master_Valve";
+	    "Data_Netmap".Data[80].%X5 := "Gas_Unavail_L";
+	    "Data_Netmap".Data[80].%X6 := "Gas_Unavail_R";
+	    "Data_Netmap".Data[80].%X7 := "V1_L_V24_V04";
+	    "Data_Netmap".Data[80].%X8 := "V2_L";
+	    "Data_Netmap".Data[80].%X9 := "V3_L";
+	    "Data_Netmap".Data[80].%X10 := "V4_L";
+	    "Data_Netmap".Data[80].%X11 := "V5_L";
+	    "Data_Netmap".Data[80].%X12 := "V6_L";
+	    "Data_Netmap".Data[80].%X13 := "V7_L";
+	    
+	    IF "Data_Option_Code"."OP[2]_Shutboy" AND "Data_Option_Code"."OP[27]_AirOpCylinderValve" = FALSE
+	    THEN
+	        "Data_Netmap".Data[80].%X14 := "V0_L_SB"; //Shutboy 
+	        
+	    ELSIF "Data_Option_Code"."OP[2]_Shutboy" = FALSE AND "Data_Option_Code"."OP[27]_AirOpCylinderValve"
+	    THEN
+	        "Data_Netmap".Data[81].%X14 := "V0_L_SB"; //V0L 
+	    END_IF;
+	    
+	    "Data_Netmap".Data[80].%X15 := "PLC_Reset";
+	    
+	        
+	    
+	    "Data_Netmap".Data[81].%X0 := "V1_R_V04";
+	    "Data_Netmap".Data[81].%X1 := "V2_R";
+	    "Data_Netmap".Data[81].%X2 := "V3_R";
+	    "Data_Netmap".Data[81].%X3 := "V4_R";
+	    "Data_Netmap".Data[81].%X4 := "V5_R";
+	    "Data_Netmap".Data[81].%X5 := "V6_R";
+	    
+	    IF "Data_Option_Code"."OP[2]_Shutboy" AND "Data_Option_Code"."OP[27]_AirOpCylinderValve" = FALSE
+	    THEN
+	        "Data_Netmap".Data[81].%X6 := "V0_R_SB"; //Shutboy 
+	        
+	    ELSIF "Data_Option_Code"."OP[2]_Shutboy" = FALSE AND "Data_Option_Code"."OP[27]_AirOpCylinderValve"
+	    THEN
+	        "Data_Netmap".Data[81].%X15 := "V0_R_SB"; //V0R
+	        
+	    END_IF;
+	        
+	    "Data_Netmap".Data[81].%X7 := "V44";
+	    "Data_Netmap".Data[81].%X8 := "V10HP";
+	    "Data_Netmap".Data[81].%X9 := "V11_LP";
+	    "Data_Netmap".Data[81].%X10 := "V4_1_L";
+	    "Data_Netmap".Data[81].%X11 := "CyFlac_L";
+	    "Data_Netmap".Data[81].%X12 := "V4_1_R";
+	    "Data_Netmap".Data[81].%X13 := "CyFlac_R";
+	    "Data_Netmap".Data[81].%X14 := "V0_L_SB";
+	    "Data_Netmap".Data[81].%X15 := "V0_R_SB";
+	    
+	    
+	    
+	    
+	 
+	    IF "Data_Option_Code"."OP[69]V24"
+	    THEN
+	        "Data_Netmap".Data[82].%X12 := "V44";   //V24
+	    END_IF;
+	        
+	        "Data_Netmap".Data[82].%X13 := "V29";
+	        "Data_Netmap".Data[82].%X14 := "V29-1";
+	        "Data_Netmap".Data[82].%X15 := "V29-2";
+	        "Data_Netmap".Data[83].%X1 := "V29-3";
+	    
+	    
+	        "Data_Netmap".Data[83].%X2 := "V29_Unavil";
+	        "Data_Netmap".Data[83].%X3 := "V29_1_Unavil";
+	        "Data_Netmap".Data[83].%X4 := "V29_2_Unavil";
+	        "Data_Netmap".Data[83].%X5 := "V29_3_Unavil";
+	    
+	    
+	    
+	    REGION TO SCADA Internal Alarm
+	        // Statement section REGION
+	        "Data_Netmap".Data[85].%X0 := "Data_ModBusData"."MB[940].10_IAlarm[3]_OPERATOR_INPUT_TIME_OUT_SD_AL";
+	        "Data_Netmap".Data[85].%X1 := "Data_ModBusData"."MB[941].2_IAlarm[27]_OPERATOR_INPUT_TIME_OUT_R_SD_AL";
+	        "Data_Netmap".Data[85].%X2 := "Data_ModBusData"."MB[940].11_IAlarm[4]_LEAK_CHECK_FAILURE_SD_AL";
+	        "Data_Netmap".Data[85].%X3 := "Data_ModBusData"."MB[941].3_IAlarm[28]_LEAK_CHECK_FAILURE_R_SD_AL";
+	        "Data_Netmap".Data[85].%X4 := "Data_ModBusData"."MB[940].0_IAlarm[9]_TEST_GLOBAL_SHUTDOWN_SD_AL";
+	        "Data_Netmap".Data[85].%X5 := "Data_ModBusData"."MB[943].1_IAlarm[10]_TEST_GLOBAL_FAULT_FT_AL"; //Fault alm
+	        "Data_Netmap".Data[85].%X6 := "Data_ModBusData"."MB[940].8_IAlarm[1]_POWER_UP_SD_AL";
+	        "Data_Netmap".Data[85].%X7 := "Data_ModBusData"."MB[940].12_IAlarm[5]_I/O_ERROR_SD_AL";
+	        "Data_Netmap".Data[85].%X8 := "Data_ModBusData"."MB[941].11_IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_SD_AL";
+	        "Data_Netmap".Data[85].%X9 := "Data_ModBusData"."MB[941].4_IAlarm[29]_WAIT_FOR_ALARM_TIME_OUT_R_SD_AL";
+	       
+	        "Data_Netmap".Data[85].%X10 := "Data_ModBusData"."MB[944].13_IAlarm[22]_Expiration date 1st notice Left source_FT_AL";
+	        "Data_Netmap".Data[85].%X11 := "Data_ModBusData"."MB[944].14_IAlarm[23]_Expiration date 2st notice Left source_FT_AL";
+	        "Data_Netmap".Data[85].%X12 := "Data_ModBusData"."MB[944].0_IAlarm[25]_Expiration date 1st notice Right source_FT_AL";
+	        "Data_Netmap".Data[85].%X13 := "Data_ModBusData"."MB[944].1_IAlarm[26]_Expiration date 2st notice Right source_FT_AL";
+	        
+	        
+	        
+	    END_REGION
+	    
+	    
+	    
+	    
+	    
+	    
+	    
+	END_REGION
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+END_FUNCTION_BLOCK
+

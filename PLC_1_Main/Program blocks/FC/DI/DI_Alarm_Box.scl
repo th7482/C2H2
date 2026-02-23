@@ -1,0 +1,73 @@
+﻿FUNCTION "DI_Alarm_Box" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      "Signal Input" : Bool;
+   END_VAR
+
+   VAR_IN_OUT 
+      InOut_1 : "Digital Alarm Data type";
+      "Alarm Condition" : Int;
+      "Alarm Type" : Int;
+      "Delay Time" : Int;
+   END_VAR
+
+   VAR_TEMP 
+      "Alarm_Not use" : Bool;
+      Timer_Start : Bool;
+      Timer_trigger : Bool;
+   END_VAR
+
+
+BEGIN
+	
+	#InOut_1."Alarm Condition" := #"Alarm Condition";
+	#InOut_1."Alarm Type" := #"Alarm Type";
+	#InOut_1."Delay Time" := #"Delay Time";
+	
+	IF #"Alarm Condition" = 0
+	THEN
+	    #Timer_Start := #"Signal Input";
+	    #"Alarm_Not use" := FALSE;
+	ELSIF #"Alarm Condition" = 1
+	THEN
+	    #Timer_Start := NOT #"Signal Input";
+	    #"Alarm_Not use" := FALSE;
+	ELSIF #"Alarm Condition" = 2
+	THEN
+	    #"Alarm_Not use" := TRUE;
+	END_IF;
+	#InOut_1.Timer.TON(IN := #Timer_Start AND
+	                   (#InOut_1.Enable_1 = TRUE OR #InOut_1.Enable_2 = TRUE
+	                   OR #InOut_1.Enable_3 = TRUE OR #InOut_1.Enable_4 = TRUE),
+	                   PT := DINT_TO_TIME(INT_TO_DINT(#"Delay Time") * 1000),
+	                   Q => #Timer_trigger);
+	 
+	IF #"Alarm_Not use" = FALSE
+	THEN
+	    IF #Timer_trigger = TRUE
+	    THEN
+	        IF #"Alarm Type" = 0
+	        THEN
+	            #InOut_1.SD_AL := TRUE;
+	        ELSIF #"Alarm Type" = 1
+	        THEN
+	            #InOut_1.FT_AL := TRUE;
+	        ELSIF #"Alarm Type" = 2
+	        THEN
+	            #InOut_1.NL_AL := TRUE;
+	        
+	        END_IF;
+	    ELSE
+	        #InOut_1.NL_AL := FALSE;
+	     
+	    END_IF;
+	ELSE
+	    #InOut_1.SD_AL := FALSE;
+	    #InOut_1.FT_AL := FALSE;
+	    #InOut_1.NL_AL := FALSE;
+	END_IF;
+	            
+	    
+END_FUNCTION
+

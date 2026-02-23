@@ -1,0 +1,62 @@
+﻿FUNCTION "PT_Calibration" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_IN_OUT 
+      InOut_1 : "PT_Calibration_type";
+      CurrValue : Int;
+      OffSet : Int;
+   END_VAR
+
+
+BEGIN
+	
+	
+	
+	IF #InOut_1.Enable
+	THEN
+	    IF #InOut_1.Start
+	    THEN
+	        "Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED".Enable_1 := TRUE;
+	        // // "Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED".Enable_3 := TRUE;
+	        IF #CurrValue > #InOut_1.Base_Value
+	        THEN
+	            IF ABS(#CurrValue - #InOut_1.Base_Value) <= ABS(#InOut_1.Range_Value)
+	            THEN
+	                #OffSet := -1 * (#CurrValue - #InOut_1.Base_Value);
+	                #InOut_1.End := TRUE;
+	                #InOut_1.Start := FALSE;
+	            ELSE
+	                
+	                "Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED".Trigger := TRUE;
+	             
+	                #InOut_1.End := TRUE;
+	                #InOut_1.Start := FALSE;
+	            END_IF;
+	        ELSE
+	            IF ABS(#InOut_1.Base_Value - #CurrValue) <= ABS(#InOut_1.Range_Value)
+	            THEN
+	                #OffSet := (#InOut_1.Base_Value - #CurrValue);
+	                #InOut_1.End := TRUE;
+	                #InOut_1.Start := FALSE;
+	            ELSE
+	              
+	                "Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED".Trigger := TRUE;
+	                #InOut_1.End := TRUE;
+	                #InOut_1.Start := FALSE;
+	            END_IF;
+	            
+	        END_IF;
+	        
+	        
+	        
+	    END_IF;
+	ELSE
+	    #InOut_1.End := TRUE;
+	    #InOut_1.Start := FALSE;
+	    #InOut_1.Confirm := FALSE;
+	END_IF;
+	
+	
+	    
+END_FUNCTION
+

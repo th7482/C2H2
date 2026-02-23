@@ -1,0 +1,98 @@
+﻿FUNCTION "FC_Prompt_L" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      Time_Done : Bool;
+      Line : Int;
+      Time_ET : Time;
+      Info_Num : Int;
+   END_VAR
+
+   VAR_IN_OUT 
+      Time_Start : Bool;
+      Now_Step : Bool;
+      Next_Step : Bool;
+      Prompt : "Prompt";
+      Alarm : "Intenal Alarm Data type";
+   END_VAR
+
+
+BEGIN
+	
+	
+	IF #Prompt.Trigger
+	THEN
+	    #Prompt.Comfirm := "Data_Prompt".Prompt_Common_L.Comfirm;
+	   
+	        
+	    "Data_Prompt".Prompt_Common_L.On := #Prompt.On;
+	   // "Data_Prompt".Prompt_Common.Info := #Prompt.Info;
+	    #Time_Start := TRUE;
+	    
+	    #Prompt.On := TRUE;
+	    "Data_ModBusData"."MB[534]_Prompt_INFO_L" := #Info_Num;
+	        
+	    IF #Time_ET > 0
+	    THEN
+	        IF #Prompt.Comfirm = FALSE AND #Time_Done
+	        THEN
+	            IF #Line = 1
+	            THEN
+	                #Alarm.Enable_1 := TRUE;
+	            ELSIF #Line = 2
+	            THEN
+	                #Alarm.Enable_2 := TRUE;
+	            ELSIF #Line = 3
+	            THEN
+	                #Alarm.Enable_3 := TRUE;
+	            ELSIF #Line = 4
+	            THEN
+	                #Alarm.Enable_4 := TRUE;
+	            END_IF;
+	            
+	            // #Alarm.Trigger := TRUE;
+	            #Time_Start := FALSE;
+	            #Now_Step := FALSE;
+	            
+	            #Prompt.Trigger := FALSE;
+	            "Data_Prompt".Prompt_Common_L.On := FALSE;
+	            #Prompt.On := FALSE;
+	            "Data_Prompt".Prompt_Common_L := "Data_Prompt".Prompt_Clean;
+	            "Data_ModBusData"."MB[534]_Prompt_INFO_L" := 99; //clean
+	            //時間到之前按Confirm 關閉Prompt顯示跳下一步
+	        ELSIF #Prompt.Comfirm AND #Time_Done = FALSE
+	        THEN
+	            #Prompt.On := FALSE;
+	            
+	            IF #Line = 1
+	            THEN
+	                #Alarm.Enable_1 := FALSE;
+	            ELSIF #Line = 2
+	            THEN
+	                #Alarm.Enable_2 := FALSE;
+	            ELSIF #Line = 3
+	            THEN
+	                #Alarm.Enable_3 := FALSE;
+	            ELSIF #Line = 4
+	            THEN
+	                #Alarm.Enable_4 := FALSE;
+	            END_IF;
+	            
+	            #Time_Start := FALSE;
+	            
+	            #Next_Step := TRUE;
+	            #Prompt.Comfirm := FALSE;
+	            "Data_Prompt".Prompt_Common_L.On := FALSE;
+	            #Prompt.On := FALSE;
+	            #Prompt.Trigger := FALSE;
+	            #Now_Step := FALSE;
+	            "Data_ModBusData"."MB[534]_Prompt_INFO_L" := 99; //clean
+	        END_IF;
+	    
+	       
+	    END_IF;
+	    
+	END_IF;
+	
+END_FUNCTION
+

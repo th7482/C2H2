@@ -1,0 +1,585 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V18" />
+  <SW.Blocks.GlobalDB ID="0">
+    <AttributeList>
+      <AutoNumber>true</AutoNumber>
+      <DBAccessibleFromOPCUA>false</DBAccessibleFromOPCUA>
+      <HeaderAuthor />
+      <HeaderFamily />
+      <HeaderName />
+      <HeaderVersion>0.1</HeaderVersion>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Static">
+    <Member Name="AI1_PT1_L" Datatype="&quot;Analog_Data_PT&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="SCALE_Min" Datatype="Int" />
+          <Member Name="Error" Datatype="Bool" />
+          <Member Name="SCALE_Max" Datatype="Int" />
+          <Member Name="Offset" Datatype="Int" />
+          <Member Name="OutPut" Datatype="Int" />
+          <Member Name="mA" Datatype="Int" />
+          <Member Name="Display" Datatype="Int" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="AI2_PT2_L" Datatype="&quot;Analog_Data_PT&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="SCALE_Min" Datatype="Int" />
+          <Member Name="Error" Datatype="Bool" />
+          <Member Name="SCALE_Max" Datatype="Int" />
+          <Member Name="Offset" Datatype="Int" />
+          <Member Name="OutPut" Datatype="Int" />
+          <Member Name="mA" Datatype="Int" />
+          <Member Name="Display" Datatype="Int" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="AI3_SCALE_L" Datatype="&quot;Analog_Data_WT&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="SCALE_Min" Datatype="Int" />
+          <Member Name="Net_Temp_Value" Datatype="DInt" />
+          <Member Name="Error" Datatype="Bool" />
+          <Member Name="SCALE_Max" Datatype="DInt" />
+          <Member Name="Offset" Datatype="Int" />
+          <Member Name="OutPut" Datatype="DInt" />
+          <Member Name="mA" Datatype="Int" />
+          <Member Name="Display" Datatype="DInt" />
+          <Member Name="Percentage" Datatype="Int" />
+          <Member Name="Net Product" Datatype="DInt" />
+          <Member Name="Net Bit" Datatype="Bool" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="AI4_PT5_L" Datatype="&quot;Analog_Data_PT&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="SCALE_Min" Datatype="Int" />
+          <Member Name="Error" Datatype="Bool" />
+          <Member Name="SCALE_Max" Datatype="Int" />
+          <Member Name="Offset" Datatype="Int" />
+          <Member Name="OutPut" Datatype="Int" />
+          <Member Name="mA" Datatype="Int" />
+          <Member Name="Display" Datatype="Int" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="AI5_PT1_R" Datatype="&quot;Analog_Data_PT&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="SCALE_Min" Datatype="Int" />
+          <Member Name="Error" Datatype="Bool" />
+          <Member Name="SCALE_Max" Datatype="Int" />
+          <Member Name="Offset" Datatype="Int" />
+          <Member Name="OutPut" Datatype="Int" />
+          <Member Name="mA" Datatype="Int" />
+          <Member Name="Display" Datatype="Int" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="AI6_PT2_R" Datatype="&quot;Analog_Data_PT&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="SCALE_Min" Datatype="Int" />
+          <Member Name="Error" Datatype="Bool" />
+          <Member Name="SCALE_Max" Datatype="Int" />
+          <Member Name="Offset" Datatype="Int" />
+          <Member Name="OutPut" Datatype="Int" />
+          <Member Name="mA" Datatype="Int" />
+          <Member Name="Display" Datatype="Int" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="AI7_SCALE_R" Datatype="&quot;Analog_Data_WT&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="SCALE_Min" Datatype="Int" />
+          <Member Name="Net_Temp_Value" Datatype="DInt" />
+          <Member Name="Error" Datatype="Bool" />
+          <Member Name="SCALE_Max" Datatype="DInt" />
+          <Member Name="Offset" Datatype="Int" />
+          <Member Name="OutPut" Datatype="DInt" />
+          <Member Name="mA" Datatype="Int" />
+          <Member Name="Display" Datatype="DInt" />
+          <Member Name="Percentage" Datatype="Int" />
+          <Member Name="Net Product" Datatype="DInt" />
+          <Member Name="Net Bit" Datatype="Bool" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="AI8_PT8" Datatype="&quot;Analog_Data_PT&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="SCALE_Min" Datatype="Int" />
+          <Member Name="Error" Datatype="Bool" />
+          <Member Name="SCALE_Max" Datatype="Int" />
+          <Member Name="Offset" Datatype="Int" />
+          <Member Name="OutPut" Datatype="Int" />
+          <Member Name="mA" Datatype="Int" />
+          <Member Name="Display" Datatype="Int" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="AI9_PT3" Datatype="&quot;Analog_Data_PT&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="SCALE_Min" Datatype="Int" />
+          <Member Name="Error" Datatype="Bool" />
+          <Member Name="SCALE_Max" Datatype="Int" />
+          <Member Name="Offset" Datatype="Int" />
+          <Member Name="OutPut" Datatype="Int" />
+          <Member Name="mA" Datatype="Int" />
+          <Member Name="Display" Datatype="Int" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="AI10_PT4" Datatype="&quot;Analog_Data_PT&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="SCALE_Min" Datatype="Int" />
+          <Member Name="Error" Datatype="Bool" />
+          <Member Name="SCALE_Max" Datatype="Int" />
+          <Member Name="Offset" Datatype="Int" />
+          <Member Name="OutPut" Datatype="Int" />
+          <Member Name="mA" Datatype="Int" />
+          <Member Name="Display" Datatype="Int" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="AI11_PT5_R" Datatype="&quot;Analog_Data_PT&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="SCALE_Min" Datatype="Int" />
+          <Member Name="Error" Datatype="Bool" />
+          <Member Name="SCALE_Max" Datatype="Int" />
+          <Member Name="Offset" Datatype="Int" />
+          <Member Name="OutPut" Datatype="Int" />
+          <Member Name="mA" Datatype="Int" />
+          <Member Name="Display" Datatype="Int" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="AI12_PT9" Datatype="&quot;Analog_Data_PT&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="SCALE_Min" Datatype="Int" />
+          <Member Name="Error" Datatype="Bool" />
+          <Member Name="SCALE_Max" Datatype="Int" />
+          <Member Name="Offset" Datatype="Int" />
+          <Member Name="OutPut" Datatype="Int" />
+          <Member Name="mA" Datatype="Int" />
+          <Member Name="Display" Datatype="Int" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="AI13_PT11_L" Datatype="&quot;Analog_Data_PT&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="SCALE_Min" Datatype="Int" />
+          <Member Name="Error" Datatype="Bool" />
+          <Member Name="SCALE_Max" Datatype="Int" />
+          <Member Name="Offset" Datatype="Int" />
+          <Member Name="OutPut" Datatype="Int" />
+          <Member Name="mA" Datatype="Int" />
+          <Member Name="Display" Datatype="Int" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="AI14_PT11_R" Datatype="&quot;Analog_Data_PT&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="SCALE_Min" Datatype="Int" />
+          <Member Name="Error" Datatype="Bool" />
+          <Member Name="SCALE_Max" Datatype="Int" />
+          <Member Name="Offset" Datatype="Int" />
+          <Member Name="OutPut" Datatype="Int" />
+          <Member Name="mA" Datatype="Int" />
+          <Member Name="Display" Datatype="Int" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="AI20_PT10_L" Datatype="&quot;Analog_Data_PT&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="SCALE_Min" Datatype="Int" />
+          <Member Name="Error" Datatype="Bool" />
+          <Member Name="SCALE_Max" Datatype="Int" />
+          <Member Name="Offset" Datatype="Int" />
+          <Member Name="OutPut" Datatype="Int" />
+          <Member Name="mA" Datatype="Int" />
+          <Member Name="Display" Datatype="Int" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="AI21_PT10_R" Datatype="&quot;Analog_Data_PT&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="SCALE_Min" Datatype="Int" />
+          <Member Name="Error" Datatype="Bool" />
+          <Member Name="SCALE_Max" Datatype="Int" />
+          <Member Name="Offset" Datatype="Int" />
+          <Member Name="OutPut" Datatype="Int" />
+          <Member Name="mA" Datatype="Int" />
+          <Member Name="Display" Datatype="Int" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="HMI" Datatype="Struct" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Member Name="Scale_L1_NET" Datatype="Struct">
+        <AttributeList>
+          <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+        </AttributeList>
+        <Member Name="Show" Datatype="Bool">
+          <AttributeList>
+            <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+          </AttributeList>
+        </Member>
+        <Member Name="Confirm" Datatype="Bool">
+          <AttributeList>
+            <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+          </AttributeList>
+        </Member>
+      </Member>
+      <Member Name="Scale_L2_NET" Datatype="Struct">
+        <AttributeList>
+          <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+        </AttributeList>
+        <Member Name="Show" Datatype="Bool">
+          <AttributeList>
+            <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+          </AttributeList>
+        </Member>
+        <Member Name="Confirm" Datatype="Bool">
+          <AttributeList>
+            <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+          </AttributeList>
+        </Member>
+      </Member>
+      <Member Name="Scale_R1_NET" Datatype="Struct">
+        <AttributeList>
+          <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+        </AttributeList>
+        <Member Name="Show" Datatype="Bool">
+          <AttributeList>
+            <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+          </AttributeList>
+        </Member>
+        <Member Name="Confirm" Datatype="Bool">
+          <AttributeList>
+            <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+          </AttributeList>
+        </Member>
+      </Member>
+      <Member Name="Scale_R2_NET" Datatype="Struct">
+        <AttributeList>
+          <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+          <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+        </AttributeList>
+        <Member Name="Show" Datatype="Bool">
+          <AttributeList>
+            <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+          </AttributeList>
+        </Member>
+        <Member Name="Confirm" Datatype="Bool">
+          <AttributeList>
+            <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+            <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+          </AttributeList>
+        </Member>
+      </Member>
+    </Member>
+    <Member Name="PT1_NetPRoduct_temp_L" Datatype="Int" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="PT1_NetPRoduct_temp_R" Datatype="Int" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+    </Member>
+    <Member Name="PT2L_Calibration" Datatype="&quot;PT_Calibration_type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Start" Datatype="Bool" />
+          <Member Name="End" Datatype="Bool" />
+          <Member Name="Base_Value" Datatype="Int" />
+          <Member Name="Range_Value" Datatype="Int" />
+          <Member Name="ONS" Datatype="Struct">
+            <Member Name="temp" Datatype="Bool" />
+            <Member Name="q" Datatype="Bool" />
+          </Member>
+          <Member Name="Enable" Datatype="Bool" />
+          <Member Name="Confirm" Datatype="Bool" />
+          <Member Name="HMI_show" Datatype="Bool" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="PT1L_Calibration" Datatype="&quot;PT_Calibration_type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Start" Datatype="Bool" />
+          <Member Name="End" Datatype="Bool" />
+          <Member Name="Base_Value" Datatype="Int" />
+          <Member Name="Range_Value" Datatype="Int" />
+          <Member Name="ONS" Datatype="Struct">
+            <Member Name="temp" Datatype="Bool" />
+            <Member Name="q" Datatype="Bool" />
+          </Member>
+          <Member Name="Enable" Datatype="Bool" />
+          <Member Name="Confirm" Datatype="Bool" />
+          <Member Name="HMI_show" Datatype="Bool" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="PT1R_Calibration" Datatype="&quot;PT_Calibration_type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Start" Datatype="Bool" />
+          <Member Name="End" Datatype="Bool" />
+          <Member Name="Base_Value" Datatype="Int" />
+          <Member Name="Range_Value" Datatype="Int" />
+          <Member Name="ONS" Datatype="Struct">
+            <Member Name="temp" Datatype="Bool" />
+            <Member Name="q" Datatype="Bool" />
+          </Member>
+          <Member Name="Enable" Datatype="Bool" />
+          <Member Name="Confirm" Datatype="Bool" />
+          <Member Name="HMI_show" Datatype="Bool" />
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="PT2R_Calibration" Datatype="&quot;PT_Calibration_type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Start" Datatype="Bool" />
+          <Member Name="End" Datatype="Bool" />
+          <Member Name="Base_Value" Datatype="Int" />
+          <Member Name="Range_Value" Datatype="Int" />
+          <Member Name="ONS" Datatype="Struct">
+            <Member Name="temp" Datatype="Bool" />
+            <Member Name="q" Datatype="Bool" />
+          </Member>
+          <Member Name="Enable" Datatype="Bool" />
+          <Member Name="Confirm" Datatype="Bool" />
+          <Member Name="HMI_show" Datatype="Bool" />
+        </Section>
+      </Sections>
+    </Member>
+  </Section>
+</Sections></Interface>
+      <IsOnlyStoredInLoadMemory>false</IsOnlyStoredInLoadMemory>
+      <IsRetainMemResEnabled>false</IsRetainMemResEnabled>
+      <IsWriteProtectedInAS>false</IsWriteProtectedInAS>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <MemoryReserve>0</MemoryReserve>
+      <Name>Data_Analog_Data</Name>
+      <Namespace />
+      <Number>10</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="4" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="5" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="6" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.GlobalDB>
+</Document>

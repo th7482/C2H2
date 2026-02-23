@@ -1,0 +1,573 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V18" />
+  <SW.Blocks.GlobalDB ID="0">
+    <AttributeList>
+      <AutoNumber>true</AutoNumber>
+      <DBAccessibleFromOPCUA>false</DBAccessibleFromOPCUA>
+      <HeaderAuthor />
+      <HeaderFamily />
+      <HeaderName />
+      <HeaderVersion>0.1</HeaderVersion>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Static">
+    <Member Name="Hrdw_Mstr_Res" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Fault_Alarm_Lamp" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="ShutDown_Alarm_Lamp" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="GAS_Flow_Lamp" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Buzzer" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Master_Valve" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Gas_Unavail_L" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Gas_Unavail_R" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Shutdown_Alarm_EX" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Fault_Alarm_EX" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Smoke_Detector_Reset_1" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="UVIR_Alarm_L" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="UVIR_Shutdown_L" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="UVIR_Alarm_R" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="UVIR_Shutdown_R" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="PLC_Reset" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="ARS_Stop" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V29_Unavail" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V29_1_Unavail" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V29_2_Unavail" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="V29_3_Unavail" Datatype="&quot;Relay_Type&quot;" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="M_Status" Datatype="Bool" />
+          <Member Name="Type_Setting" Datatype="Bool" />
+          <Member Name="Output" Datatype="Bool" />
+          <Member Name="HMI_Test" Datatype="Bool" />
+          <Member Name="Rising_buffer_1" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+          <Member Name="Rising_buffer_2" Datatype="Struct">
+            <Member Name="Temp" Datatype="Bool" />
+            <Member Name="Q" Datatype="Bool" />
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="DO_TEST" Datatype="Array[0..20] of Bool" Remanence="Retain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+    </Member>
+  </Section>
+</Sections></Interface>
+      <IsOnlyStoredInLoadMemory>false</IsOnlyStoredInLoadMemory>
+      <IsRetainMemResEnabled>false</IsRetainMemResEnabled>
+      <IsWriteProtectedInAS>false</IsWriteProtectedInAS>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <MemoryReserve>0</MemoryReserve>
+      <Name>Data_RelayDefault</Name>
+      <Namespace />
+      <Number>2</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="4" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="5" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="6" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.GlobalDB>
+</Document>

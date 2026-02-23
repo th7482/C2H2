@@ -1,0 +1,63 @@
+﻿FUNCTION "Internal_Alarm_Box" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      Alarm_Type : Int;   // 0:NL 1:FT 2:SD
+      Cond : Bool;   // 0: Proc Line Only 1: All Proc Lines
+   END_VAR
+
+   VAR_IN_OUT 
+      InOut_1 : "Intenal Alarm Data type";
+   END_VAR
+
+   VAR_TEMP 
+      Timer_Start : Bool;
+      Timer_trigger : Bool;
+   END_VAR
+
+
+BEGIN
+	    // #Timer_Start := #InOut_1.Trigger;
+	    #InOut_1.Condition := #Cond; //0: Proc Line Only 1: All Proc Lines
+	    
+	    // IF #InOut_1.Condition = 1
+	    // THEN
+	    //     #InOut_1.Enable_1 := TRUE;
+	    //     #InOut_1.Enable_2 := TRUE;
+	    //     #InOut_1.Enable_3 := TRUE;
+	    //     #InOut_1.Enable_4 := TRUE;
+	    // END_IF;
+	
+	// #InOut_1.Timer.TON(IN := #Timer_Start AND
+	//                    (#InOut_1.Enable_1 = TRUE OR #InOut_1.Enable_2 = TRUE
+	//                    OR #InOut_1.Enable_3 = TRUE OR #InOut_1.Enable_4 = TRUE),
+	//                    PT := DINT_TO_TIME(INT_TO_DINT(#InOut_1."Delay Time") * 1000),
+	//                    Q => #Timer_trigger);
+	    #InOut_1.Timer.TON(IN := (#InOut_1.Enable_1 = TRUE OR #InOut_1.Enable_2 = TRUE
+	                       OR #InOut_1.Enable_3 = TRUE OR #InOut_1.Enable_4 = TRUE),
+	                       PT := DINT_TO_TIME(INT_TO_DINT(#InOut_1."Delay Time") * 1000),
+	                       Q => #Timer_trigger);
+	
+	#InOut_1."Alarm Type" := #Alarm_Type;
+	
+	IF #Timer_trigger = TRUE
+	THEN
+	    IF #InOut_1."Alarm Type" = 0
+	    THEN
+	        #InOut_1.SD_AL := TRUE;
+	    ELSIF #InOut_1."Alarm Type" = 1
+	    THEN
+	        #InOut_1.FT_AL := TRUE;
+	    ELSIF #InOut_1."Alarm Type" = 2
+	    THEN
+	        #InOut_1.NL_AL := TRUE;
+	        
+	    END_IF;
+	ELSE
+	    #InOut_1.NL_AL := FALSE;
+	END_IF;
+	
+	            
+	    
+END_FUNCTION
+

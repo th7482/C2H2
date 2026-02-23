@@ -1,0 +1,56 @@
+﻿FUNCTION "AI_Converter_PT" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      AI_Input : Int;
+   END_VAR
+
+   VAR_IN_OUT 
+      InOut_1 : "Analog_Data_PT";
+   END_VAR
+
+   VAR_TEMP 
+      temp1 : Real;
+      temp2 : Real;
+      temp3 : Real;
+   END_VAR
+
+
+BEGIN
+	#temp1 := NORM_X(MIN := 0, VALUE := #AI_Input, MAX := 27648);
+	
+	#temp2 := SCALE_X(MIN := #InOut_1.SCALE_Min, VALUE := #temp1, MAX := #InOut_1.SCALE_Max);
+	
+	IF REAL_TO_INT(#temp2) < #InOut_1.SCALE_Min
+	   // OR #AI_Input > 60000
+	THEN
+	    #InOut_1.OutPut := #InOut_1.SCALE_Min;
+	    #InOut_1.Display := #InOut_1.OutPut;
+	ELSIF REAL_TO_INT(#temp2) > #InOut_1.SCALE_Max
+	THEN
+	    IF #AI_Input < 30000 
+	    THEN
+	        #InOut_1.OutPut := #InOut_1.SCALE_Max;
+	        #InOut_1.Display := #InOut_1.OutPut;
+	    ELSE
+	        #InOut_1.OutPut := #InOut_1.SCALE_Min;
+	        #InOut_1.Display := #InOut_1.OutPut;
+	    END_IF;
+	ELSE
+	    #InOut_1.OutPut := REAL_TO_INT(#temp2);
+	    #InOut_1.Display := #InOut_1.OutPut + #InOut_1.Offset;
+	END_IF;
+	
+	
+	#temp3 := SCALE_X(MIN := 40, VALUE := #temp1, MAX := 200);
+	
+	IF #AI_Input < 30000
+	THEN
+	    #InOut_1.mA := REAL_TO_INT(#temp3);
+	    #InOut_1.Error := FALSE;
+	ELSE
+	    #InOut_1.mA := 0;
+	    #InOut_1.Error := TRUE;
+	END_IF;
+END_FUNCTION
+

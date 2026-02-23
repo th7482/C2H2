@@ -1,0 +1,120 @@
+﻿ORGANIZATION_BLOCK "Startup"
+TITLE = "Complete Restart"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_TEMP 
+      x : Int;
+   END_VAR
+
+
+BEGIN
+	"Modbus_On_Starup" := 1;
+	"RDREC_ON" := 1;
+	"Alarm_Delay_ON" := TRUE;
+	"PW ON_Alarm delay" := FALSE;
+	"Alarm_Delay_ON_1" := FALSE;
+	"Data_ModBusData"."MB[751].2_TEST_MODE_Botton" := FALSE;
+	"Watch_Dog" := TRUE;
+	"Data_ModBusData"."MB[786].3_ARS_IP_Change_Bit" := FALSE;
+	"Data_ModBusData"."MB[786].1_IP_Change_Bit" := FALSE;
+	"First_SetIP_Delay_Bit" := true;
+	"Data_ModBusData"."MB[751].9_HMI_Test_DO_Button" := FALSE;
+	"Data_ModBusData"."MB[787].9_ARS_Test" := FALSE;
+	"Data_ModBusData"."MB[1334]_Mode_Test_L" := 0;
+	"Data_ModBusData"."MB[1335]_Mode_Test_R" := 0;
+	"Data_Internal_Flag_and_Alarm"."IAlarm[1]_POWER_UP".Enable_1 := TRUE;
+	"Data_Internal_Flag_and_Alarm"."IAlarm[1]_POWER_UP".Enable_3 := TRUE;
+	"Data_MODE".LEFT.MODE.STATUS := 0;
+	"Data_MODE".RIGHT.MODE.STATUS := 0;
+	"Data_ModBusData"."MB[751].12_HMI_Test_Comm_Button" := FALSE;
+	"Data_MODE".LEFT.MODE.TEMP := 0;
+	"Data_MODE".RIGHT.MODE.TEMP := 0;
+	"Data_Internal_Flag_and_Alarm"."IAlarm[29]_WAIT_FOR_ALARM_TIME_OUT_R".Trigger := FALSE;
+	
+	"Data_ModBusData"."MB[1037]_Barcode_Start_Pos1" := 1;
+	"Data_ModBusData"."MB[1039]_Barcode_Stop_Pos" := 50;
+	
+	"Data_System time".HMI_EXP_Page_Show_L := FALSE;
+	"Data_System time".HMI_EXP_Page_Show_R := FALSE;
+	
+	
+	
+	
+	
+	REGION Valve Manaul Prompt Clean
+	    "Data_ModBusData"."MB[766].6_Manaul_HMI_Start_L" := FALSE;
+	    "Data_ModBusData"."MB[767].6_Manaul_HMI_Start_R" := FALSE;
+	    "Data_ModBusData"."MB[780].5_Password_Logout" := TRUE;
+	    
+	    "Data_ModBusData"."MB[773].8_Common_Valve_L_HMI_Show" := FALSE;
+	    "Data_ModBusData"."MB[773].9_Common_Valve_R_HMI_Show" := FALSE;
+	    "Data_ModBusData"."MB[773].10_Common_Valve_M_HMI_Show" := FALSE;
+	    
+	    "GSetRst_Bool"(DBNum := 100,
+	                   StartByte := 1540,
+	                   StartBit := 7,
+	                   LengthBit := 23,
+	                   Set := FALSE);
+	    
+	    
+	END_REGION
+	
+	REGION Valve Reset Clean
+	    // Statement section REGION
+	    "GSetRst_Bool"(DBNum := 100,
+	                   StartByte := 1550,
+	                   StartBit := 6,
+	                   LengthBit := 23,
+	                   Set := FALSE);
+	    
+	    "Data_ModBusData"."MB[783].7_Valve_Reset_Common_show" := FALSE;
+	    
+	END_REGION
+	
+	
+	
+	
+	
+	REGION Valve_Out_Off
+	    // Statement section REGION
+	    
+	    "Data_ModBusData"."MB[773].13_V1_L/V24_Manaul_On" := FALSE;
+	    "Data_ModBusData"."MB[771].0_V2_L_HMI_Show" := FALSE;
+	    "Data_ModBusData"."MB[773].15_V3_L_Manaul_On" := FALSE;
+	    "Data_ModBusData"."MB[773].0_V4_L_Manaul_On" := FALSE;
+	    "Data_ModBusData"."MB[773].1_V5_L_Manaul_On" := FALSE;
+	    "Data_ModBusData"."MB[773].2_V6_L_Manaul_On" := FALSE;
+	    "Data_ModBusData"."MB[773].3_V7_L_Manaul_On" := FALSE;
+	    
+	    "Data_ModBusData"."MB[773].4_V0_L_SB_Manaul_On" := FALSE;
+	    "Data_ModBusData"."MB[773].5_V44_Manaul_On" := FALSE;
+	    "Data_ModBusData"."MB[773].6_V10HP_Manaul_On" := FALSE;
+	    "Data_ModBusData"."MB[773].7_V11_LP_Manaul_On" := FALSE;
+	    "Data_ModBusData"."MB[774].8_V4_1_L_Manaul_On" := FALSE;
+	    "Data_ModBusData"."MB[774].9_CyFlac_L_Manaul_On" := FALSE;
+	    
+	    "Data_ModBusData"."MB[774].10_V1_R_Manaul_On" := FALSE;
+	    "Data_ModBusData"."MB[774].11_V2_R_Manaul_On" := FALSE;
+	    "Data_ModBusData"."MB[774].12_V3_R_Manaul_On" := FALSE;
+	    "Data_ModBusData"."MB[774].13_V4_R_Manaul_On" := FALSE;
+	    "Data_ModBusData"."MB[774].14_V5_R_Manaul_On" := FALSE;
+	    "Data_ModBusData"."MB[774].15_V6_R_Manaul_On" := FALSE;
+	    "Data_ModBusData"."MB[774].0_V7_R_Manaul_On" := FALSE;
+	    "Data_ModBusData"."MB[774].1_V0_R_SB_Manaul_On" := FALSE;
+	    "Data_ModBusData"."MB[774].2_V4_1_R_Manaul_On" := FALSE;
+	    
+	    "Data_ModBusData"."MB[774].3_CyFlac_R_Manaul_On" := FALSE;
+	    "Data_ModBusData"."MB[773].12_V12_Manaul_On" := FALSE;
+	    
+	    "Data_ModBusData"."MB[784].13_V10HP_Manual_on_R" := FALSE;
+	    "Data_ModBusData"."MB[784].14_V11_LP_Manual_on_R" := FALSE;
+	    "Data_ModBusData"."MB[784].15_V44_Manual_on_R" := FALSE;
+	    
+	    
+	    
+	    
+	    
+	    
+	END_REGION
+END_ORGANIZATION_BLOCK
+

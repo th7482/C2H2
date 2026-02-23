@@ -1,0 +1,558 @@
+﻿FUNCTION_BLOCK "Relay_Defaults"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_TEMP 
+      M123 : Bool;
+   END_VAR
+
+
+BEGIN
+	//正常輸出模式
+	//
+	IF "HMI_Test_DO" = false
+	THEN
+	    "Hrdw_Mstr_Res" := "Data_RelayDefault".Hrdw_Mstr_Res.Output;
+	    "Data_ModBusData"."MB[755].8_Hrdw_Mstr_Res_HMI_TEST" := "Data_RelayDefault".Hrdw_Mstr_Res.Output;
+	    
+	    "Fault_Alarm_Lamp" := "Data_RelayDefault".Fault_Alarm_Lamp.Output;
+	    "Data_ModBusData"."MB[755].9_Fault_Alarm_Lamp_HMI_TEST" := "Data_RelayDefault".Fault_Alarm_Lamp.Output;
+	    
+	    "ShutDown_Alarm_Lamp" := "Data_RelayDefault".ShutDown_Alarm_Lamp.Output;
+	    "Data_ModBusData"."MB[755].10_ShutDown_Alarm_Lamp_HMI_TEST" := "Data_RelayDefault".ShutDown_Alarm_Lamp.Output;
+	    
+	    "Normal_Lamp" := "Data_RelayDefault".GAS_Flow_Lamp.Output;
+	    "Data_ModBusData"."MB[755].11_Normal_Lamp_HMI_TEST" := "Data_RelayDefault".GAS_Flow_Lamp.Output;
+	    
+	    "Buzzer" := "Data_RelayDefault".Buzzer.Output;
+	    "Data_ModBusData"."MB[755].12_Buzzer_HMI_TEST" := "Data_RelayDefault".Buzzer.Output;
+	    
+	    "Master_Valve" := "Data_RelayDefault".Master_Valve.Output;
+	    "Data_ModBusData"."MB[755].13_Master_Valve_HMI_TEST" := "Data_RelayDefault".Master_Valve.Output;
+	    
+	    "Gas_Unavail_L" := "Data_RelayDefault".Gas_Unavail_L.Output;
+	    "Data_ModBusData"."MB[755].14_Gas_Unavail_L_HMI_TEST" := "Data_RelayDefault".Gas_Unavail_L.Output;
+	    
+	    "Gas_Unavail_R" := "Data_RelayDefault".Gas_Unavail_R.Output;
+	    "Data_ModBusData"."MB[755].15_Gas_Unavail_R_HMI_TEST" := "Data_RelayDefault".Gas_Unavail_R.Output;
+	    
+	    "Shutdown_Alarm_EX" := "Data_RelayDefault".Shutdown_Alarm_EX.Output;
+	    "Data_ModBusData"."MB[755].0_Shutdown_Alarm_EX_HMI_TEST" := "Data_RelayDefault".Shutdown_Alarm_EX.Output;
+	    
+	    "Fault_Alarm_EX" := "Data_RelayDefault".Fault_Alarm_EX.Output;
+	    "Data_ModBusData"."MB[755].1_Fault_Alarm_EX_HMI_TEST" := "Data_RelayDefault".Fault_Alarm_EX.Output;
+	    
+	    "UVIR_Alarm_L" := "Data_RelayDefault".UVIR_Alarm_L.Output;
+	    "Data_ModBusData"."MB[755].2_UVIR_Alarm_L_HMI_TEST" := "Data_RelayDefault".UVIR_Alarm_L.Output;
+	    
+	    "UVIR_Shutdown_L" := "Data_RelayDefault".UVIR_Shutdown_L.Output;
+	    "Data_ModBusData"."MB[755].3_UVIR_Shutdown_L_HMI_TEST" := "Data_RelayDefault".UVIR_Shutdown_L.Output;
+	    
+	    "Smoke_Detector_Reset_1" := "Data_RelayDefault".Smoke_Detector_Reset_1.Output;
+	    "Data_ModBusData"."MB[755].4_Smoke_Detector_Reset_1_HMI_TEST" := "Data_RelayDefault".Smoke_Detector_Reset_1.Output;
+	    
+	    // "Inlet_Heater_On_Off_ARS_STOP" := "Data_RelayDefault".Inlet_Heater_On_Off.Output;
+	    // "Data_ModBusData"."MB[755].5_Inlet_Heater_On_Off_HMI_TEST" := "Data_RelayDefault".Inlet_Heater_On_Off.Output;
+	    
+	    "UVIR_Alarm_R" := "Data_RelayDefault".UVIR_Alarm_R.Output;
+	    "Data_ModBusData"."MB[755].6_UVIR_Alarm_R_HMI_TEST" := "Data_RelayDefault".UVIR_Alarm_R.Output;
+	    
+	    "UVIR_Shutdown_R" := "Data_RelayDefault".UVIR_Shutdown_R.Output;
+	    "Data_ModBusData"."MB[755].7_UVIR_Shutdown_R_HMI_TEST" := "Data_RelayDefault".UVIR_Shutdown_R.Output;
+	    
+	    // "HEAT_TRACE_L" := "Data_RelayDefault".HEAT_TRACE_L.Output;
+	    // "Data_ModBusData"."MB[756].8_HEAT_TRACE_L_HMI_TEST" := "Data_RelayDefault".HEAT_TRACE_L.Output;
+	    
+	    // "HEAT_TRACE_R" := "Data_RelayDefault".HEAT_TRACE_R.Output;
+	    // "Data_ModBusData"."MB[756].9_HEAT_TRACE_R_HMI_TEST" := "Data_RelayDefault".HEAT_TRACE_R.Output;
+	    
+	    
+	    
+	REGION "V29" Output
+	    // Statement section REGION
+	    "V29_Unavil" := "Data_RelayDefault".V29_Unavail.Output;
+	    "Data_ModBusData"."MB[757].14_V29_Unaveil_HMI_TEST" := "Data_RelayDefault".V29_Unavail.Output;
+	    
+	    "V29_1_Unavil" := "Data_RelayDefault".V29_1_Unavail.Output;
+	    "Data_ModBusData"."MB[757].0_V29_1_Unaveil_HMI_TEST" := "Data_RelayDefault".V29_1_Unavail.Output;
+	    
+	    "V29_2_Unavil" := "Data_RelayDefault".V29_2_Unavail.Output;
+	    "Data_ModBusData"."MB[757].2_V29_2_Unaveil_HMI_TEST" := "Data_RelayDefault".V29_2_Unavail.Output;
+	    
+	    "V29_3_Unavil" := "Data_RelayDefault".V29_3_Unavail.Output;
+	    "Data_ModBusData"."MB[757].4_V29_3_Unaveil_HMI_TEST" := "Data_RelayDefault".V29_3_Unavail.Output;
+	    
+	END_REGION
+	
+	    
+	    
+	    
+	ELSE  /////////////測試模式///////////////
+	    REGION "Hrdw_Mstr_Res"
+	        IF "Data_RelayDefault".Hrdw_Mstr_Res.Rising_buffer_1.Temp = TRUE THEN
+	            "Hrdw_Mstr_Res" := TRUE;
+	        END_IF;
+	        IF "Data_RelayDefault".Hrdw_Mstr_Res.Rising_buffer_2.Temp = TRUE THEN
+	            "Hrdw_Mstr_Res" := FALSE;
+	        END_IF;
+	    END_REGION
+	
+	    REGION "Fault_Alarm_Lamp"
+	        IF "Data_RelayDefault".Fault_Alarm_Lamp.Rising_buffer_1.Temp = TRUE THEN
+	            "Fault_Alarm_Lamp" := TRUE;
+	        END_IF;
+	        IF "Data_RelayDefault".Fault_Alarm_Lamp.Rising_buffer_2.Temp = TRUE THEN
+	            "Fault_Alarm_Lamp" := FALSE;
+	        END_IF;
+	    END_REGION
+	
+	    REGION "ShutDown_Alarm_Lamp"
+	        IF "Data_RelayDefault".ShutDown_Alarm_Lamp.Rising_buffer_1.Temp = TRUE THEN
+	            "ShutDown_Alarm_Lamp" := TRUE;
+	        END_IF;
+	        IF "Data_RelayDefault".ShutDown_Alarm_Lamp.Rising_buffer_2.Temp = TRUE THEN
+	            "ShutDown_Alarm_Lamp" := FALSE;
+	        END_IF;
+	    END_REGION
+	
+	    REGION "Normal_Lamp"
+	        IF "Data_RelayDefault".GAS_Flow_Lamp.Rising_buffer_1.Temp = TRUE THEN
+	            "Normal_Lamp" := TRUE;
+	        END_IF;
+	        IF "Data_RelayDefault".GAS_Flow_Lamp.Rising_buffer_2.Temp = TRUE THEN
+	            "Normal_Lamp" := FALSE;
+	        END_IF;
+	    END_REGION
+	    
+	    REGION buzzer
+	        IF "Data_RelayDefault".Buzzer.Rising_buffer_1.Temp = TRUE THEN
+	            "Buzzer" := TRUE;
+	        END_IF;
+	        IF "Data_RelayDefault".Buzzer.Rising_buffer_2.Temp = TRUE THEN
+	            "Buzzer" := FALSE;
+	        END_IF;
+	    END_REGION
+	    REGION Master Valve
+	        IF "Data_RelayDefault".Master_Valve.Rising_buffer_1.Temp = TRUE THEN
+	            "Master_Valve" := TRUE;
+	        END_IF;
+	        IF "Data_RelayDefault".Master_Valve.Rising_buffer_2.Temp = TRUE THEN
+	            "Master_Valve" := FALSE;
+	        END_IF;
+	    END_REGION
+	
+	    REGION "Gas_Unavail_L"
+	        IF "Data_RelayDefault".Gas_Unavail_L.Rising_buffer_1.Temp = TRUE THEN
+	            "Gas_Unavail_L" := TRUE;
+	        END_IF;
+	        IF "Data_RelayDefault".Gas_Unavail_L.Rising_buffer_2.Temp = TRUE THEN
+	            "Gas_Unavail_L" := FALSE;
+	        END_IF;
+	    END_REGION
+	
+	    REGION "Gas_Unavail_R"
+	        IF "Data_RelayDefault".Gas_Unavail_R.Rising_buffer_1.Temp = TRUE THEN
+	            "Gas_Unavail_R" := TRUE;
+	        END_IF;
+	        IF "Data_RelayDefault".Gas_Unavail_R.Rising_buffer_2.Temp = TRUE THEN
+	            "Gas_Unavail_R" := FALSE;
+	        END_IF;
+	    END_REGION
+	
+	    REGION "Shutdown_Alarm_EX"
+	        IF "Data_RelayDefault".Shutdown_Alarm_EX.Rising_buffer_1.Temp = TRUE THEN
+	            "Shutdown_Alarm_EX" := TRUE;
+	        END_IF;
+	        IF "Data_RelayDefault".Shutdown_Alarm_EX.Rising_buffer_2.Temp = TRUE THEN
+	            "Shutdown_Alarm_EX" := FALSE;
+	        END_IF;
+	    END_REGION
+	
+	    REGION "Fault_Alarm_EX"
+	        IF "Data_RelayDefault".Fault_Alarm_EX.Rising_buffer_1.Temp = TRUE THEN
+	            "Fault_Alarm_EX" := TRUE;
+	        END_IF;
+	        IF "Data_RelayDefault".Fault_Alarm_EX.Rising_buffer_2.Temp = TRUE THEN
+	            "Fault_Alarm_EX" := FALSE;
+	        END_IF;
+	    END_REGION
+	
+	    REGION "UVIR_Alarm_L"
+	        IF "Data_RelayDefault".UVIR_Alarm_L.Rising_buffer_1.Temp = TRUE THEN
+	            "UVIR_Alarm_L" := TRUE;
+	        END_IF;
+	        IF "Data_RelayDefault".UVIR_Alarm_L.Rising_buffer_2.Temp = TRUE THEN
+	            "UVIR_Alarm_L" := FALSE;
+	        END_IF;
+	    END_REGION
+	
+	    REGION "UVIR_Shutdown_L"
+	        IF "Data_RelayDefault".UVIR_Shutdown_L.Rising_buffer_1.Temp = TRUE THEN
+	            "UVIR_Shutdown_L" := TRUE;
+	        END_IF;
+	        IF "Data_RelayDefault".UVIR_Shutdown_L.Rising_buffer_2.Temp = TRUE THEN
+	            "UVIR_Shutdown_L" := FALSE;
+	        END_IF;
+	    END_REGION
+	
+	    REGION "Smoke_Detector_Reset_1"
+	        IF "Data_RelayDefault".Smoke_Detector_Reset_1.Rising_buffer_1.Temp = TRUE THEN
+	            "Smoke_Detector_Reset_1" := TRUE;
+	        END_IF;
+	        IF "Data_RelayDefault".Smoke_Detector_Reset_1.Rising_buffer_2.Temp = TRUE THEN
+	            "Smoke_Detector_Reset_1" := FALSE;
+	        END_IF;
+	    END_REGION
+	
+	   
+	
+	    REGION "UVIR_Alarm_R"
+	        IF "Data_RelayDefault".UVIR_Alarm_R.Rising_buffer_1.Temp = TRUE THEN
+	            "UVIR_Alarm_R" := TRUE;
+	        END_IF;
+	        IF "Data_RelayDefault".UVIR_Alarm_R.Rising_buffer_2.Temp = TRUE THEN
+	            "UVIR_Alarm_R" := FALSE;
+	        END_IF;
+	    END_REGION
+	
+	    REGION "UVIR_Shutdown_R"
+	        IF "Data_RelayDefault".UVIR_Shutdown_R.Rising_buffer_1.Temp = TRUE THEN
+	            "UVIR_Shutdown_R" := TRUE;
+	        END_IF;
+	        IF "Data_RelayDefault".UVIR_Shutdown_R.Rising_buffer_2.Temp = TRUE THEN
+	            "UVIR_Shutdown_R" := FALSE;
+	        END_IF;
+	    END_REGION
+	
+	
+	
+	
+	    REGION "V29"
+	        // Statement section REGION
+	        
+	        IF "Data_RelayDefault".V29_Unavail.Rising_buffer_1.Temp = TRUE THEN
+	            "V29_Unavil" := TRUE;
+	        END_IF;
+	        IF "Data_RelayDefault".V29_Unavail.Rising_buffer_2.Temp = TRUE THEN
+	            "V29_Unavil" := FALSE;
+	        END_IF;
+	        
+	        
+	        IF "Data_RelayDefault".V29_1_Unavail.Rising_buffer_1.Temp = TRUE THEN
+	            "V29_1_Unavil" := TRUE;
+	        END_IF;
+	        IF "Data_RelayDefault".V29_1_Unavail.Rising_buffer_2.Temp = TRUE THEN
+	            "V29_1_Unavil" := FALSE;
+	        END_IF;
+	        
+	        IF "Data_RelayDefault".V29_2_Unavail.Rising_buffer_1.Temp = TRUE THEN
+	            "V29_2_Unavil" := TRUE;
+	        END_IF;
+	        IF "Data_RelayDefault".V29_2_Unavail.Rising_buffer_2.Temp = TRUE THEN
+	            "V29_2_Unavil" := FALSE;
+	        END_IF;
+	        
+	        IF "Data_RelayDefault".V29_3_Unavail.Rising_buffer_1.Temp = TRUE THEN
+	            "V29_3_Unavil" := TRUE;
+	        END_IF;
+	        IF "Data_RelayDefault".V29_3_Unavail.Rising_buffer_2.Temp = TRUE THEN
+	            "V29_3_Unavil" := FALSE;
+	        END_IF;
+	        
+	    END_REGION
+	
+	
+	
+	    
+	END_IF;
+	
+	
+	
+	//Relay Type選擇Function
+	//
+	
+	"Relay_Default"("Software status":="Data_RelayDefault".Hrdw_Mstr_Res.M_Status,
+	                Relay_default:="Data_ModBusData"."MB[756].10_Hrdw_Mstr_Res_RY_Def",
+	                RY_Output=>"Data_RelayDefault".Hrdw_Mstr_Res.Output);
+	
+	
+	"Relay_Default"("Software status" := "Data_RelayDefault".Fault_Alarm_Lamp.M_Status,
+	                Relay_default := "Data_ModBusData"."MB[756].11_Fault_Alarm_Lamp_RY_Def",
+	                RY_Output => "Data_RelayDefault".Fault_Alarm_Lamp.Output);
+	
+	
+	"Relay_Default"("Software status" := "Data_RelayDefault".ShutDown_Alarm_Lamp.M_Status,
+	                Relay_default := "Data_ModBusData"."MB[756].12_ShutDown_Alarm_Lamp_RY_Def",
+	                RY_Output => "Data_RelayDefault".ShutDown_Alarm_Lamp.Output);
+	
+	
+	"Relay_Default"("Software status" := "Data_RelayDefault".GAS_Flow_Lamp.M_Status,
+	                Relay_default := "Data_ModBusData"."MB[756].13_Normal_Lamp_RY_Def",
+	                RY_Output => "Data_RelayDefault".GAS_Flow_Lamp.Output);
+	
+	"Data_ModBusData"."MB[756].14_Buzzer_RY_Def" := TRUE;
+	"Relay_Default"("Software status" := "Data_RelayDefault".Buzzer.M_Status,
+	                Relay_default := "Data_ModBusData"."MB[756].14_Buzzer_RY_Def",
+	                RY_Output => "Data_RelayDefault".Buzzer.Output);
+	
+	
+	"Relay_Default"("Software status" := "Data_RelayDefault".Master_Valve.M_Status,
+	                Relay_default := "Data_ModBusData"."MB[756].15_Master_Valve_RY_Def",
+	                RY_Output => "Data_RelayDefault".Master_Valve.Output);
+	
+	
+	"Relay_Default"("Software status" := "Data_RelayDefault".Gas_Unavail_L.M_Status,
+	                Relay_default := "Data_ModBusData"."MB[756].0_Gas_Unavail_L_RY_Def",
+	                RY_Output => "Data_RelayDefault".Gas_Unavail_L.Output);
+	
+	
+	"Relay_Default"("Software status" := "Data_RelayDefault".Gas_Unavail_R.M_Status,
+	                Relay_default := "Data_ModBusData"."MB[756].1_Gas_Unavail_R_RY_Def",
+	                RY_Output => "Data_RelayDefault".Gas_Unavail_R.Output);
+	
+	
+	"Relay_Default"("Software status" := "Data_RelayDefault".Shutdown_Alarm_EX.M_Status,
+	                Relay_default := "Data_ModBusData"."MB[756].2_Shutdown_Alarm_EX_RY_Def",
+	                RY_Output => "Data_RelayDefault".Shutdown_Alarm_EX.Output);
+	
+	
+	"Relay_Default"("Software status" := "Data_RelayDefault".Fault_Alarm_EX.M_Status,
+	                Relay_default := "Data_ModBusData"."MB[756].3_Fault_Alarm_EX_RY_Def",
+	                RY_Output => "Data_RelayDefault".Fault_Alarm_EX.Output);
+	
+	
+	"Relay_Default"("Software status" := "Data_RelayDefault".UVIR_Alarm_L.M_Status,
+	                Relay_default := "Data_ModBusData"."MB[756].4_UVIR_Alarm_L_RY_Def",
+	                RY_Output => "Data_RelayDefault".UVIR_Alarm_L.Output);
+	
+	
+	"Relay_Default"("Software status" := "Data_RelayDefault".UVIR_Shutdown_L.M_Status,
+	                Relay_default := "Data_ModBusData"."MB[756].5_UVIR_Shutdown_L_RY_Def",
+	                RY_Output => "Data_RelayDefault".UVIR_Shutdown_L.Output);
+	
+	
+	"Relay_Default"("Software status" := "Data_RelayDefault".Smoke_Detector_Reset_1.M_Status,
+	                Relay_default := "Data_ModBusData"."MB[756].6_Smoke_Detector_Reset_1_RY_Def",
+	                RY_Output => "Data_RelayDefault".Smoke_Detector_Reset_1.Output);
+	
+	// "Relay_Default"("Software status" := "Data_RelayDefault".Inlet_Heater_On_Off.M_Status,
+	//                 Relay_default := "Data_ModBusData"."MB[756].7_Inlet_Heater_On_Off_RY_Def",
+	//                 RY_Output => "Data_RelayDefault".Inlet_Heater_On_Off.Output);
+	
+	
+	"Relay_Default"("Software status" := "Data_RelayDefault".UVIR_Alarm_R.M_Status,
+	                Relay_default := "Data_ModBusData"."MB[757].8_UVIR_Alarm_R_RY_Def",
+	                RY_Output => "Data_RelayDefault".UVIR_Alarm_R.Output);
+	
+	
+	"Relay_Default"("Software status" := "Data_RelayDefault".UVIR_Shutdown_R.M_Status,
+	                Relay_default := "Data_ModBusData"."MB[757].9_UVIR_Shutdown_R_RY_Def",
+	                RY_Output => "Data_RelayDefault".UVIR_Shutdown_R.Output);
+	
+	
+	// "Relay_Default"("Software status" := "Data_RelayDefault".HEAT_TRACE_L.M_Status,
+	//                 Relay_default := "Data_ModBusData"."MB[757].10_HEAT_TRACE_L_RY_Def",
+	//                 RY_Output => "Data_RelayDefault".HEAT_TRACE_L.Output);
+	
+	
+	// "Relay_Default"("Software status" := "Data_RelayDefault".HEAT_TRACE_R.M_Status,
+	//                 Relay_default := "Data_ModBusData"."MB[757].11_HEAT_TRACE_R_RY_Def",
+	//                 RY_Output => "Data_RelayDefault".HEAT_TRACE_R.Output);
+	
+	"Relay_Default"("Software status" := "Data_RelayDefault".ARS_Stop.M_Status,
+	                Relay_default := "Data_ModBusData"."MB[757].13_ARS_STOP_TEST_RY_Def",
+	                RY_Output => "Data_RelayDefault".ARS_Stop.Output);
+	
+	REGION "V29" Unav
+	    // Statement section REGION
+	    
+	    "Relay_Default"("Software status" := "Data_RelayDefault".V29_Unavail.M_Status,
+	                    Relay_default := "Data_ModBusData"."MB[757].15_V29_Unaveil_RY_Def",
+	                    RY_Output => "Data_RelayDefault".V29_Unavail.Output);
+	    
+	    "Relay_Default"("Software status" := "Data_RelayDefault".V29_1_Unavail.M_Status,
+	                    Relay_default := "Data_ModBusData"."MB[757].1_V29_1_Unaveil_RY_Def",
+	                    RY_Output => "Data_RelayDefault"."V29_1_Unavail".Output);
+	    
+	    "Relay_Default"("Software status" := "Data_RelayDefault"."V29_2_Unavail".M_Status,
+	                    Relay_default := "Data_ModBusData"."MB[757].3_V29_2_Unaveil_RY_Def",
+	                    RY_Output => "Data_RelayDefault"."V29_2_Unavail".Output);
+	    
+	    "Relay_Default"("Software status" := "Data_RelayDefault"."V29_3_Unavail".M_Status,
+	                    Relay_default := "Data_ModBusData"."MB[757].5_V29_3_Unaveil_RY_Def",
+	                    RY_Output => "Data_RelayDefault"."V29_3_Unavail".Output);
+	    
+	END_REGION
+	
+	        
+	        
+	        //HMI TEST 後上微分後觸發訊號 (正向)
+	        
+	"RisingEdgeDetection"(signal := "Data_ModBusData"."MB[755].8_Hrdw_Mstr_Res_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".Hrdw_Mstr_Res.Rising_buffer_1.Temp,
+	                      RisingDetection := "Data_RelayDefault".Hrdw_Mstr_Res.Rising_buffer_1.Q);
+	"RisingEdgeDetection"(signal := "Data_ModBusData"."MB[755].9_Fault_Alarm_Lamp_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".Fault_Alarm_Lamp.Rising_buffer_1.Temp,
+	                      RisingDetection := "Data_RelayDefault".Fault_Alarm_Lamp.Rising_buffer_1.Q);
+	"RisingEdgeDetection"(signal := "Data_ModBusData"."MB[755].10_ShutDown_Alarm_Lamp_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".ShutDown_Alarm_Lamp.Rising_buffer_1.Temp,
+	                      RisingDetection := "Data_RelayDefault".ShutDown_Alarm_Lamp.Rising_buffer_1.Q);
+	"RisingEdgeDetection"(signal := "Data_ModBusData"."MB[755].11_Normal_Lamp_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".GAS_Flow_Lamp.Rising_buffer_1.Temp,
+	                      RisingDetection := "Data_RelayDefault".GAS_Flow_Lamp.Rising_buffer_1.Q);
+	"RisingEdgeDetection"(signal := "Data_ModBusData"."MB[755].12_Buzzer_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".Buzzer.Rising_buffer_1.Temp,
+	                      RisingDetection := "Data_RelayDefault".Buzzer.Rising_buffer_1.Q);
+	"RisingEdgeDetection"(signal := "Data_ModBusData"."MB[755].13_Master_Valve_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".Master_Valve.Rising_buffer_1.Temp,
+	                      RisingDetection := "Data_RelayDefault".Master_Valve.Rising_buffer_1.Q);
+	
+	"RisingEdgeDetection"(signal := "Data_ModBusData"."MB[755].14_Gas_Unavail_L_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".Gas_Unavail_L.Rising_buffer_1.Temp,
+	                      RisingDetection := "Data_RelayDefault".Gas_Unavail_L.Rising_buffer_1.Q);
+	"RisingEdgeDetection"(signal := "Data_ModBusData"."MB[755].15_Gas_Unavail_R_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".Gas_Unavail_R.Rising_buffer_1.Temp,
+	                      RisingDetection := "Data_RelayDefault".Gas_Unavail_R.Rising_buffer_1.Q);
+	"RisingEdgeDetection"(signal := "Data_ModBusData"."MB[755].0_Shutdown_Alarm_EX_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".Shutdown_Alarm_EX.Rising_buffer_1.Temp,
+	                      RisingDetection := "Data_RelayDefault".Shutdown_Alarm_EX.Rising_buffer_1.Q);
+	"RisingEdgeDetection"(signal := "Data_ModBusData"."MB[755].1_Fault_Alarm_EX_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".Fault_Alarm_EX.Rising_buffer_1.Temp,
+	                      RisingDetection := "Data_RelayDefault".Fault_Alarm_EX.Rising_buffer_1.Q);
+	"RisingEdgeDetection"(signal := "Data_ModBusData"."MB[755].2_UVIR_Alarm_L_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".UVIR_Alarm_L.Rising_buffer_1.Temp,
+	                      RisingDetection := "Data_RelayDefault".UVIR_Alarm_L.Rising_buffer_1.Q);
+	"RisingEdgeDetection"(signal := "Data_ModBusData"."MB[755].3_UVIR_Shutdown_L_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".UVIR_Shutdown_L.Rising_buffer_1.Temp,
+	                      RisingDetection := "Data_RelayDefault".UVIR_Shutdown_L.Rising_buffer_1.Q);
+	"RisingEdgeDetection"(signal := "Data_ModBusData"."MB[755].4_Smoke_Detector_Reset_1_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".Smoke_Detector_Reset_1.Rising_buffer_1.Temp,
+	                      RisingDetection := "Data_RelayDefault".Smoke_Detector_Reset_1.Rising_buffer_1.Q);
+	
+	"RisingEdgeDetection"(signal := "Data_ModBusData"."MB[755].6_UVIR_Alarm_R_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".UVIR_Alarm_R.Rising_buffer_1.Temp,
+	                      RisingDetection := "Data_RelayDefault".UVIR_Alarm_R.Rising_buffer_1.Q);
+	"RisingEdgeDetection"(signal := "Data_ModBusData"."MB[755].7_UVIR_Shutdown_R_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".UVIR_Shutdown_R.Rising_buffer_1.Temp,
+	                      RisingDetection := "Data_RelayDefault".UVIR_Shutdown_R.Rising_buffer_1.Q);
+	
+	
+	REGION "V29" Unav
+	    // Statement section REGION
+	    "RisingEdgeDetection"(signal := "Data_ModBusData"."MB[757].14_V29_Unaveil_HMI_TEST",
+	                          thirdVariable := "Data_RelayDefault".V29_Unavail.Rising_buffer_1.Temp,
+	                          RisingDetection := "Data_RelayDefault".V29_Unavail.Rising_buffer_1.Q);
+	    
+	    "RisingEdgeDetection"(signal := "Data_ModBusData"."MB[757].0_V29_1_Unaveil_HMI_TEST",
+	                          thirdVariable := "Data_RelayDefault".V29_1_Unavail.Rising_buffer_1.Temp,
+	                          RisingDetection := "Data_RelayDefault".V29_1_Unavail.Rising_buffer_1.Q);
+	    
+	    "RisingEdgeDetection"(signal := "Data_ModBusData"."MB[757].2_V29_2_Unaveil_HMI_TEST",
+	                          thirdVariable := "Data_RelayDefault".V29_2_Unavail.Rising_buffer_1.Temp,
+	                          RisingDetection := "Data_RelayDefault".V29_2_Unavail.Rising_buffer_1.Q);
+	    
+	    "RisingEdgeDetection"(signal := "Data_ModBusData"."MB[757].4_V29_3_Unaveil_HMI_TEST",
+	                          thirdVariable := "Data_RelayDefault".V29_3_Unavail.Rising_buffer_1.Temp,
+	                          RisingDetection := "Data_RelayDefault".V29_3_Unavail.Rising_buffer_1.Q);
+	    
+	    
+	    
+	END_REGION
+	
+	
+	    
+	    //HMI TEST 後上微分後觸發訊號 (反向)
+	
+	"RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[755].8_Hrdw_Mstr_Res_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".Hrdw_Mstr_Res.Rising_buffer_2.Temp,
+	                      RisingDetection := "Data_RelayDefault".Hrdw_Mstr_Res.Rising_buffer_2.Q);
+	
+	"RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[755].9_Fault_Alarm_Lamp_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".Fault_Alarm_Lamp.Rising_buffer_2.Temp,
+	                      RisingDetection := "Data_RelayDefault".Fault_Alarm_Lamp.Rising_buffer_2.Q);
+	
+	"RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[755].10_ShutDown_Alarm_Lamp_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".ShutDown_Alarm_Lamp.Rising_buffer_2.Temp,
+	                      RisingDetection := "Data_RelayDefault".ShutDown_Alarm_Lamp.Rising_buffer_2.Q);
+	
+	"RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[755].11_Normal_Lamp_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".GAS_Flow_Lamp.Rising_buffer_2.Temp,
+	                      RisingDetection := "Data_RelayDefault".GAS_Flow_Lamp.Rising_buffer_2.Q);
+	
+	"RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[755].12_Buzzer_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".Buzzer.Rising_buffer_2.Temp,
+	                      RisingDetection := "Data_RelayDefault".Buzzer.Rising_buffer_2.Q);
+	
+	"RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[755].13_Master_Valve_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".Master_Valve.Rising_buffer_2.Temp,
+	                      RisingDetection := "Data_RelayDefault".Master_Valve.Rising_buffer_2.Q);
+	
+	"RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[755].14_Gas_Unavail_L_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".Gas_Unavail_L.Rising_buffer_2.Temp,
+	                      RisingDetection := "Data_RelayDefault".Gas_Unavail_L.Rising_buffer_2.Q);
+	
+	"RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[755].15_Gas_Unavail_R_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".Gas_Unavail_R.Rising_buffer_2.Temp,
+	                      RisingDetection := "Data_RelayDefault".Gas_Unavail_R.Rising_buffer_2.Q);
+	
+	"RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[755].0_Shutdown_Alarm_EX_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".Shutdown_Alarm_EX.Rising_buffer_2.Temp,
+	                      RisingDetection := "Data_RelayDefault".Shutdown_Alarm_EX.Rising_buffer_2.Q);
+	
+	"RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[755].1_Fault_Alarm_EX_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".Fault_Alarm_EX.Rising_buffer_2.Temp,
+	                      RisingDetection := "Data_RelayDefault".Fault_Alarm_EX.Rising_buffer_2.Q);
+	
+	"RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[755].2_UVIR_Alarm_L_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".UVIR_Alarm_L.Rising_buffer_2.Temp,
+	                      RisingDetection := "Data_RelayDefault".UVIR_Alarm_L.Rising_buffer_2.Q);
+	
+	"RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[755].3_UVIR_Shutdown_L_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".UVIR_Shutdown_L.Rising_buffer_2.Temp,
+	                      RisingDetection := "Data_RelayDefault".UVIR_Shutdown_L.Rising_buffer_2.Q);
+	
+	"RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[755].4_Smoke_Detector_Reset_1_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".Smoke_Detector_Reset_1.Rising_buffer_2.Temp,
+	                      RisingDetection := "Data_RelayDefault".Smoke_Detector_Reset_1.Rising_buffer_2.Q);
+	
+	
+	
+	"RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[755].6_UVIR_Alarm_R_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".UVIR_Alarm_R.Rising_buffer_2.Temp,
+	                      RisingDetection := "Data_RelayDefault".UVIR_Alarm_R.Rising_buffer_2.Q);
+	
+	"RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[755].7_UVIR_Shutdown_R_HMI_TEST",
+	                      thirdVariable := "Data_RelayDefault".UVIR_Shutdown_R.Rising_buffer_2.Temp,
+	                      RisingDetection := "Data_RelayDefault".UVIR_Shutdown_R.Rising_buffer_2.Q);
+	
+	
+	
+	REGION "V29" Unav
+	    // Statement section REGION
+	    "RisingEdgeDetection"(signal :=NOT "Data_ModBusData"."MB[757].14_V29_Unaveil_HMI_TEST",
+	                          thirdVariable := "Data_RelayDefault".V29_Unavail.Rising_buffer_2.Temp,
+	                          RisingDetection := "Data_RelayDefault".V29_Unavail.Rising_buffer_2.Q);
+	    
+	    "RisingEdgeDetection"(signal :=NOT "Data_ModBusData"."MB[757].0_V29_1_Unaveil_HMI_TEST",
+	                          thirdVariable := "Data_RelayDefault".V29_1_Unavail.Rising_buffer_2.Temp,
+	                          RisingDetection := "Data_RelayDefault".V29_1_Unavail.Rising_buffer_2.Q);
+	    
+	    "RisingEdgeDetection"(signal :=NOT "Data_ModBusData"."MB[757].2_V29_2_Unaveil_HMI_TEST",
+	                          thirdVariable := "Data_RelayDefault".V29_2_Unavail.Rising_buffer_2.Temp,
+	                          RisingDetection := "Data_RelayDefault".V29_2_Unavail.Rising_buffer_2.Q);
+	    
+	    "RisingEdgeDetection"(signal :=NOT "Data_ModBusData"."MB[757].4_V29_3_Unaveil_HMI_TEST",
+	                          thirdVariable := "Data_RelayDefault".V29_3_Unavail.Rising_buffer_2.Temp,
+	                          RisingDetection := "Data_RelayDefault".V29_3_Unavail.Rising_buffer_2.Q);
+	    
+	    
+	    
+	END_REGION
+	
+	    
+	    
+	
+	
+	
+	
+END_FUNCTION_BLOCK
+

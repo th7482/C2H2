@@ -1,0 +1,25 @@
+﻿FUNCTION "RisingEdgeDetection" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      signal : Bool;   // 檢測訊號
+   END_VAR
+
+   VAR_IN_OUT 
+      RisingDetection : Bool;
+      thirdVariable : Bool;   // 儲存上微分pulse
+   END_VAR
+
+
+BEGIN
+	//收到觸發後同時 判斷 上為觸發暫存區為0
+	IF #signal AND NOT #thirdVariable
+	THEN
+	    #RisingDetection := TRUE;
+	ELSE
+	    #RisingDetection := FALSE;
+	END_IF;
+	
+	#thirdVariable := #signal;
+END_FUNCTION
+

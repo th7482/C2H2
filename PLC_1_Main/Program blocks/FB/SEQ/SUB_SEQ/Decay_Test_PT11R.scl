@@ -1,0 +1,236 @@
+﻿FUNCTION_BLOCK "Decay_Test_PT11R"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR 
+      "wait 5" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 3" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 2-1" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 2" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 15min" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 20s" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 10" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 1" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      wait_1s_On { S7_SetPoint := 'True'} : Bool;
+      wait_5s_On { S7_SetPoint := 'True'} : Bool;
+      wait_3s_On { S7_SetPoint := 'True'} : Bool;
+      wait_2s_On_1 { S7_SetPoint := 'True'} : Bool;
+      wait_2s_On { S7_SetPoint := 'True'} : Bool;
+      wait_30s_On { S7_SetPoint := 'True'} : Bool;
+      wait_20s_On { S7_SetPoint := 'True'} : Bool;
+      wait_10s_On { S7_SetPoint := 'True'} : Bool;
+      wait_15m_On : Bool;
+      delta_sign { ExternalAccessible := 'False'; ExternalVisible := 'False'; ExternalWritable := 'False'} : Int := 1;
+   END_VAR
+
+
+BEGIN
+	#"wait 5".TON(IN := #wait_5s_On,
+	              PT := "SEC_5S");
+	#"wait 3".TON(IN := #wait_3s_On,
+	              PT := "SEC_3S");
+	#"wait 2".TON(IN := #wait_2s_On,
+	              PT := "SEC_2S");
+	#"wait 2-1".TON(IN := #wait_2s_On_1,
+	                PT := "SEC_2S");
+	#"wait 1".TON(IN := #wait_1s_On,
+	              PT := "SEC_1S");
+	#"wait 10".TON(IN := #wait_10s_On,
+	               PT := "SEC_10S");
+	#"wait 20s".TON(IN := #wait_20s_On,
+	                PT := "SEC_20S");
+	#"wait 15min".TON(IN := #wait_15m_On,
+	PT := T#900S);//test _saint
+	
+	
+	
+	
+	"RisingEdgeDetection"(signal := "Data_SEQ".Decay_PT11R_Go.Start,
+	                      RisingDetection := "Data_SEQ".Decay_PT11R_Go.ons.temp,
+	                      thirdVariable := "Data_SEQ".Decay_PT11R_Go.ons.Q);
+	
+	
+	// //Leak Test FC
+	"Leak_Test_PT11"(Delta := #delta_sign * "Data_SEQ".DECAY_Leak_Test_R.Delta,
+	                 InOUT := "Data_SEQ".DECAY_Leak_Test_PT11R);
+	
+	
+	IF "Data_SEQ".Decay_PT11R_Go.ons.temp
+	THEN
+	    "Data_SEQ".Case_Decay_PT11R := 1;
+	    
+	END_IF;
+	
+	
+	CASE "Data_SEQ".Case_Decay_PT11R OF
+	    1:  // Statement section case 1
+	        #wait_20s_On := FALSE;
+	        
+	        #wait_2s_On := FALSE;
+	        #wait_2s_On_1 := FALSE;
+	        #wait_3s_On := FALSE;
+	        #wait_5s_On := FALSE;
+	        #wait_1s_On := FALSE;
+	        #wait_10s_On := FALSE;
+	        #wait_15m_On := FALSE;
+	        
+	        
+	        "Data_SEQ".Case_Decay_PT11R := 10;
+	        
+	        
+	        
+	    10:
+	        "Data_SEQ".Decay_PT11R_Go.Start := FALSE;
+	        #wait_2s_On := TRUE;
+	        
+	        IF #"wait 2".Q
+	        THEN
+	            "Data_Valve_Out".V4_1_R.Auto.Prem_1 := TRUE;
+	            "Data_SEQ".Case_Decay_PT11R := 20;
+	        END_IF;
+	        
+	    20:
+	        #wait_2s_On := FALSE;
+	        
+	        #wait_10s_On := TRUE;
+	        IF #"wait 10".Q
+	        THEN
+	            "Data_Valve_Out".V4_1_R.Auto.Prem_1 := FALSE;
+	            #delta_sign := 1;
+	            "Data_SEQ".Case_Decay_PT11R := 30;
+	        END_IF;
+	        
+	    30:  //正壓測漏
+	        #wait_10s_On := FALSE;
+	        
+	        
+	        
+	        //Decay Leak Test > PT11-R
+	        "Data_SEQ".DECAY_Leak_Test_PT11R.AI_Leak := "Data_Analog_Data".AI14_PT11_R.Display;
+	        "Data_SEQ".DECAY_Leak_Test_PT11R.Go_Leak_Test := TRUE;
+	        
+	        
+	        IF "Data_SEQ".DECAY_Leak_Test_PT11R.Timer.Q AND "Data_SEQ".DECAY_Leak_Test_R.Leak_Test_Fail = FALSE
+	        THEN
+	            "Data_SEQ".Case_Decay_PT11R := 40;
+	            "Data_SEQ".DECAY_Leak_Test_PT11R.Go_Leak_Test := FALSE;
+	            
+	        ELSIF "Data_SEQ".DECAY_Leak_Test_PT11R.Timer.Q = false AND "Data_SEQ".DECAY_Leak_Test_PT11R.Leak_Test_Fail  //0702 saint test ok
+	        THEN
+	            
+	            "Data_Internal_Flag_and_Alarm"."IAlarm[28]_LEAK_CHECK_FAILURE_R".Enable_3 := TRUE;    //0705 saint test ok
+	            "Data_SEQ".Case_Decay_PT11R := 0;
+	            "Data_SEQ".DECAY_Leak_Test_PT11R.Go_Leak_Test := FALSE;
+	        END_IF;
+	        
+	        
+	        
+	    40:
+	        #wait_2s_On := TRUE;
+	        
+	        IF #"wait 2".Q
+	        THEN
+	            "Data_Valve_Out".V7_R.Auto.Prem_1 := TRUE;
+	            
+	            IF "Data_Option_Code"."OP[69]V24"
+	            THEN
+	                "Data_Valve_Out".V24.Auto.Prem_2 := true;
+	            END_IF;
+	            "Data_SEQ".Case_Decay_PT11R := 50;
+	        END_IF;
+	        
+	        
+	    50:
+	        #wait_2s_On := FALSE;
+	        
+	        #wait_2s_On_1 := TRUE;
+	        IF #"wait 2-1".Q
+	        THEN
+	            "Data_Valve_Out".V5_R.Auto.Prem_1 := TRUE;
+	            "Data_SEQ".Case_Decay_PT11R := 60;
+	        END_IF;
+	        
+	        
+	    60:
+	        #wait_2s_On_1 := FALSE;
+	        
+	        #wait_2s_On := TRUE;
+	        
+	        IF #"wait 2".Q
+	        THEN
+	            "Data_Valve_Out".V4_R.Auto.Prem_1 := TRUE;
+	            "Data_SEQ".Case_Decay_PT11R := 70;
+	        END_IF;
+	        
+	    70:
+	        #wait_2s_On := FALSE;
+	        
+	        #wait_20s_On := TRUE;
+	        IF #"wait 20s".Q
+	        THEN
+	            "Data_Valve_Out".V5_R.Auto.Prem_1 := FALSE;
+	            "Data_SEQ".Case_Decay_PT11R := 80;
+	        END_IF;
+	        
+	        
+	    80:
+	        #wait_2s_On := TRUE;
+	        
+	        IF #"wait 2".Q
+	        THEN
+	           
+	            
+	            IF "Data_Option_Code"."OP[69]V24"
+	            THEN
+	                "Data_Valve_Out".V24.Auto.Prem_1 := FALSE;
+	                #wait_3s_On := TRUE;
+	                IF #"wait 3".Q
+	                THEN
+	                    "Data_Valve_Out".V7_R.Auto.Prem_1 := FALSE;
+	                    #delta_sign := -1;
+	                    "Data_SEQ".Case_Decay_PT11R := 90;
+	                END_IF;
+	            ELSE
+	                "Data_Valve_Out".V7_R.Auto.Prem_1 := FALSE;
+	                #delta_sign := -1;
+	                "Data_SEQ".Case_Decay_PT11R := 90;
+	            END_IF;
+	            
+	          
+	        END_IF;
+	        
+	    90: //負壓測漏
+	        #wait_2s_On := FALSE;
+	        #wait_3s_On := FALSE;
+	        // //Leak Test FC
+	        #delta_sign := -1;
+	        
+	        //Decay Leak Test > PT11-R
+	        "Data_SEQ".DECAY_Leak_Test_PT11R.AI_Leak := "Data_Analog_Data".AI14_PT11_R.Display;
+	        "Data_SEQ".DECAY_Leak_Test_PT11R.Go_Leak_Test := TRUE;
+	        
+	        
+	        IF "Data_SEQ".DECAY_Leak_Test_PT11R.Timer.Q AND "Data_SEQ".DECAY_Leak_Test_PT11R.Leak_Test_Fail = FALSE
+	        THEN
+	            "Data_SEQ".Case_Decay_PT11R := 100;
+	            "Data_SEQ".DECAY_Leak_Test_PT11R.Go_Leak_Test := FALSE;
+	            
+	        ELSIF "Data_SEQ".DECAY_Leak_Test_PT11R.Timer.Q = false AND "Data_SEQ".DECAY_Leak_Test_PT11R.Leak_Test_Fail  //0702 saint test ok
+	        THEN
+	            
+	            "Data_Internal_Flag_and_Alarm"."IAlarm[28]_LEAK_CHECK_FAILURE_R".Enable_3 := TRUE;    //0705 saint test ok
+	            "Data_SEQ".Case_Decay_PT11R := 0;
+	            "Data_SEQ".DECAY_Leak_Test_PT11R.Go_Leak_Test := FALSE;
+	        END_IF;
+	        
+	        
+	    100:
+	        "Data_Valve_Out".V4_R.Auto.Prem_1 := FALSE;
+	        "Data_SEQ".Decay_PT11R_Go.End := true;
+	        "Data_SEQ".Case_Decay_PT11R := 0;
+	        
+	        
+	END_CASE;
+	
+	
+END_FUNCTION_BLOCK
+

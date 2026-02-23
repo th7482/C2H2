@@ -1,0 +1,726 @@
+﻿FUNCTION_BLOCK "AL_Resp_SEQ_and_Flag"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR 
+      "wait 5-1" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 5" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 3" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 2-1" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 2" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 15min" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 30" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 10" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 1-1" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 0.5-1" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 0.5-3" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 0.5-2" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 0.5" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 1" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      wait_1s_On_1 { S7_SetPoint := 'True'} : Bool;
+      wait_1s_On { S7_SetPoint := 'True'} : Bool;
+      wait_5s_On_1 { S7_SetPoint := 'True'} : Bool;
+      wait_5s_On { S7_SetPoint := 'True'} : Bool;
+      wait_3s_On { S7_SetPoint := 'True'} : Bool;
+      wait_2s_On_1 { S7_SetPoint := 'True'} : Bool;
+      "wait_0.5s_On_3" { S7_SetPoint := 'True'} : Bool;
+      "wait_0.5s_On_2" { S7_SetPoint := 'True'} : Bool;
+      "wait_0.5s_On_1" { S7_SetPoint := 'True'} : Bool;
+      "wait_0.5s_On" { S7_SetPoint := 'True'} : Bool;
+      wait_2s_On { S7_SetPoint := 'True'} : Bool;
+      wait_30s_On { S7_SetPoint := 'True'} : Bool;
+      wait_10s_On { S7_SetPoint := 'True'} : Bool;
+      wait_15m_On : Bool;
+      Crossover_temp_L : Bool;
+      Crossover_temp_R : Bool;
+   END_VAR
+
+   VAR_TEMP 
+      X : Int;
+   END_VAR
+
+
+BEGIN
+	#"wait 5".TON(IN := #wait_5s_On,
+	              PT := T#5S);
+	#"wait 5-1".TON(IN := #wait_5s_On_1,
+	                PT := T#5S);
+	
+	
+	#"wait 3".TON(IN := #wait_3s_On,
+	              PT := T#3S);
+	#"wait 2".TON(IN := #wait_2s_On,
+	              PT := T#2S);
+	#"wait 2-1".TON(IN := #wait_2s_On_1,
+	                PT := T#2S);
+	
+	#"wait 1".TON(IN := #wait_1s_On,
+	              PT := T#1S);
+	#"wait 1-1".TON(IN := #wait_1s_On_1,
+	                PT := T#1S);
+	
+	#"wait 10".TON(IN := #wait_10s_On,
+	               PT := T#10S);
+	#"wait 30".TON(IN := #wait_30s_On,
+	               PT := T#30S);
+	
+	#"wait 15min".TON(IN := #wait_15m_On,
+	                  PT := T#900S);
+	
+	#"wait 0.5".TON(IN := #"wait_0.5s_On",
+	                PT := T#0.5S);
+	#"wait 0.5-1".TON(IN := #"wait_0.5s_On_1",
+	                  PT := T#0.5S);
+	#"wait 0.5-2".TON(IN := #"wait_0.5s_On_2",
+	                  PT := T#0.5S);
+	#"wait 0.5-3".TON(IN := #"wait_0.5s_On_3",
+	                  PT := T#0.5S);
+	
+	
+	
+	
+	
+	
+	
+	//Resp. Alarm #1 "Fault Alarm"
+	IF "Data_ModBusData"."MB[761].8_Total_Fault_Alarm_#1"
+	    OR "Data_ModBusData"."MB[761].9_Total_Fault_Alarm_#2"
+	    OR "Data_ModBusData"."MB[761].10_Total_Fault_Alarm_#3"
+	    OR "Data_ModBusData"."MB[761].11_Total_Fault_Alarm_#4"
+	THEN
+	    "Data_RelayDefault".Fault_Alarm_EX.M_Status := TRUE; //5/27 AMAT fix bug :false > True
+	END_IF;
+	
+	//Resp. Alarm #2 "Shutdown Alarm"
+	IF "Data_Internal_Flag_and_Alarm"."Flag[16]_HIGH_TEMPERATURE".SD_AL
+	    OR "Data_Internal_Flag_and_Alarm"."Flag[17]_HIGH_TEMPERATURE_R".SD_AL
+	THEN
+	    "Data_RelayDefault".Shutdown_Alarm_EX.M_Status := TRUE; //5/27 AMAT fix bug :false > True
+	END_IF;
+	
+	//Resp. Alarm #3 "EXHAUST Alarm"  無AI DO ****再討論****
+	//
+	
+	
+	
+	
+	//Resp. Alarm #5 "UVIR FLAME L Alarm"
+	IF "Data_Digital_Alarm".High_Temperature_L.SD_AL
+	    //OR "Data_Internal_Flag_and_Alarm"."Flag[10]_UVIR_FLAME_VERFY_L".SD_AL
+	THEN
+	    // "Data_RelayDefault".Shutdown_Alarm_EX.M_Status := FALSE; // 1/22 power up fix 
+	    "Data_RelayDefault".UVIR_Shutdown_L.M_Status := TRUE;
+	END_IF;
+	
+	//Resp. Alarm #6 "UVIR FLAME R Alarm"
+	IF "Data_Digital_Alarm".High_Temperature_R.SD_AL
+	    // OR "Data_Internal_Flag_and_Alarm"."Flag[10]_UVIR_FLAME_VERFY_L".SD_AL
+	THEN
+	    // "Data_RelayDefault".Shutdown_Alarm_EX.M_Status := FALSE;  // 1/22 power up fix 
+	    "Data_RelayDefault".UVIR_Shutdown_R.M_Status := TRUE;
+	END_IF;
+	
+	//Resp. Alarm #7 "OnFault Alarm" 與 #1相同
+	//
+	//
+	//Resp. Alarm #8 "onShutdown Alarm" 
+	IF "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1"
+	    OR "Data_ModBusData"."MB[760].9_Total_Shutdown_Alarm_#2"
+	    OR "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3"
+	    OR "Data_ModBusData"."MB[760].11_Total_Shutdown_Alarm_#4"
+	THEN
+	    "Data_RelayDefault".Shutdown_Alarm_EX.M_Status := TRUE;  //1/20 power up fix bug :false > True
+	    
+	END_IF;
+	
+	REGION UVIR FT & SD ALM
+	    // 2025/1/20 新增
+	    IF "Data_Digital_Alarm".Uvir_Fault_L.FT_AL OR "Data_Digital_Alarm".Uvir_Fault_L.SD_AL
+	    THEN
+	        "Data_RelayDefault".UVIR_Alarm_L.M_Status := TRUE;
+	    END_IF;
+	    
+	    IF "Data_Digital_Alarm".Flame_Detect_L.SD_AL OR "Data_Digital_Alarm".Flame_Detect_L.FT_AL
+	    THEN
+	        "Data_RelayDefault".UVIR_Shutdown_L.M_Status := TRUE;
+	    END_IF;
+	    
+	    
+	    IF "Data_Digital_Alarm".Uvir_Fault_R.FT_AL OR "Data_Digital_Alarm".Uvir_Fault_R.SD_AL
+	    THEN
+	        "Data_RelayDefault".UVIR_Alarm_R.M_Status := TRUE;
+	    END_IF;
+	    
+	    IF "Data_Digital_Alarm".Flame_Detect_R.SD_AL OR "Data_Digital_Alarm".Flame_Detect_R.FT_AL
+	    THEN
+	        "Data_RelayDefault".UVIR_Shutdown_R.M_Status := TRUE;
+	    END_IF;
+	    
+	    
+	    
+	    
+	END_REGION
+	
+	//Resp. Alarm #9 "OnIntIAlarm32-13" 
+	
+	
+	
+	//Resp. Alarm #12 OnOneSecond 無觸發條件,SEQ太多先不寫
+	
+	REGION /Resp. Alarm #13 PrcBckgrndLeft
+	    // //左側 OPtion LL FT 開啟時, 切邊條件設定為FT 並進行切換偵測
+	    IF "Data_Internal_Flag_and_Alarm"."Flag[26]_PrcBckgrndL".Enable_1 AND "Data_Internal_Flag_and_Alarm"."Flag[27]_PrcBckgrndL1".Enable_1
+	    THEN
+	        IF "Data_MODE".LEFT.MODE.SET = 1
+	        THEN
+	            
+	            IF "Data_Internal_Flag_and_Alarm"."Flag[26]_PrcBckgrndL".NL_AL
+	                OR "Data_Internal_Flag_and_Alarm"."Flag[27]_PrcBckgrndL1".NL_AL = FALSE
+	            THEN
+	                #"wait_0.5s_On_1" := TRUE;
+	                IF #"wait 0.5-1".Q
+	                THEN
+	                    
+	                    "Data_Internal_Flag_and_Alarm"."Flag[26]_PrcBckgrndL".Trigger := FALSE;
+	                    "Data_Internal_Flag_and_Alarm"."Flag[27]_PrcBckgrndL1".Trigger := FALSE;
+	                    "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[0] := TRUE; // GOTO PT1 Right site Check
+	                END_IF;
+	            END_IF;
+	            
+	            IF "Data_Internal_Flag_and_Alarm"."Flag[26]_PrcBckgrndL".NL_AL = FALSE
+	                OR "Data_Internal_Flag_and_Alarm"."Flag[27]_PrcBckgrndL1".NL_AL
+	            THEN
+	                #"wait_0.5s_On" := TRUE;
+	                IF #"wait 0.5".Q
+	                THEN
+	                    
+	                    "Data_Internal_Flag_and_Alarm"."Flag[26]_PrcBckgrndL".Trigger := TRUE;
+	                    "Data_Internal_Flag_and_Alarm"."Flag[27]_PrcBckgrndL1".Trigger := TRUE;
+	                    "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[0] := TRUE; // GOTO PT1 Right site Check
+	                END_IF;
+	            END_IF;
+	        END_IF;
+	        
+	    END_IF;
+	    
+	    
+	    
+	    //Resp. Alarm #13 PrcBckgrndLeft
+	    //Step_0 Label PT1 Right site Check
+	    IF "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[0]
+	    THEN
+	        IF "Data_Analog_Data".AI1_PT1_L.Display < "Data_Analog_Alarm"."AI1_7_RgtSideNotInStdby_PT1-L_F"."Alarm Setpoint"
+	            AND "Data_MODE".RIGHT.MODE.SET <> 1 //Right side非 Process gas
+	        THEN
+	            "Data_Analog_Alarm"."AI1_7_RgtSideNotInStdby_PT1-L_F".Enable_1 := TRUE;
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[1] := TRUE;
+	        ELSE
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[1] := TRUE;
+	        END_IF;
+	        
+	    END_IF;
+	    
+	    //Resp. Alarm #13 PrcBckgrndLeft        
+	    // Step_1 Label LLPrcCylChk
+	    IF "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[1]
+	    THEN
+	        #"wait_0.5s_On" := FALSE;
+	        #"wait_0.5s_On_1" := FALSE;
+	        "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[0] := FALSE;
+	        
+	        IF "Data_Analog_Data".AI1_PT1_L.Display < "Data_Analog_Alarm"."AI1_2_V_LOW_PROCESS_CYL_PT1-L_F"."Alarm Setpoint"
+	            AND "Data_MODE".RIGHT.MODE.SET = 1        //Right side為 Process gas 
+	            AND "Data_Internal_Flag_and_Alarm"."Flag[57]_Ready_to_Xver_R".NL_AL
+	            
+	        THEN
+	            
+	            "Data_Analog_Alarm"."AI1_2_V_LOW_PROCESS_CYL_PT1-L_F".Enable_1 := TRUE;
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[2] := TRUE;
+	        ELSE
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[2] := TRUE;
+	        END_IF;
+	    END_IF;
+	    
+	    //Resp. Alarm #13 PrcBckgrndLeft   
+	    // Step_2 PT2RgtSideChk
+	    IF "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[2]
+	    THEN
+	        "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[1] := FALSE;
+	        
+	        IF "Data_Analog_Data".AI2_PT2_L.Display < "Data_Analog_Alarm"."AI2_6_RgtSideNotInStdby_PT2-L_F"."Alarm Setpoint"
+	            AND "Data_MODE".RIGHT.MODE.SET <> 1 //Right side非 Process gas
+	        THEN
+	            "Data_Analog_Alarm"."AI2_6_RgtSideNotInStdby_PT2-L_F".Enable_1 := TRUE;
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[3] := TRUE;
+	        ELSE
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[3] := TRUE;
+	        END_IF;
+	    END_IF;
+	    
+	    //Resp. Alarm #13 PrcBckgrndLeft       
+	    // Step_3 LLPrcDelChk
+	    IF "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[3]
+	    THEN
+	        "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[2] := FALSE;
+	        
+	        IF "Data_Analog_Data".AI2_PT2_L.Display < "Data_Analog_Alarm"."AI2_5_V_LOW_PROCESS_DEL_PT2-L_F"."Alarm Setpoint"
+	            AND "Data_MODE".RIGHT.MODE.SET = 1 //Right side IS Process gas
+	            AND "Data_Internal_Flag_and_Alarm"."Flag[57]_Ready_to_Xver_R".NL_AL
+	            
+	        THEN
+	            "Data_Analog_Alarm"."AI2_5_V_LOW_PROCESS_DEL_PT2-L_F".Enable_1 := TRUE;
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[4] := TRUE;
+	        ELSE
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[4] := TRUE;
+	        END_IF;
+	    END_IF;
+	    
+	    //Resp. Alarm #13 PrcBckgrndLeft
+	    // Step_4 RgtSideCylChk
+	    IF "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[4]
+	    THEN
+	        "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[3] := FALSE;
+	        IF "Data_Analog_Data".AI3_SCALE_L.Display < "Data_Analog_Alarm"."AI3_3_RgtSideNotInStdby_SCALE-L_F"."Alarm Setpoint"
+	            AND "Data_MODE".RIGHT.MODE.SET <> 1 //Right side非 Process gas
+	        THEN
+	            IF "Data_Option_Code"."OP[7]_Left Scale"
+	            THEN
+	                "Data_Analog_Alarm"."AI3_3_RgtSideNotInStdby_SCALE-L_F".Enable_1 := TRUE;
+	            END_IF;
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[5] := TRUE;
+	        ELSE
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[5] := TRUE;
+	        END_IF;
+	    END_IF;
+	    //Resp. Alarm #13 PrcBckgrndLeft
+	    // Step_5 LLScaleCheck
+	    IF "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[5]
+	    THEN
+	        "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[4] := FALSE;
+	        IF "Data_Analog_Data".AI3_SCALE_L.Display < "Data_Analog_Alarm"."AI3_2_V_LOW_CYL_WEIGHT_SCALE-L_F"."Alarm Setpoint"
+	            AND "Data_MODE".RIGHT.MODE.SET = 1 //Right side is Process gas
+	            AND "Data_Internal_Flag_and_Alarm"."Flag[57]_Ready_to_Xver_R".NL_AL
+	            
+	        THEN
+	            IF "Data_Option_Code"."OP[7]_Left Scale"
+	            THEN
+	                "Data_Analog_Alarm"."AI3_2_V_LOW_CYL_WEIGHT_SCALE-L_F".Enable_1 := TRUE;
+	            END_IF;
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[5] := FALSE;
+	        ELSE
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_13_Step[5] := FALSE;
+	        END_IF;
+	    END_IF;
+	    
+	    
+	END_REGION
+	
+	
+	REGION Resp. Alarm #14 PrcBckgrndRght 
+	    
+	    //Resp. Alarm #14 PrcBckgrndRght
+	    
+	    
+	    REGION LeftNotReady 
+	        
+	        IF "Data_Internal_Flag_and_Alarm"."Flag[28]_PrcBckgrndR".Enable_3 AND "Data_Internal_Flag_and_Alarm"."Flag[28]_PrcBckgrndR".Enable_3
+	        THEN
+	            IF "Data_MODE".RIGHT.MODE.SET = 1
+	            THEN
+	                
+	                IF "Data_Internal_Flag_and_Alarm"."Flag[28]_PrcBckgrndR".NL_AL
+	                    OR "Data_Internal_Flag_and_Alarm"."Flag[29]_PrcBckgrndR1".NL_AL = FALSE
+	                THEN
+	                    #"wait_0.5s_On_2" := TRUE;
+	                    IF #"wait 0.5-2".Q
+	                    THEN
+	                        
+	                        "Data_Internal_Flag_and_Alarm"."Flag[28]_PrcBckgrndR".Trigger := FALSE;
+	                        "Data_Internal_Flag_and_Alarm"."Flag[29]_PrcBckgrndR1".Trigger := FALSE;
+	                        "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[0] := TRUE; // GOTO PT1 LeftSite Check
+	                    END_IF;
+	                END_IF;
+	                
+	                IF "Data_Internal_Flag_and_Alarm"."Flag[28]_PrcBckgrndR".NL_AL = FALSE
+	                    OR "Data_Internal_Flag_and_Alarm"."Flag[29]_PrcBckgrndR1".NL_AL
+	                THEN
+	                    #"wait_0.5s_On_3" := TRUE;
+	                    IF #"wait 0.5-3".Q
+	                    THEN
+	                        
+	                        "Data_Internal_Flag_and_Alarm"."Flag[28]_PrcBckgrndR".Trigger := TRUE;
+	                        "Data_Internal_Flag_and_Alarm"."Flag[29]_PrcBckgrndR1".Trigger := TRUE;
+	                        "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[0] := TRUE; // GOTO PT1 LeftSite Check
+	                    END_IF;
+	                END_IF;
+	            END_IF;
+	        END_IF;
+	    END_REGION
+	    
+	    
+	    
+	    //Resp. Alarm #14 PrcBckgrndLeft
+	    //Step_0 Label PT1 LeftSite Check
+	    IF "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[0]
+	    THEN
+	        IF "Data_Analog_Data".AI5_PT1_R.Display < "Data_Analog_Alarm"."AI5_7_LeftSideNotInStdby_PT1-R_F"."Alarm Setpoint"
+	            AND "Data_MODE".LEFT.MODE.SET <> 1 //Left side非 Process gas
+	        THEN
+	            "Data_Analog_Alarm"."AI5_7_LeftSideNotInStdby_PT1-R_F".Enable_3 := TRUE;
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[1] := TRUE;
+	        ELSE
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[1] := TRUE;
+	        END_IF;
+	        
+	    END_IF;
+	    
+	    //Resp. Alarm #14 PrcBckgrndRght
+	    // Step_1 Label LLPrcCylChk
+	    IF "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[1]
+	    THEN
+	        "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[0] := FALSE;
+	        
+	        IF "Data_Analog_Data".AI5_PT1_R.Display < "Data_Analog_Alarm"."AI5_2_V_LOW_PROCESS_CYL_PT1-R_F"."Alarm Setpoint"
+	            AND "Data_MODE".LEFT.MODE.SET = 1        //Left side為 Process gas 
+	            AND "Data_Internal_Flag_and_Alarm"."Flag[56]_Ready_to_Xver_L".NL_AL
+	            
+	        THEN
+	            
+	            "Data_Analog_Alarm"."AI5_2_V_LOW_PROCESS_CYL_PT1-R_F".Enable_3 := TRUE;
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[2] := TRUE;
+	        ELSE
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[2] := TRUE;
+	        END_IF;
+	    END_IF;
+	    
+	    //Resp. Alarm #14 PrcBckgrndRght
+	    // Step_2 PT2LftSideChk
+	    IF "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[2]
+	    THEN
+	        "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[1] := FALSE;
+	        
+	        IF "Data_Analog_Data".AI6_PT2_R.Display < "Data_Analog_Alarm"."AI6_6_LftSideNotInStdby_PT2-R_F"."Alarm Setpoint"
+	            AND "Data_MODE".LEFT.MODE.SET <> 1 //Left side非 Process gas
+	        THEN
+	            "Data_Analog_Alarm"."AI6_6_LftSideNotInStdby_PT2-R_F".Enable_3 := TRUE;
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[3] := TRUE;
+	        ELSE
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[3] := TRUE;
+	        END_IF;
+	    END_IF;
+	    
+	    //Resp. Alarm #14 PrcBckgrndRght       
+	    // Step_3 LLPrcDelChk
+	    IF "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[3]
+	    THEN
+	        "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[2] := FALSE;
+	        
+	        IF "Data_Analog_Data".AI6_PT2_R.Display < "Data_Analog_Alarm"."AI6_5_V_LOW_PROCESS_DEL_PT2-R_F"."Alarm Setpoint"
+	            AND "Data_MODE".LEFT.MODE.SET = 1 //Left side IS Process gas
+	            AND "Data_Internal_Flag_and_Alarm"."Flag[56]_Ready_to_Xver_L".NL_AL
+	            
+	        THEN
+	            "Data_Analog_Alarm"."AI6_5_V_LOW_PROCESS_DEL_PT2-R_F".Enable_3 := TRUE;
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[4] := TRUE;
+	        ELSE
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[4] := TRUE;
+	        END_IF;
+	    END_IF;
+	    
+	    //Resp. Alarm #14 PrcBckgrndLeft
+	    // Step_4 LftSideCylChk
+	    IF "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[4]
+	    THEN
+	        "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[3] := FALSE;
+	        IF "Data_Analog_Data".AI7_SCALE_R.Display < "Data_Analog_Alarm"."AI7_3_LeftSideNotInStdby_SCALE-R_F"."Alarm Setpoint"
+	            AND "Data_MODE".LEFT.MODE.SET <> 1 //left side非 Process gas
+	        THEN
+	            IF "Data_Option_Code"."OP[8]_Right Scale"
+	            THEN
+	                "Data_Analog_Alarm"."AI7_3_LeftSideNotInStdby_SCALE-R_F".Enable_3 := TRUE;
+	            END_IF;
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[5] := TRUE;
+	        ELSE
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[5] := TRUE;
+	        END_IF;
+	    END_IF;
+	    //Resp. Alarm #14 PrcBckgrndLeft
+	    // Step_5 LLScaleCheck
+	    IF "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[5]
+	    THEN
+	        "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[4] := FALSE;
+	        IF "Data_Analog_Data".AI7_SCALE_R.Display < "Data_Analog_Alarm"."AI7_2_V_LOW_CYL_WEIGHT_SCALE-R_F"."Alarm Setpoint"
+	            AND "Data_MODE".LEFT.MODE.SET = 1 //Left side is Process gas
+	            AND "Data_Internal_Flag_and_Alarm"."Flag[56]_Ready_to_Xver_L".NL_AL
+	            
+	        THEN
+	            IF "Data_Option_Code"."OP[8]_Right Scale"
+	            THEN
+	                "Data_Analog_Alarm"."AI7_2_V_LOW_CYL_WEIGHT_SCALE-R_F".Enable_3 := TRUE;
+	            END_IF;
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[5] := FALSE;
+	        ELSE
+	            "Data_Internal_Flag_and_Alarm".AlmRsp_14_Step[5] := FALSE;
+	        END_IF;
+	    END_IF;
+	    
+	    
+	    
+	    
+	    
+	END_REGION
+	
+	
+	//RESP alarm #15 alarm reset移至Reset FB
+	
+	
+	
+	
+	
+	//Resp. Alarm #16 HT TRACE L
+	//
+	
+	
+	
+	
+	
+	
+	
+	
+	REGION NotInStandby Function  L/R
+	    //單供時改變切邊Alm type為Fault,且發NotInstandby Alm,切邊後Alm type切回原始設定
+	    //
+	    IF "Data_MODE".LEFT.MODE.STATUS = 1 AND "Data_MODE".RIGHT.MODE.STATUS <> 25
+	        AND "Data_Option_Code"."OP[29]_LL Flt Alarm"
+	    THEN
+	        "Data_SEQ".Not_In_Standby_working_L := TRUE;
+	        
+	        "Data_ModBusData".MB_AI1_2[1] := 1;
+	        "Data_ModBusData".MB_AI2_5[1] := 1;
+	        "Data_ModBusData".MB_AI3_2[1] := 1;
+	        "Data_ModBusData".MB_AI17_2[1] := 1;
+	        
+	    ELSE
+	        "Data_ModBusData".MB_AI1_2[1] := "Data_Analog_Alarm".PT1L_V_LOW_AlmType_Temp;
+	        "Data_ModBusData".MB_AI2_5[1] := "Data_Analog_Alarm".PT2L_V_LOW_AlmType_Temp;
+	        "Data_ModBusData".MB_AI3_2[1] := "Data_Analog_Alarm".ScaleL_V_LOW_AlmType_Temp;
+	        "Data_ModBusData".MB_AI17_2[1] := "Data_Analog_Alarm".ScaleL2_V_LOW_AlmType_Temp;
+	        
+	        
+	        "Data_SEQ".Not_In_Standby_working_L := FALSE;
+	    END_IF;
+	    
+	    
+	    IF "Data_MODE".RIGHT.MODE.STATUS = 1 AND "Data_MODE".LEFT.MODE.STATUS <> 25
+	        AND "Data_Option_Code"."OP[29]_LL Flt Alarm"
+	    THEN
+	        "Data_SEQ".Not_In_Standby_working_R := TRUE;
+	        
+	        "Data_ModBusData".MB_AI6_5[1] := 1;
+	        "Data_ModBusData".MB_AI5_2[1] := 1;
+	        "Data_ModBusData".MB_AI7_2[1] := 1;
+	        "Data_ModBusData".MB_AI18_2[1] := 1;
+	    ELSE
+	        "Data_ModBusData".MB_AI6_5[1] := "Data_Analog_Alarm".PT1R_V_LOW_AlmType_Temp;
+	        "Data_ModBusData".MB_AI5_2[1] := "Data_Analog_Alarm".PT2R_V_LOW_AlmType_Temp;
+	        "Data_ModBusData".MB_AI7_2[1] := "Data_Analog_Alarm".ScaleR_V_LOW_AlmType_Temp;
+	        "Data_ModBusData".MB_AI18_2[1] := "Data_Analog_Alarm".ScaleR2_V_LOW_AlmType_Temp;
+	        "Data_SEQ".Not_In_Standby_working_R := FALSE;
+	    END_IF;
+	    
+	END_REGION
+	
+	
+	REGION V3 CrossOver Delay Close功能
+	    
+	    "Data_SEQ".Crossover_delay_L.TON(IN := "Data_SEQ".Crossover_delay_Bit_L,
+	                                     PT := DINT_TO_TIME(INT_TO_DINT("Data_ModBusData"."MB[1353]_Crossover_DelayTime") * 1000));
+	    
+	    
+	    "Data_SEQ".Crossover_delay_R.TON(IN := "Data_SEQ".Crossover_delay_Bit_R,
+	                                     PT := DINT_TO_TIME(INT_TO_DINT("Data_ModBusData"."MB[1353]_Crossover_DelayTime") * 1000));
+	    
+	    //R side
+	    
+	    IF "Data_SEQ".Crossover_delay_L.Q
+	    THEN
+	        
+	        "Data_SEQ".Crossover_delay_Bit_L := FALSE;
+	        
+	        
+	    END_IF;
+	    
+	    IF "Data_SEQ".Crossover_delay_R.Q
+	    THEN
+	        
+	        "Data_SEQ".Crossover_delay_Bit_R := FALSE;
+	        
+	    END_IF;
+	    
+	    
+	END_REGION
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	//Resp. Alarm 24-33 無相關且無觸發條件先不寫
+	
+	//  Resp. Alarm 34 SetV4LockFlags 
+	
+	/////Resp. Alarm 34 SetV4LockFlags 
+	//Step 0 : Reset
+	//Step 1 : 沒用到
+	//Step 2 : ProcessLine1Reset
+	//Step 3 : ManMode L
+	//Step 4 : ProcessLine2Set
+	//Step 5 : ProcessLine2Reset
+	//Step 6 : ManMode R
+	//Step 7 : end
+	
+	REGION V4L/V5L LOCK
+	    
+	    // IF "Data_MODE".LEFT.MODE.STATUS = 24 OR "Data_MODE".LEFT.MODE.STATUS <> 4 
+	    // manaul mode
+	    IF "V4_L" = FALSE
+	    THEN
+	        IF "Data_Analog_Alarm"."AI1_8_VALVE_4_LOCK-OUT_PT1-L_NL".NL_AL
+	            OR "Data_Analog_Alarm"."AI1_8_VALVE_4_LOCK-OUT_PT1-L_NL".FT_AL
+	            OR "Data_Analog_Alarm"."AI1_8_VALVE_4_LOCK-OUT_PT1-L_NL".SD_AL
+	            
+	        THEN
+	            "Data_Internal_Flag_and_Alarm"."Flag[18]_V4Lock_L".Trigger := TRUE;
+	            //option code 28 V5Lock Yes
+	        ELSIF
+	            "Data_Analog_Alarm"."AI1_8_VALVE_4_LOCK-OUT_PT1-L_NL".NL_AL = FALSE
+	        THEN
+	            "Data_Internal_Flag_and_Alarm"."Flag[18]_V4Lock_L".Trigger := FALSE;
+	            
+	        END_IF;
+	    END_IF;
+	    
+	    
+	    
+	    
+	    IF "Data_Option_Code"."OP[28]_V5Lock"  //option code 28 V5Lock Yes
+	    THEN
+	        IF "Data_Analog_Alarm"."AI1_9_Valve 5_Lock-Out _PT1-L_NL".NL_AL
+	            OR "Data_Analog_Alarm"."AI1_9_Valve 5_Lock-Out _PT1-L_NL".FT_AL
+	            OR "Data_Analog_Alarm"."AI1_9_Valve 5_Lock-Out _PT1-L_NL".SD_AL
+	        THEN
+	            "Data_Internal_Flag_and_Alarm"."Flag[20]_V5Lock_L".Trigger := TRUE;
+	        ELSIF
+	            "Data_Analog_Alarm"."AI1_9_Valve 5_Lock-Out _PT1-L_NL".NL_AL = FALSE
+	        THEN
+	            "Data_Internal_Flag_and_Alarm"."Flag[20]_V5Lock_L".Trigger := FALSE;
+	            
+	        END_IF;
+	    END_IF;
+	    
+	    
+	END_REGION
+	
+	
+	
+	REGION V4R/V5R LOCK
+	    // Statement section REGION
+	    // IF "Data_MODE".RIGHT.MODE.STATUS = 24  OR "Data_MODE".RIGHT.MODE.STATUS <> 4  //manaul mode
+	    // THEN
+	    // 
+	    IF "V4_R" = FALSE
+	    THEN
+	        IF "Data_Analog_Alarm"."AI5_8_VALVE_4/5_LOCK-OUT_PT1-R_NL".NL_AL
+	            OR "Data_Analog_Alarm"."AI5_8_VALVE_4/5_LOCK-OUT_PT1-R_NL".FT_AL
+	            OR "Data_Analog_Alarm"."AI5_8_VALVE_4/5_LOCK-OUT_PT1-R_NL".SD_AL
+	            
+	        THEN
+	            "Data_Internal_Flag_and_Alarm"."Flag[19]_V4Lock_R".Trigger := TRUE;
+	            //option code 28 V5Lock Yes
+	        ELSIF
+	            "Data_Analog_Alarm"."AI5_8_VALVE_4/5_LOCK-OUT_PT1-R_NL".NL_AL = FALSE
+	        THEN
+	            "Data_Internal_Flag_and_Alarm"."Flag[19]_V4Lock_R".Trigger := FALSE;
+	            
+	        END_IF;
+	    END_IF;
+	    
+	    
+	    
+	    IF "Data_Option_Code"."OP[28]_V5Lock"  //option code 28 V5Lock Yes
+	    THEN
+	        IF "Data_Analog_Alarm"."AI5_9_Valve_5_LockOut _PT1-R_NL".NL_AL
+	            OR "Data_Analog_Alarm"."AI5_9_Valve_5_LockOut _PT1-R_NL".FT_AL
+	            OR "Data_Analog_Alarm"."AI5_9_Valve_5_LockOut _PT1-R_NL".SD_AL
+	        THEN
+	            "Data_Internal_Flag_and_Alarm"."Flag[21]_V5Lock_R".Trigger := TRUE;
+	        ELSIF
+	            "Data_Analog_Alarm"."AI5_9_Valve_5_LockOut _PT1-R_NL".NL_AL = FALSE
+	        THEN
+	            "Data_Internal_Flag_and_Alarm"."Flag[21]_V5Lock_R".Trigger := FALSE;
+	            
+	        END_IF;
+	    END_IF;
+	    
+	END_REGION
+	
+	
+	
+	
+	
+	/////Resp. Alarm 39 High TempSet L 未來V26 會用到
+	
+	IF "Data_Digital_Alarm".High_Temperature_L.SD_AL
+	THEN
+	    "Data_Internal_Flag_and_Alarm"."Flag[16]_HIGH_TEMPERATURE".Trigger := TRUE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[12]_B_UDisable".Trigger := TRUE;
+	ELSE
+	    "Data_Internal_Flag_and_Alarm"."Flag[16]_HIGH_TEMPERATURE".Trigger := FALSE;
+	    IF ("Data_Internal_Flag_and_Alarm"."Flag[8]_UVIR1AlarmFlag_L".NL_AL = FALSE
+	        AND "Data_Internal_Flag_and_Alarm"."Flag[9]_UVIR2AlarmFlag_R".NL_AL = FALSE)
+	    THEN
+	        "Data_Internal_Flag_and_Alarm"."Flag[12]_B_UDisable".Trigger := FALSE;
+	    END_IF;
+	    
+	END_IF;
+	
+	
+	/////Resp. Alarm 40 High TempSet R   未來V26 會用到
+	
+	IF "Data_Digital_Alarm".High_Temperature_R.SD_AL
+	THEN
+	    "Data_Internal_Flag_and_Alarm"."Flag[17]_HIGH_TEMPERATURE_R".Trigger := TRUE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[12]_B_UDisable".Trigger := TRUE;
+	ELSE
+	    "Data_Internal_Flag_and_Alarm"."Flag[17]_HIGH_TEMPERATURE_R".Trigger := FALSE;
+	    IF ("Data_Internal_Flag_and_Alarm"."Flag[8]_UVIR1AlarmFlag_L".NL_AL = FALSE
+	        AND "Data_Internal_Flag_and_Alarm"."Flag[9]_UVIR2AlarmFlag_R".NL_AL = FALSE)
+	    THEN
+	        "Data_Internal_Flag_and_Alarm"."Flag[12]_B_UDisable".Trigger := FALSE;
+	    END_IF;
+	    
+	END_IF;
+	
+	/////Resp. Alarm 48 SetVentUnFlags
+	IF ("Data_Digital_Alarm".VENT_UNAVAILABLE.NL_AL OR "Data_Digital_Alarm".VENT_UNAVAILABLE.SD_AL
+	    OR "Data_Digital_Alarm".VENT_UNAVAILABLE.FT_AL)
+	THEN
+	    "Data_Internal_Flag_and_Alarm"."Flag[3]_VENT_UNAVAILABLE_L".Trigger := TRUE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[4]_VENT_UNAVAILABLE_R".Trigger := TRUE;
+	ELSE
+	    "Data_Internal_Flag_and_Alarm"."Flag[3]_VENT_UNAVAILABLE_L".Trigger := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[4]_VENT_UNAVAILABLE_R".Trigger := FALSE;
+	END_IF;
+	
+	
+	
+	
+	
+	
+END_FUNCTION_BLOCK
+

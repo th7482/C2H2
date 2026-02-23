@@ -1,0 +1,64 @@
+﻿FUNCTION "IntFlg_Alarm_Box" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      Ene_Den : Bool;
+   END_VAR
+
+   VAR_IN_OUT 
+      InOut_1 : "IntFlag Alarm Data type";
+   END_VAR
+
+   VAR_TEMP 
+      Timer_Start : Bool;
+      Timer_trigger : Bool;
+   END_VAR
+
+
+BEGIN
+	#InOut_1.Condition := #Ene_Den;   //1:Energize  0:Den
+	
+	IF #InOut_1.Condition = 1  //Energize
+	THEN
+	    #Timer_Start := #InOut_1.Trigger;
+	    
+	ELSE   //Deenergize
+	    #Timer_Start := NOT #InOut_1.Trigger;
+	END_IF;
+	
+	#InOut_1.Timer.TON(IN := #Timer_Start AND
+	                   (#InOut_1.Enable_1 = TRUE OR #InOut_1.Enable_2 = TRUE
+	                   OR #InOut_1.Enable_3 = TRUE OR #InOut_1.Enable_4 = TRUE),
+	                   PT := DINT_TO_TIME(INT_TO_DINT(#InOut_1."Delay Time") * 1000),
+	                   Q => #Timer_trigger);
+	
+	// IF #InOut_1."Alarm Type" = 0  //為NL Mode 永遠啟用
+	// THEN
+	//     #InOut_1.Enable_1 := TRUE;
+	//     #InOut_1.Enable_2 := TRUE;
+	//     #InOut_1.Enable_3 := TRUE;
+	//     #InOut_1.Enable_4 := TRUE;
+	// END_IF;
+	
+	    IF #Timer_trigger = TRUE
+	    THEN
+	        IF #InOut_1."Alarm Type" = 2
+	        THEN
+	            #InOut_1.SD_AL := TRUE;
+	        ELSIF #InOut_1."Alarm Type" = 1
+	        THEN
+	            #InOut_1.FT_AL := TRUE;
+	        ELSIF #InOut_1."Alarm Type" = 0
+	        THEN
+	            #InOut_1.NL_AL := TRUE;
+	            
+	        END_IF;
+	    ELSE
+	        #InOut_1.NL_AL := FALSE;
+	        
+	    END_IF;
+	
+	            
+	    
+END_FUNCTION
+

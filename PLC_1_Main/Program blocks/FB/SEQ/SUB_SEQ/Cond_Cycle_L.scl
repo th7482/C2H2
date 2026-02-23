@@ -1,0 +1,431 @@
+﻿FUNCTION_BLOCK "Cond_Cycle_L"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR 
+      "wait 5-1" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 5" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 2-1" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 3" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 2" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 15min" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 1" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      wait_1s_On { S7_SetPoint := 'True'} : Bool;
+      wait_5s_On_1 { S7_SetPoint := 'True'} : Bool;
+      wait_5s_On { S7_SetPoint := 'True'} : Bool;
+      wait_2s_On_1 { S7_SetPoint := 'True'} : Bool;
+      wait_3s_On { S7_SetPoint := 'True'} : Bool;
+      wait_2s_On { S7_SetPoint := 'True'} : Bool;
+      wait_15m_On : Bool;
+   END_VAR
+
+   VAR_TEMP 
+      X : Int;
+      Y : Int;
+   END_VAR
+
+
+BEGIN
+	#"wait 5".TON(IN := #wait_5s_On,
+	              PT := "SEC_5S");
+	#"wait 5-1".TON(IN := #wait_5s_On_1,
+	                PT := "SEC_5S");
+	
+	
+	
+	#"wait 2".TON(IN := #wait_2s_On,
+	              PT := "SEC_2S");
+	#"wait 3".TON(IN := #wait_3s_On,
+	              PT := "SEC_3S");
+	#"wait 2-1".TON(IN := #wait_2s_On_1,
+	                PT := "SEC_2S");
+	
+	#"wait 1".TON(IN := #wait_1s_On,
+	              PT := "SEC_1S");
+	
+	
+	
+	#"wait 15min".TON(IN := #wait_15m_On,
+	                  PT := T#600S);
+	
+	
+	
+	//Condition Cycles Counter
+	"Data_SEQ".Subcycle_Cond_CyCle_L.Cycles.CTU(CU := "Data_SEQ".Subcycle_Cond_CyCle_L.Cycles_Start,
+	                                            R := "Data_SEQ".Subcycle_Cond_CyCle_L.Cycles_Res,
+	                                            PV := "Data_SEQ".Subcycle_Cond_CyCle_L.Cycles_Set);
+	
+	"RisingEdgeDetection"(signal := "Data_SEQ".Subcycle_Cond_CyCle_L.GO,
+	                      RisingDetection := "Data_SEQ".Subcycle_Cond_CyCle_L.ons.temp,
+	                      thirdVariable := "Data_SEQ".Subcycle_Cond_CyCle_L.ons.Q);
+	
+	
+	
+	
+	//////////////////////////////// 以下為 CONDITION CYCLES程序 /////////////////////////////////////////////////////////////////////       
+	REGION CONDITION CYCLES
+	    IF "Data_SEQ".Subcycle_Cond_CyCle_L.ons.temp
+	    THEN
+	       
+	        #wait_2s_On := FALSE;
+	        #wait_2s_On_1 := FALSE;
+	      
+	        #wait_5s_On := FALSE;
+	        #wait_1s_On := FALSE;
+	      
+	        #wait_15m_On := FALSE;
+	        
+	        
+	        "Data_SEQ".Subcycle_Cond_CyCle_L.Cycles_Res := FALSE;
+	    
+	        IF "Data_Option_Code"."OP[32]_Conditioning Step" AND ("Data_SEQ".Subcycle_Cond_CyCle_L.Cycles_Set > 0)
+	            AND "Data_SEQ".Subcycle_Cond_CyCle_L.Cycles.QU = FALSE
+	        THEN
+	            "Data_Internal_Flag_and_Alarm"."Flag[32]_FirstCondPromptL".Trigger := TRUE;
+	            "Data_SEQ".Step_Cond_Cycle_L[0] := TRUE;
+	        ELSE
+	            "Data_SEQ".Subcycle_Cond_CyCle_L.END := TRUE;
+	        END_IF;
+	        
+	    END_IF;
+	    
+	    
+	    
+	    
+	    IF "Data_SEQ".Step_Cond_Cycle_L[0]
+	    THEN
+	        "Data_SEQ".Step_Cond_Cycle_L[16] := FALSE;
+	        "Data_SEQ".Subcycle_Cond_CyCle_L.GO := FALSE;
+	        //啟動CONDITION計數
+	        "Data_SEQ".Subcycle_Cond_CyCle_L.Cycles_Start := TRUE;
+	        IF "Data_Option_Code"."OP[27]_AirOpCylinderValve"
+	        THEN
+	            "Data_Valve_Out".V0_L_SB.Auto.Prem_1 := TRUE;
+	            
+	          
+	            
+	            #wait_5s_On := TRUE;
+	            "Data_SEQ".Step_Cond_Cycle_L[1] := TRUE;
+	        ELSE
+	            "Data_SEQ".Step_Cond_Cycle_L[1] := TRUE;
+	            #wait_5s_On := TRUE;
+	        END_IF;
+	    END_IF;
+	    
+	    IF "Data_SEQ".Step_Cond_Cycle_L[1] AND #"wait 5".Q // 0920 ok
+	    THEN
+	        "Data_SEQ".Step_Cond_Cycle_L[0] := FALSE;
+	        IF "Data_Option_Code"."OP[10]_Valve1" = FALSE AND "Data_Option_Code"."OP[27]_AirOpCylinderValve" = FALSE
+	            AND "Data_Internal_Flag_and_Alarm"."Flag[32]_FirstCondPromptL".NL_AL = FALSE
+	        THEN
+	            "Data_Prompt"."PROMPT #1,3,5_OPEN_LEFT PROCESS_CYLINDER VALVE".Trigger := TRUE;
+	            "FC_Prompt_L"(Time_Done := #"wait 15min".Q,
+	                        Line := 1,
+	                        Time_ET := #"wait 15min".ET,
+	                        Time_Start := #wait_15m_On,
+	                        Now_Step := "Data_SEQ".Step_Cond_Cycle_L[1],
+	                        Next_Step := "Data_SEQ".Step_Cond_Cycle_L[2],
+	                          Info_Num:=5,
+	                        Prompt := "Data_Prompt"."PROMPT #1,3,5_OPEN_LEFT PROCESS_CYLINDER VALVE",
+	                        Alarm := "Data_Internal_Flag_and_Alarm"."IAlarm[3]_OPERATOR_INPUT_TIME_OUT_L");
+	            
+	        ELSE
+	            "Data_SEQ".Step_Cond_Cycle_L[2] := TRUE;  //GO TO Label SkipFisrtPrompt
+	            
+	        END_IF;
+	    END_IF;
+	    
+	    
+	    
+	    
+	    
+	    
+	    //Label SkipFisrtPrompt
+	    IF "Data_SEQ".Step_Cond_Cycle_L[2] 
+	    THEN
+	        #wait_1s_On := TRUE;
+	        #wait_5s_On := FALSE;
+	        "Data_SEQ".Step_Cond_Cycle_L[1] := FALSE;
+	        
+	        IF #"wait 1".Q
+	        THEN
+	            IF "Data_Option_Code"."OP[10]_Valve1" = FALSE AND "Data_Option_Code"."OP[27]_AirOpCylinderValve" = FALSE
+	            THEN
+	                "Data_Internal_Flag_and_Alarm"."Flag[32]_FirstCondPromptL".Trigger := FALSE;
+	            END_IF;
+	            
+	            
+	            //Label SkipManPrompt
+	            IF "Data_Option_Code"."OP[10]_Valve1" = FALSE
+	            THEN
+	                "Data_Internal_Flag_and_Alarm"."Flag[30]_Cond_L".Trigger := TRUE;
+	                #wait_5s_On_1 := TRUE;
+	                IF #"wait 5-1".Q
+	                THEN
+	                    "Data_SEQ".Step_Cond_Cycle_L[3] := TRUE;
+	                END_IF;
+	            ELSE
+	                "Data_Valve_Out".V1_L.Auto.Prem_1 := TRUE;
+	                #wait_5s_On_1 := TRUE;
+	                "Data_SEQ".Step_Cond_Cycle_L[4] := TRUE;
+	            END_IF;
+	        END_IF;
+	    END_IF;
+	    
+	    //無V1 無等待時間     
+	    IF "Data_SEQ".Step_Cond_Cycle_L[3]
+	    THEN
+	       
+	        "Data_SEQ".Step_Cond_Cycle_L[2] := FALSE;
+	        "Data_Analog_Alarm"."AI1_2_V_LOW_PROCESS_CYL_PT1-L_F".Enable_1 := TRUE;
+	        #wait_2s_On := TRUE;
+	        "Data_SEQ".Step_Cond_Cycle_L[5] := TRUE;
+	        
+	    END_IF;
+	    
+	    //有V1 等待5秒
+	    IF "Data_SEQ".Step_Cond_Cycle_L[4] AND #"wait 5-1".Q
+	    THEN
+	        "Data_SEQ".Step_Cond_Cycle_L[2] := FALSE;
+	        "Data_Analog_Alarm"."AI1_2_V_LOW_PROCESS_CYL_PT1-L_F".Enable_1 := TRUE;
+	        #wait_2s_On := TRUE;
+	        "Data_SEQ".Step_Cond_Cycle_L[5] := TRUE;
+	        
+	    END_IF;
+	    
+	    
+	    
+	    IF "Data_SEQ".Step_Cond_Cycle_L[5] AND #"wait 2".Q
+	    THEN
+	        #wait_5s_On_1 := FALSE;
+	        #wait_1s_On := FALSE;
+	        "Data_SEQ".Step_Cond_Cycle_L[4] := FALSE;
+	        "Data_SEQ".Step_Cond_Cycle_L[3] := FALSE;
+	        "Data_Analog_Alarm"."AI1_2_V_LOW_PROCESS_CYL_PT1-L_F".Enable_1 := FALSE;
+	        "Data_Valve_Out".V2_L.Auto.Prem_1 := TRUE;
+	        #wait_5s_On := TRUE;
+	        "Data_SEQ".Step_Cond_Cycle_L[6] := TRUE;
+	    END_IF;
+	    
+	    IF "Data_SEQ".Step_Cond_Cycle_L[6] AND #"wait 5".Q
+	    THEN
+	        #wait_2s_On := FALSE;
+	        
+	        "Data_SEQ".Step_Cond_Cycle_L[5] := FALSE;
+	        "Data_Analog_Alarm"."AI2_5_V_LOW_PROCESS_DEL_PT2-L_F".Enable_1 := TRUE;
+	        #wait_1s_On := TRUE;
+	        "Data_SEQ".Step_Cond_Cycle_L[7] := TRUE;
+	    END_IF;
+	    
+	    IF "Data_SEQ".Step_Cond_Cycle_L[7] AND #"wait 1".Q
+	    THEN
+	        #wait_5s_On := FALSE;
+	        
+	        "Data_SEQ".Step_Cond_Cycle_L[6] := FALSE;
+	        "Data_Valve_Out".V2_L.Auto.Prem_1 := FALSE;
+	        IF "Data_Option_Code"."OP[10]_Valve1"
+	        THEN
+	            "Data_Valve_Out".V1_L.Auto.Prem_1 := FALSE;
+	        END_IF;
+	    
+	        
+	        IF "Data_Option_Code"."OP[27]_AirOpCylinderValve"
+	        THEN
+	            "Data_Valve_Out".V0_L_SB.Auto.Prem_1 := FALSE;
+	          
+	        END_IF;
+	        "Data_SEQ".Step_Cond_Cycle_L[8] := TRUE;
+	        
+	    END_IF;
+	    
+	    //Label SkipCloseV8
+	    IF "Data_SEQ".Step_Cond_Cycle_L[8]
+	    THEN
+	        #wait_1s_On := FALSE;
+	        "Data_SEQ".Step_Cond_Cycle_L[7] := FALSE;
+	        IF "Data_Option_Code"."OP[10]_Valve1" = FALSE AND "Data_Option_Code"."OP[27]_AirOpCylinderValve" = FALSE
+	        THEN
+	            #wait_1s_On := TRUE;
+	            IF #"wait 1".Q
+	            THEN
+	                
+	                "Data_Prompt"."PROMPT #2,3,5_CLOSE_LEFT PROCESS_CYLINDER VALVE".Trigger := TRUE;
+	                "FC_Prompt_L"(Time_Done := #"wait 15min".Q,
+	                            Line := 1,
+	                            Time_ET := #"wait 15min".ET,
+	                            Time_Start := #wait_15m_On,
+	                            Now_Step := "Data_SEQ".Step_Cond_Cycle_L[8],
+	                            Next_Step := "Data_SEQ".Step_Cond_Cycle_L[9],
+	                              Info_Num:=3,
+	                            Prompt := "Data_Prompt"."PROMPT #2,3,5_CLOSE_LEFT PROCESS_CYLINDER VALVE",
+	                            Alarm := "Data_Internal_Flag_and_Alarm"."IAlarm[3]_OPERATOR_INPUT_TIME_OUT_L");
+	            END_IF;
+	        ELSE
+	            "Data_SEQ".Step_Cond_Cycle_L[9] := TRUE;
+	        END_IF;
+	    END_IF;
+	    
+	    
+	    //Label SkipCloseMV8
+	    IF "Data_SEQ".Step_Cond_Cycle_L[9]
+	    THEN
+	        #wait_1s_On := FALSE;
+	        "Data_SEQ".Step_Cond_Cycle_L[8] := FALSE;
+	        #wait_5s_On := TRUE;
+	        IF #"wait 5".Q
+	        THEN
+	            "Data_Analog_Alarm"."AI2_5_V_LOW_PROCESS_DEL_PT2-L_F".Enable_1 := FALSE;
+	            "Data_Valve_Out".V7_L.Auto.Prem_1 := TRUE;
+	            
+	            IF "Data_Option_Code"."OP[69]V24"
+	            THEN
+	                "Data_Valve_Out".V24.Auto.Prem_1 := TRUE;
+	            END_IF;
+	            
+	            "Data_SEQ".Step_Cond_Cycle_L[10] := TRUE;
+	        END_IF;
+	    END_IF;
+	    
+	    IF "Data_SEQ".Step_Cond_Cycle_L[10]
+	    THEN
+	        #wait_5s_On := FALSE;
+	        "Data_SEQ".Step_Cond_Cycle_L[9] := FALSE;
+	        #wait_5s_On_1 := TRUE;
+	        IF #"wait 5-1".Q
+	        THEN
+	            IF "Data_Option_Code"."OP[34]_PT5"
+	            THEN
+	                "Data_Analog_Alarm".AI4_1_LOW_VACUUM_PT5_L_F.Enable_1 := TRUE;
+	                
+	                #wait_1s_On := TRUE;
+	                IF #"wait 1".Q
+	                THEN
+	                    "Data_SEQ".Step_Cond_Cycle_L[11] := TRUE;
+	                END_IF;
+	            ELSE
+	                "Data_SEQ".Step_Cond_Cycle_L[11] := TRUE;
+	            END_IF;
+	        END_IF;
+	    END_IF;
+	    
+	    IF "Data_SEQ".Step_Cond_Cycle_L[11]
+	    THEN
+	        IF "Data_Option_Code"."OP[34]_PT5"
+	        THEN
+	            "Data_Analog_Alarm".AI4_1_LOW_VACUUM_PT5_L_F.Enable_1 := FALSE;
+	        END_IF;
+	        #wait_1s_On := FALSE;
+	        #wait_5s_On_1 := FALSE;
+	        "Data_SEQ".Step_Cond_Cycle_L[10] := FALSE;
+	        "Data_Valve_Out".V6_L.Auto.Prem_1 := TRUE;
+	        #wait_5s_On := TRUE;
+	        IF #"wait 5".Q
+	        THEN
+	            "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".Enable_1 := TRUE;
+	            
+	            #wait_1s_On := TRUE;
+	            "Data_SEQ".Step_Cond_Cycle_L[12] := TRUE;
+	        END_IF;
+	    END_IF;
+	    
+	    IF "Data_SEQ".Step_Cond_Cycle_L[12] AND #"wait 1".Q
+	    THEN
+	        #wait_5s_On := FALSE;
+	        "Data_SEQ".Step_Cond_Cycle_L[11] := FALSE;
+	        
+	        IF "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".SD_AL = FALSE
+	        THEN
+	            "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".Enable_1 := FALSE;
+	        END_IF;
+	        "Data_Valve_Out".V2_L.Auto.Prem_1 := TRUE;
+	        #wait_5s_On_1 := TRUE;
+	        "Data_SEQ".Step_Cond_Cycle_L[13] := TRUE;
+	    END_IF;
+	    
+	    
+	    IF "Data_SEQ".Step_Cond_Cycle_L[13] AND #"wait 5-1".Q
+	    THEN
+	        #wait_1s_On := FALSE;
+	        "Data_SEQ".Step_Cond_Cycle_L[12] := FALSE;
+	        "Data_Valve_Out".V2_L.Auto.Prem_1 := FALSE;
+	        
+	        #wait_2s_On := TRUE;
+	        IF #"wait 2".Q
+	        THEN
+	            "Data_Valve_Out".V6_L.Auto.Prem_1 := FALSE;
+	            
+	            "Data_SEQ".Step_Cond_Cycle_L[14] := TRUE;
+	        END_IF;
+	    END_IF;
+	    
+	    IF "Data_SEQ".Step_Cond_Cycle_L[14]
+	    THEN
+	        #wait_2s_On := FALSE;
+	        #wait_5s_On_1 := FALSE;
+	        "Data_SEQ".Step_Cond_Cycle_L[13] := FALSE;
+	        #wait_2s_On_1 := TRUE;
+	        IF #"wait 2-1".Q
+	        THEN
+	           
+	            IF "Data_Option_Code"."OP[69]V24"
+	            THEN
+	                "Data_Valve_Out".V24.Auto.Prem_1 := false;
+	                #wait_3s_On := TRUE;
+	                IF #"wait 3".Q
+	                THEN
+	                    "Data_Valve_Out".V7_L.Auto.Prem_1 := FALSE;
+	                    "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".Enable_1 := TRUE;
+	                    "Data_SEQ".Step_Cond_Cycle_L[15] := TRUE;
+	                END_IF;
+	            ELSE
+	                "Data_Valve_Out".V7_L.Auto.Prem_1 := FALSE;
+	                "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".Enable_1 := TRUE;
+	                "Data_SEQ".Step_Cond_Cycle_L[15] := TRUE;
+	            END_IF;
+	           
+	        END_IF;
+	    END_IF;
+	    
+	    IF "Data_SEQ".Step_Cond_Cycle_L[15]
+	    THEN
+	        #wait_3s_On := FALSE;
+	        #wait_2s_On_1 := FALSE;
+	        "Data_SEQ".Step_Cond_Cycle_L[14] := FALSE;
+	        #wait_2s_On := TRUE;
+	        IF #"wait 2".Q
+	        THEN
+	            IF "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".SD_AL = FALSE
+	            THEN
+	                "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".Enable_1 := FALSE;
+	            END_IF;
+	            
+	            "Data_SEQ".Step_Cond_Cycle_L[16] := TRUE;
+	        END_IF;
+	    END_IF;
+	    
+	    IF "Data_SEQ".Step_Cond_Cycle_L[16]
+	    THEN
+	        #wait_2s_On := FALSE;
+	        "Data_SEQ".Step_Cond_Cycle_L[15] := FALSE;
+	        //執行完 CONDITION CYCLES 跳出
+	        IF "Data_SEQ".Subcycle_Cond_CyCle_L.Cycles.QU
+	        THEN
+	            "Data_SEQ".Subcycle_Cond_CyCle_L.Cycles_Res := TRUE;
+	            "Data_SEQ".Subcycle_Cond_CyCle_L.Cycles_Start := FALSE;
+	            
+	            FOR #X := 0 TO 100 DO
+	                "Data_SEQ".Step_Cond_Cycle_L[#X] := 0;
+	            END_FOR;
+	            
+	            "Data_SEQ".Subcycle_Cond_CyCle_L.END := TRUE;
+	            
+	            //未執行完 跳回CONDITION_CYCLES_L 第0步
+	        ELSE
+	            "Data_SEQ".Subcycle_Cond_CyCle_L.Cycles_Start := FALSE;
+	            "Data_SEQ".Step_Cond_Cycle_L[0] := TRUE;
+	        END_IF;
+	    END_IF;
+	END_REGION
+	
+	//////////////////////////////// 以上為 CONDITION CYCLES程序//////////////////////////////////////////////////
+END_FUNCTION_BLOCK
+

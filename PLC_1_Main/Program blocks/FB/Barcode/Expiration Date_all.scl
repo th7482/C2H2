@@ -1,0 +1,78 @@
+﻿FUNCTION_BLOCK "Expiration Date_all"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+
+BEGIN
+	"Expiration Date"(Enable := "Data_System time".Left1_Enable,
+	                  "Current Year" := "Data_System time"."Current Date"[0],
+	                  "Current Month" := "Data_System time"."Current Date"[1],
+	                  "Current Date" := "Data_System time"."Current Date"[2],
+	                  EXP_Year := "Data_System time"."L1_EXP Date_1"[0],
+	                  EXP_Month := "Data_System time"."L1_EXP Date_1"[1],
+	                  EXP_Date := "Data_System time"."L1_EXP Date_1"[2],
+	                  "Expiration date Alarm" := "Data_Internal_Flag_and_Alarm"."IAlarm[22]_Expiration date 1st notice Left source".Trigger);
+	"Expiration Date"(Enable := "Data_System time".Left1_Enable,
+	                  "Current Year" := "Data_System time"."Current Date"[0],
+	                  "Current Month" := "Data_System time"."Current Date"[1],
+	                  "Current Date" := "Data_System time"."Current Date"[2],
+	                  EXP_Year := "Data_System time"."L1_EXP Date_2"[0],
+	                  EXP_Month := "Data_System time"."L1_EXP Date_2"[1],
+	                  EXP_Date := "Data_System time"."L1_EXP Date_2"[2],
+	                  "Expiration date Alarm" := "Data_Internal_Flag_and_Alarm"."IAlarm[23]_Expiration date 2nd notice Left source".Trigger);
+	"Expiration Date"(Enable := "Data_System time".Right1_Enable,
+	                  "Current Year" := "Data_System time"."Current Date"[0],
+	                  "Current Month" := "Data_System time"."Current Date"[1],
+	                  "Current Date" := "Data_System time"."Current Date"[2],
+	                  EXP_Year := "Data_System time"."R1_EXP Date_1"[0],
+	                  EXP_Month := "Data_System time"."R1_EXP Date_1"[1],
+	                  EXP_Date := "Data_System time"."R1_EXP Date_1"[2],
+	                  "Expiration date Alarm" := "Data_Internal_Flag_and_Alarm"."IAlarm[25]_Expiration date 1st notice Right source".Trigger);
+	"Expiration Date"(Enable := "Data_System time".Right1_Enable,
+	                  "Current Year" := "Data_System time"."Current Date"[0],
+	                  "Current Month" := "Data_System time"."Current Date"[1],
+	                  "Current Date" := "Data_System time"."Current Date"[2],
+	                  EXP_Year := "Data_System time"."R1_EXP Date_2"[0],
+	                  EXP_Month := "Data_System time"."R1_EXP Date_2"[1],
+	                  EXP_Date := "Data_System time"."R1_EXP Date_2"[2],
+	                  "Expiration date Alarm" := "Data_Internal_Flag_and_Alarm"."IAlarm[26]_Expiration date 2nd notice Right source".Trigger);
+	
+	// IF "Data_System time".Left1_Enable = FALSE
+	//     OR "Data_System time".Left1_Confirm = TRUE
+	// THEN
+	//     "Data_Internal_Flag_and_Alarm"."IAlarm[22]_Expiration date 1st notice Left source".Trigger := FALSE;
+	//     "Data_Internal_Flag_and_Alarm"."IAlarm[23]_Expiration date 2nd notice Left source".Trigger := FALSE;
+	// END_IF;
+	
+	
+	
+	// IF "Data_System time".Right1_Enable = FALSE
+	//     OR "Data_System time".Right1_Confirm = TRUE
+	// THEN
+	//     "Data_Internal_Flag_and_Alarm"."IAlarm[25]_Expiration date 1st notice Right source".Trigger := FALSE;
+	//     "Data_Internal_Flag_and_Alarm"."IAlarm[26]_Expiration date 2nd notice Right source".Trigger := FALSE;
+	// END_IF;
+	
+	IF "Data_System time".Left1_Enable
+	THEN
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[22]_Expiration date 1st notice Left source".Enable_1 := TRUE;
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[23]_Expiration date 2nd notice Left source".Enable_1 := TRUE;
+	ELSE
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[22]_Expiration date 1st notice Left source".Enable_1 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[23]_Expiration date 2nd notice Left source".Enable_1 := FALSE;
+	END_IF;
+	
+	IF "Data_System time".Right1_Enable
+	THEN
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[25]_Expiration date 1st notice Right source".Enable_3 := TRUE;
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[26]_Expiration date 2nd notice Right source".Enable_3 := TRUE;
+	ELSE
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[25]_Expiration date 1st notice Right source".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[26]_Expiration date 2nd notice Right source".Enable_3 := FALSE;
+	END_IF;
+	
+	
+	    
+	
+	
+END_FUNCTION_BLOCK
+

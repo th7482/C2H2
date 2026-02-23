@@ -1,0 +1,162 @@
+﻿FUNCTION "Alarm_Output_AI_BOX_VLOW" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      Side : Int;   // 0: L 1:R
+   END_VAR
+
+   VAR_OUTPUT 
+      "SD Alarm Display" : Bool;
+      "FT Alarm Display" : Bool;
+   END_VAR
+
+   VAR_IN_OUT 
+      "Analog AL data" : "Analog Alarm Data type";
+      ACK_matrix : Bool;
+      Test_Button : Bool;
+      Cross_Bit : Bool;
+      Cross_Delay_Bit : Bool;
+      Cross_Stop_Bit : Bool;
+   END_VAR
+
+
+BEGIN
+	
+	IF "Data_ModBusData"."MB[751].12_HMI_Test_Comm_Button" = FALSE
+	THEN
+	    
+	    #Test_Button := FALSE;
+	    
+	    IF #"Analog AL data".SD_AL = TRUE
+	        OR #"Analog AL data".FT_AL = TRUE
+	    THEN
+	        IF #"Analog AL data".SD_AL = TRUE
+	        THEN
+	            #Cross_Bit := TRUE;
+	            #Cross_Delay_Bit := TRUE;
+	            
+	            IF #Side = 0
+	            THEN
+	                IF "Data_SEQ".Crossover_delay_L.Q
+	                THEN
+	                    "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1" := TRUE;
+	                    "Data_ModBusData"."MB[760].9_Total_Shutdown_Alarm_#2" := TRUE;
+	                    #"SD Alarm Display" := TRUE;
+	                END_IF;
+	            END_IF;
+	            
+	            IF #Side = 1
+	            THEN
+	                IF "Data_SEQ".Crossover_delay_R.Q
+	                THEN
+	                    "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3" := TRUE;
+	                    "Data_ModBusData"."MB[760].11_Total_Shutdown_Alarm_#4" := TRUE;
+	                    #"SD Alarm Display" := TRUE;
+	                END_IF;
+	            END_IF;
+	            
+	            
+	            
+	        END_IF;
+	        IF #"Analog AL data".FT_AL = TRUE
+	        THEN
+	            IF #Side = 0
+	            THEN
+	                "Data_ModBusData"."MB[761].8_Total_Fault_Alarm_#1" := TRUE;
+	                "Data_ModBusData"."MB[761].9_Total_Fault_Alarm_#2" := TRUE;
+	            END_IF;
+	            IF #Side = 1
+	            THEN
+	                "Data_ModBusData"."MB[761].10_Total_Fault_Alarm_#3" := TRUE;
+	                "Data_ModBusData"."MB[761].11_Total_Fault_Alarm_#4" := TRUE;
+	            END_IF;
+	            
+	            #"FT Alarm Display" := TRUE;
+	            
+	            IF "Data_Option_Code"."OP[45]_X-Logix" = FALSE
+	            THEN
+	                #Cross_Delay_Bit := TRUE;
+	                #Cross_Bit := true;
+	                
+	                IF #Side = 0
+	                THEN
+	                    IF "Data_MODE".RIGHT.MODE.STATUS <> 25
+	                    THEN
+	                        IF "Data_SEQ"."Not_In_Standby_working_L" = FALSE
+	                        THEN
+	                            #Cross_Stop_Bit := true;
+	                        END_IF;
+	                    ELSE
+	                        IF "Data_SEQ".Crossover_delay_L.Q
+	                        THEN
+	                            IF "Data_SEQ".Not_In_Standby_working_L = FALSE
+	                            THEN
+	                                #Cross_Stop_Bit := true;
+	                                
+	                            END_IF;
+	                        END_IF;
+	                        
+	                    END_IF;
+	                END_IF;
+	                
+	                IF #Side = 1
+	                THEN
+	                    
+	                    IF "Data_MODE".LEFT.MODE.STATUS <> 25
+	                    THEN
+	                        IF "Data_SEQ"."Not_In_Standby_working_R" = FALSE
+	                        THEN
+	                            #Cross_Stop_Bit := true;
+	                            
+	                        END_IF;
+	                    ELSE
+	                        IF "Data_SEQ".Crossover_delay_R.Q AND "V3_L"
+	                        THEN
+	                            IF "Data_SEQ"."Not_In_Standby_working_R" = FALSE
+	                            THEN
+	                                #Cross_Stop_Bit := true;
+	                            END_IF;
+	                        END_IF;
+	                        
+	                    END_IF;
+	                END_IF;
+	            END_IF;
+	            
+	        END_IF;
+	        IF #ACK_matrix = FALSE
+	        THEN
+	            "Data_ModBusData"."MB[752].8_HMI_Alarm_Ack" := FALSE;
+	            #ACK_matrix := TRUE;
+	        END_IF;
+	    END_IF;
+	    
+	    
+	    
+	ELSE
+	    IF #"Test_Button" = TRUE
+	    THEN
+	        IF #"Analog AL data"."Alarm Type" = 0
+	        THEN
+	            "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1" := TRUE;
+	            "Data_ModBusData"."MB[760].9_Total_Shutdown_Alarm_#2" := TRUE;
+	            "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3" := TRUE;
+	            "Data_ModBusData"."MB[760].11_Total_Shutdown_Alarm_#4" := TRUE;
+	            #"SD Alarm Display" := TRUE;
+	        ELSIF
+	            #"Analog AL data"."Alarm Type" = 1
+	        THEN
+	            "Data_ModBusData"."MB[761].8_Total_Fault_Alarm_#1" := TRUE;
+	            "Data_ModBusData"."MB[761].9_Total_Fault_Alarm_#2" := TRUE;
+	            "Data_ModBusData"."MB[761].10_Total_Fault_Alarm_#3" := TRUE;
+	            "Data_ModBusData"."MB[761].11_Total_Fault_Alarm_#4" := TRUE;
+	            #"FT Alarm Display" := TRUE;
+	        END_IF;
+	    END_IF;
+	END_IF;
+	    
+	
+	
+	
+	
+END_FUNCTION
+

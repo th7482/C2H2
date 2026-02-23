@@ -1,0 +1,720 @@
+﻿FUNCTION_BLOCK "Reset"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR 
+      "UVIR wait" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      wait_1s_On { S7_SetPoint := 'True'} : Bool;
+      "wait 0.8" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 0.5" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      wait_08s_On { S7_SetPoint := 'True'} : Bool;
+      wait_05s_On { S7_SetPoint := 'True'} : Bool;
+   END_VAR
+
+   VAR_TEMP 
+      X : Int;
+   END_VAR
+
+
+BEGIN
+	#"wait 0.8".TON(IN := #wait_08s_On,
+	                PT := T#1S);
+	IF "Data_ModBusData"."MB[752].9_HMI_Alarm_Reset"
+	THEN
+	    
+	    "Data_SEQ".Crossover_Logic_L := FALSE;
+	    "Data_SEQ".Crossover_Logic_R := FALSE;
+	    "AUTOCROSSOVER_L" := FALSE;
+	    "AUTOCROSSOVER_R" := FALSE;
+	    "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1" := FALSE;
+	    "Data_ModBusData"."MB[760].9_Total_Shutdown_Alarm_#2" := FALSE;
+	    "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3" := FALSE;
+	    "Data_ModBusData"."MB[760].11_Total_Shutdown_Alarm_#4" := FALSE;
+	    "Data_ModBusData"."MB[760].12_Total_SD_AL_HMI" := FALSE;
+	    
+	    "Data_ModBusData"."MB[761].8_Total_Fault_Alarm_#1" := FALSE;
+	    "Data_ModBusData"."MB[761].9_Total_Fault_Alarm_#2" := FALSE;
+	    "Data_ModBusData"."MB[761].10_Total_Fault_Alarm_#3" := FALSE;
+	    "Data_ModBusData"."MB[761].11_Total_Fault_Alarm_#4" := FALSE;
+	    "Data_ModBusData"."MB[761].12_Total_FT_AL_HMI" := FALSE;
+	    
+	    REGION DI_SD RESET
+	        "Data_Digital_Alarm".Emergency_Stop.SD_AL := FALSE;
+	        "Data_Digital_Alarm".Remote_Shutdown.SD_AL := false;
+	        "Data_Digital_Alarm".Hardwire_Shutdown.SD_AL := false;
+	        "Data_Digital_Alarm".VENT_UNAVAILABLE.SD_AL := false;
+	        
+	        "Data_Digital_Alarm".Z_Purge.SD_AL := false;
+	        "Data_Digital_Alarm".Low_Pneumatics.SD_AL := false;
+	        "Data_Digital_Alarm".Excess_Flow_L.SD_AL := false;
+	        "Data_Digital_Alarm".Excess_Flow_R.SD_AL := false;
+	        "Data_Digital_Alarm".Low_Exhaust_L.SD_AL := false;
+	        "Data_Digital_Alarm".Uvir_Fault_L.SD_AL := false;
+	        "Data_Digital_Alarm".High_Temperature_L.SD_AL := false;
+	        
+	        
+	        
+	        "Data_Digital_Alarm".ARS_Clock_IN.SD_AL := false;
+	        "Data_Digital_Alarm".Life_Safety_L.SD_AL := false;
+	        "Data_Digital_Alarm".Uvir_Fault_R.SD_AL := false;
+	        "Data_Digital_Alarm".High_Temperature_R.SD_AL := false;
+	        "Data_Digital_Alarm".Low_Exhaust_R.SD_AL := false;
+	    
+	        
+	        
+	        "Data_Digital_Alarm".Life_Safety_R.SD_AL := false;
+	        "Data_Digital_Alarm".POWER_SUPPLY_1.SD_AL := false;
+	      
+	    
+	        
+	        "Data_ModBusData"."MB[751].0_HMI_Test_GLOBAL_SHUTDOWN_ALM" := FALSE;
+	        
+	        
+	        
+	            "Data_Digital_Alarm".Door_Open_L.SD_AL := FALSE;
+	        
+	            "Data_Digital_Alarm".Door_Open_R.SD_AL := FALSE;
+	        
+	        
+	            "Data_Digital_Alarm".REMOTE_V29.SD_AL := FALSE;
+	            "Data_Digital_Alarm".REMOTE_V29_1.SD_AL := FALSE;
+	            "Data_Digital_Alarm".REMOTE_V29_2.SD_AL := FALSE;
+	            "Data_Digital_Alarm".REMOTE_V29_3.SD_AL := FALSE;
+	        
+	        
+	        
+	    END_REGION
+	    
+	    REGION DI_FT RESET
+	        // Statement section REGION
+	        "Data_Digital_Alarm".Remote_Shutdown.FT_AL := false;
+	        "Data_Digital_Alarm".VENT_UNAVAILABLE.FT_AL := false;
+	        "Data_Digital_Alarm".Emergency_Stop.FT_AL := false;
+	        "Data_Digital_Alarm".Z_Purge.FT_AL := false;
+	        "Data_Digital_Alarm".Low_Pneumatics.FT_AL := false;
+	        "Data_Digital_Alarm".Excess_Flow_L.FT_AL := false;
+	        "Data_Digital_Alarm".Excess_Flow_R.FT_AL := false;
+	        "Data_Digital_Alarm".Low_Exhaust_L.FT_AL := false;
+	        "Data_Digital_Alarm".Uvir_Fault_L.FT_AL := false;
+	        "Data_Digital_Alarm".High_Temperature_L.FT_AL := false;
+	        
+	        "Data_ModBusData"."MB[751].1_HMI_Test_GLOBAL_Fault_ALM" := FALSE;
+	        
+	        "Data_Digital_Alarm".ARS_Clock_IN.FT_AL := false;
+	        "Data_Digital_Alarm".Life_Safety_L.FT_AL := false;
+	        "Data_Digital_Alarm".Uvir_Fault_R.FT_AL := false;
+	        "Data_Digital_Alarm".High_Temperature_R.FT_AL := false;
+	        "Data_Digital_Alarm".Low_Exhaust_R.FT_AL := false;
+	        "Data_Digital_Alarm".Hardwire_Shutdown.FT_AL := false;
+	        
+	        
+	        "Data_Digital_Alarm".Life_Safety_R.FT_AL := false;
+	        "Data_Digital_Alarm".POWER_SUPPLY_1.FT_AL := false;
+	      
+	    
+	        "Data_Digital_Alarm".Door_Open_L.FT_AL := FALSE;
+	      
+	        "Data_Digital_Alarm".Door_Open_R.FT_AL := FALSE;
+	       
+	        
+	        "Data_Digital_Alarm".REMOTE_V29.FT_AL := FALSE;
+	        "Data_Digital_Alarm".REMOTE_V29_1.FT_AL := FALSE;
+	        "Data_Digital_Alarm".REMOTE_V29_2.FT_AL := FALSE;
+	        "Data_Digital_Alarm".REMOTE_V29_3.FT_AL := FALSE;
+	        
+	       
+	        
+	    END_REGION
+	    
+	    
+	    REGION AI_SD RESET
+	        // Statement section REGION
+	        // 
+	        
+	        
+	        REGION V_Low alarm Reset
+	            // Statement section REGION
+	            // 
+	            "Data_ModBusData"."MB[982].9_AI1_2_V_LOW_PROCESS_CYL_PT1_L_F_SD_AL" := FALSE;
+	            "Data_ModBusData"."MB[988].9_AI1_2_V_LOW_PROCESS_CYL_PT1_L_F_FT_AL" := FALSE;
+	            
+	            "Data_ModBusData"."MB[982].5_AI2_5_V_LOW_PROCESS_DEL_PT2_L_F_SD_AL" := FALSE;
+	            "Data_ModBusData"."MB[988].5_AI2_5_V_LOW_PROCESS_DEL_PT2_L_F_FT_AL" := FALSE;
+	            "Data_ModBusData"."MB[983].14_AI3_2_V_LOW_CYL_WEIGHT_SCALE_L_F_SD_AL" := FALSE;
+	            "Data_ModBusData"."MB[989].14_AI3_2_V_LOW_CYL_WEIGHT_SCALE_L_F_FT_AL" := FALSE;
+	            
+	            "Data_ModBusData"."MB[983].4_AI5_2_V_LOW_PROCESS_CYL_PT1_R_F_SD_AL" := FALSE;
+	            "Data_ModBusData"."MB[989].4_AI5_2_V_LOW_PROCESS_CYL_PT1_R_F_FT_AL" := FALSE;
+	            
+	            "Data_ModBusData"."MB[984].0_AI6_5_V_LOW_PROCESS_DEL_PT2_R_F_SD_AL" := FALSE;
+	            "Data_ModBusData"."MB[990].0_AI6_5_V_LOW_PROCESS_DEL_PT2_R_F_FT_AL" := FALSE;
+	            
+	            
+	            "Data_ModBusData"."MB[985].9_AI7_2_V_LOW_CYL_WEIGHT_SCALE_R_F_SD_AL" := FALSE;
+	            "Data_ModBusData"."MB[991].9_AI7_2_V_LOW_CYL_WEIGHT_SCALE_R_F_FT_AL" := FALSE;
+	            
+	            
+	            
+	            "Data_Analog_Alarm"."AI3_4_Hi_CYL_WEIGHT_SCALE-L_F".FT_AL := FALSE;
+	            "Data_Analog_Alarm"."AI7_4_Hi_CYL_WEIGHT_SCALE-R_F".FT_AL := FALSE;
+	        
+	            
+	            
+	        END_REGION
+	        
+	        "Data_Analog_Alarm"."AI1_1_LOW_PROCESS_CYL_PT1-L_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_2_V_LOW_PROCESS_CYL_PT1-L_F".SD_AL := FALSE;
+	        
+	        "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_4_LOW_PURGE_PRES_PT1-L_S".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_5_HIGH_PRESS_PT1-L_S".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_6_LOW_HP_PURGE_PT1-L_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_7_RgtSideNotInStdby_PT1-L_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_8_VALVE_4_LOCK-OUT_PT1-L_NL".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_9_Valve 5_Lock-Out _PT1-L_NL".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_10_HIGH_HP_PURGE_PT1-L_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_17_OVERLAP_PID-L_PT1-L_SC".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_18_V3_OPEN_OVRLP-L_PT1-L_SC".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_1_HIGH_PROCESS_DEL_PT2-L_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_2_LOW_PROCESS_DEL_PT2-L_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_5_V_LOW_PROCESS_DEL_PT2-L_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_6_RgtSideNotInStdby_PT2-L_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_7_V_HIGH_PROCESS_DEL_PT2-L_S".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_8_VACUUM_CHECK_PT2-L_NL".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_9_V3_ACTUATING_CHECK_PT2-L_NL".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_10_PT2_PURGE_CHECK_PT2-L_NL".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_11_V_HI_PROC_DEL_USER_PT2-L_S".SD_AL := FALSE;
+	     
+	        "Data_Analog_Alarm"."AI3_1_LOW_CYL_WEIGHT_SCALE-L_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI3_2_V_LOW_CYL_WEIGHT_SCALE-L_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI3_3_RgtSideNotInStdby_SCALE-L_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI4_1_LOW_VACUUM_PT5_L_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI4_2_HI_VENT_PRESS_PT5_L_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI4_3_V5_OPEN_PT5_L_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_1_LOW_PROCESS_CYL_PT1-R_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_2_V_LOW_PROCESS_CYL_PT1-R_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_3_LOW_VACUUM_PT1-R_NL".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_4_LOW_PURGE_PRES_PT1-R_S".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_5_HIGH_PRESS_PT1-R_S".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_6_LOW HP PURGE PT1-R_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_7_LeftSideNotInStdby_PT1-R_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_8_VALVE_4/5_LOCK-OUT_PT1-R_NL".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_9_Valve_5_LockOut _PT1-R_NL".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_10_HIGH_HP_PURGE_PT1-R_F".SD_AL := FALSE;
+	  
+	        "Data_Analog_Alarm"."AI6_1_HIGH_PROCESS_DEL_PT2-R_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI6_2_LOW_PROCESS_DEL_PT2-R_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI6_3_LOW_VACUUM_PT2-R_S".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI6_5_V_LOW_PROCESS_DEL_PT2-R_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI6_6_LftSideNotInStdby_PT2-R_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI6_7_V_HIGH_PROCESS_DEL_PT2-R_S".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI6_8_VACUUM_CHECK_PT2-R_NL".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI6_9_V3_ACTUATING_CHECK_PT2-R_NL".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI6_10_PT2_PURGE_CHECK_PT2-R_NL".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI6_11_V_HI_PROC_DEL_USER_PT2-R_S".SD_AL := FALSE;
+	      
+	        "Data_Analog_Alarm"."AI7_1_LOW_CYL_WEIGHT_SCALE-R_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI7_2_V_LOW_CYL_WEIGHT_SCALE-R_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI7_3_LeftSideNotInStdby_SCALE-R_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI8_1_LOW_PURGE_DEL_PT8_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI8_2_HIGH_PURGE_DEL_PT8_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI8_3_HI_BACK_PRESS_PT8_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI8_4_V_HI_BACK_PRES_PT8_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI8_5_LOW_VACUUM_PT8_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI8_6_LOW_HP_PURGE_PT8_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI9_1_LOW_PURGE_CYL_PT3_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI9_2_V_LOW_PURGE_CYL_PT3_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI10_1_LOW_PURGE_DEL_PT4_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI10_2_HIGH_PURGE_DEL_PT4_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI10_3_HIGH_PRESSURE_PT4_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI10_4_V_HIGH_PRESS_PT4_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI11_1_LOW_VACUUM_PT5-R_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI11_2_HI_VENT_PRESS_PT5-R_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI11_3_V5_OPEN_PT5-R_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI12_1_LOW_PRESSURE_PT9_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI12_2_HIGH_PRESSURE_PT9_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI12_3_VHIGH_PRESSURE_PT9_S".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI15_1_LOW_PRESSURE_PT9-R_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI15_2_HIGH_PRESSURE_PT9-R_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI15_3_VHIGH_PRESSURE_PT9-R_S".SD_AL := FALSE;
+	        
+	        "Data_Analog_Alarm".AI13_1_HIGH_PRESSURE_PT11L_F.SD_AL := FALSE;
+	        "Data_Analog_Alarm".AI14_1_HIGH_PRESSURE_PT11R_F.SD_AL := FALSE;
+	        
+	       
+	        
+	        "Data_Analog_Alarm".AI20_1_HIGH_INTERSTAGE_PT10L_F.SD_AL := FALSE;
+	        "Data_Analog_Alarm".AI20_2_V_HIGH_INTERSTAGE_PT10L_S.SD_AL := FALSE;
+	        "Data_Analog_Alarm".AI21_1_HIGH_INTERSTAGE_PT10R_F.SD_AL := FALSE;
+	        "Data_Analog_Alarm".AI21_2_V_HIGH_INTERSTAGE_PT10R_S.SD_AL := FALSE;
+	        
+	        
+	        
+	        "Data_Analog_Alarm"."AI3_4_Hi_CYL_WEIGHT_SCALE-L_F".SD_AL := FALSE;
+	        "Data_Analog_Alarm"."AI7_4_Hi_CYL_WEIGHT_SCALE-R_F".SD_AL := FALSE;
+	
+	        
+	        REGION AI Overload reset
+	            "Data_Analog_Data".AI1_PT1_L.Error := FALSE;
+	            "Data_Analog_Data".AI2_PT2_L.Error := FALSE;
+	            "Data_Analog_Data".AI3_SCALE_L.Error := FALSE;
+	            "Data_Analog_Data".AI4_PT5_L.Error := FALSE;
+	            "Data_Analog_Data".AI5_PT1_R.Error := FALSE;
+	            "Data_Analog_Data".AI6_PT2_R.Error := FALSE;
+	            
+	            "Data_Analog_Data".AI7_SCALE_R.Error := FALSE;
+	            "Data_Analog_Data".AI8_PT8.Error := FALSE;
+	            "Data_Analog_Data".AI9_PT3.Error := FALSE;
+	            "Data_Analog_Data".AI10_PT4.Error := FALSE;
+	            "Data_Analog_Data".AI11_PT5_R.Error := FALSE;
+	            "Data_Analog_Data".AI12_PT9.Error := FALSE;
+	            "Data_Analog_Data".AI13_PT11_L.Error := FALSE;
+	            "Data_Analog_Data".AI14_PT11_R.Error := FALSE;
+	            "Data_Analog_Data".AI20_PT10_L.Error := FALSE;
+	            "Data_Analog_Data".AI21_PT10_R.Error := FALSE;
+	            
+	            
+	            "Data_ModBusData"."MB[784].0_PT1_L_ERROR" := FALSE;
+	            "Data_ModBusData"."MB[784].1_PT2_L_ERROR" := FALSE;
+	            "Data_ModBusData"."MB[784].2_SCALE_L_ERROR" := FALSE;
+	            "Data_ModBusData"."MB[784].3_PT5_L_ERROR" := FALSE;
+	            "Data_ModBusData"."MB[785].10_PT5_R_ERROR" := FALSE;
+	            "Data_ModBusData"."MB[784].4_PT1_R_ERROR" := FALSE;
+	            "Data_ModBusData"."MB[784].5_PT2_R_ERROR" := FALSE;
+	            "Data_ModBusData"."MB[784].6_SCALE_R_ERROR" := FALSE;
+	            "Data_ModBusData"."MB[784].7_PT8_ERROR" := FALSE;
+	            "Data_ModBusData"."MB[785].8_PT3_ERROR" := FALSE;
+	            "Data_ModBusData"."MB[785].9_PT4_ERROR" := FALSE;
+	            "Data_ModBusData"."MB[785].11_PT9_ERROR" := FALSE;
+	            "Data_ModBusData"."MB[785].14_PT10_L_ERROR" := FALSE;
+	            "Data_ModBusData"."MB[785].15_PT10_R_ERROR" := FALSE;
+	            "Data_ModBusData"."MB[785].12_PT11_L_ERROR" := FALSE;
+	            "Data_ModBusData"."MB[785].13_PT11_R_ERROR" := FALSE;
+	        END_REGION
+	        
+	        
+	        
+	        
+	    END_REGION
+	    
+	    REGION AI_FT RESET
+	        // Statement section REGION
+	        "Data_Analog_Alarm"."AI1_1_LOW_PROCESS_CYL_PT1-L_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_2_V_LOW_PROCESS_CYL_PT1-L_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_4_LOW_PURGE_PRES_PT1-L_S".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_5_HIGH_PRESS_PT1-L_S".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_6_LOW_HP_PURGE_PT1-L_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_7_RgtSideNotInStdby_PT1-L_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_8_VALVE_4_LOCK-OUT_PT1-L_NL".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_9_Valve 5_Lock-Out _PT1-L_NL".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_10_HIGH_HP_PURGE_PT1-L_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_17_OVERLAP_PID-L_PT1-L_SC".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI1_18_V3_OPEN_OVRLP-L_PT1-L_SC".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_1_HIGH_PROCESS_DEL_PT2-L_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_2_LOW_PROCESS_DEL_PT2-L_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_5_V_LOW_PROCESS_DEL_PT2-L_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_6_RgtSideNotInStdby_PT2-L_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_7_V_HIGH_PROCESS_DEL_PT2-L_S".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_8_VACUUM_CHECK_PT2-L_NL".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_9_V3_ACTUATING_CHECK_PT2-L_NL".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_10_PT2_PURGE_CHECK_PT2-L_NL".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI2_11_V_HI_PROC_DEL_USER_PT2-L_S".FT_AL := FALSE;
+	  
+	        "Data_Analog_Alarm"."AI3_1_LOW_CYL_WEIGHT_SCALE-L_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI3_2_V_LOW_CYL_WEIGHT_SCALE-L_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI3_3_RgtSideNotInStdby_SCALE-L_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI4_1_LOW_VACUUM_PT5_L_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI4_2_HI_VENT_PRESS_PT5_L_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI4_3_V5_OPEN_PT5_L_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_1_LOW_PROCESS_CYL_PT1-R_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_2_V_LOW_PROCESS_CYL_PT1-R_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_3_LOW_VACUUM_PT1-R_NL".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_4_LOW_PURGE_PRES_PT1-R_S".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_5_HIGH_PRESS_PT1-R_S".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_6_LOW HP PURGE PT1-R_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_7_LeftSideNotInStdby_PT1-R_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_8_VALVE_4/5_LOCK-OUT_PT1-R_NL".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_9_Valve_5_LockOut _PT1-R_NL".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI5_10_HIGH_HP_PURGE_PT1-R_F".FT_AL := FALSE;
+	      
+	        "Data_Analog_Alarm"."AI6_1_HIGH_PROCESS_DEL_PT2-R_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI6_2_LOW_PROCESS_DEL_PT2-R_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI6_3_LOW_VACUUM_PT2-R_S".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI6_5_V_LOW_PROCESS_DEL_PT2-R_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI6_6_LftSideNotInStdby_PT2-R_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI6_7_V_HIGH_PROCESS_DEL_PT2-R_S".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI6_8_VACUUM_CHECK_PT2-R_NL".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI6_9_V3_ACTUATING_CHECK_PT2-R_NL".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI6_10_PT2_PURGE_CHECK_PT2-R_NL".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI6_11_V_HI_PROC_DEL_USER_PT2-R_S".FT_AL := FALSE;
+	      
+	        "Data_Analog_Alarm"."AI7_1_LOW_CYL_WEIGHT_SCALE-R_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI7_2_V_LOW_CYL_WEIGHT_SCALE-R_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI7_3_LeftSideNotInStdby_SCALE-R_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI8_1_LOW_PURGE_DEL_PT8_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI8_2_HIGH_PURGE_DEL_PT8_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI8_3_HI_BACK_PRESS_PT8_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI8_4_V_HI_BACK_PRES_PT8_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI8_5_LOW_VACUUM_PT8_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI8_6_LOW_HP_PURGE_PT8_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI9_1_LOW_PURGE_CYL_PT3_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI9_2_V_LOW_PURGE_CYL_PT3_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI10_1_LOW_PURGE_DEL_PT4_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI10_2_HIGH_PURGE_DEL_PT4_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI10_3_HIGH_PRESSURE_PT4_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI10_4_V_HIGH_PRESS_PT4_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI11_1_LOW_VACUUM_PT5-R_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI11_2_HI_VENT_PRESS_PT5-R_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI11_3_V5_OPEN_PT5-R_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI12_1_LOW_PRESSURE_PT9_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI12_2_HIGH_PRESSURE_PT9_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI12_3_VHIGH_PRESSURE_PT9_S".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI15_1_LOW_PRESSURE_PT9-R_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI15_2_HIGH_PRESSURE_PT9-R_F".FT_AL := FALSE;
+	        "Data_Analog_Alarm"."AI15_3_VHIGH_PRESSURE_PT9-R_S".FT_AL := FALSE;
+	        
+	        "Data_Analog_Alarm".AI13_1_HIGH_PRESSURE_PT11L_F.FT_AL := FALSE;
+	        "Data_Analog_Alarm".AI14_1_HIGH_PRESSURE_PT11R_F.FT_AL := FALSE;
+	        
+	     
+	        
+	        "Data_Analog_Alarm".AI20_1_HIGH_INTERSTAGE_PT10L_F.FT_AL := FALSE;
+	        "Data_Analog_Alarm".AI20_2_V_HIGH_INTERSTAGE_PT10L_S.FT_AL := FALSE;
+	        "Data_Analog_Alarm".AI21_1_HIGH_INTERSTAGE_PT10R_F.FT_AL := FALSE;
+	        "Data_Analog_Alarm".AI21_2_V_HIGH_INTERSTAGE_PT10R_S.FT_AL := FALSE;
+	        
+	        
+	        
+	    END_REGION
+	    
+	    REGION IntFlg SD RESET
+	        // Statement section REGION
+	        "Data_Internal_Flag_and_Alarm"."Flag[2]_PurgeComplete_R".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[3]_VENT_UNAVAILABLE_L".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[4]_VENT_UNAVAILABLE_R".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[5]_Internal_Flag_5".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[6]_Internal_Flag_6".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[8]_UVIR1AlarmFlag_L".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[9]_UVIR2AlarmFlag_R".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[10]_UVIR_FLAME_VERFY_L".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[11]_UVIR_FLAME_VERFY_R".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[12]_B_UDisable".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[13]_Process_Flag_L".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[14]_Process_Flag_R".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[15]_Internal_Flag_15".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[16]_HIGH_TEMPERATURE".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[17]_HIGH_TEMPERATURE_R".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[18]_V4Lock_L".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[19]_V4Lock_R".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[20]_V5Lock_L".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[21]_V5Lock_R".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[22]_LOW_VACUUM_PT2_L".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[23]_LOW_PRG_PRESS_PT2_L".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[24]_V3_NOT_ACTUATING_L".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[25]_LOW_VACUUM_PT1_L".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[26]_PrcBckgrndL".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[27]_PrcBckgrndL1".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[28]_PrcBckgrndR".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[29]_PrcBckgrndR1".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[30]_Cond_L".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[31]_Cond_R".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[32]_FirstCondPromptL".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[33]_FirstCondPromptR".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[34]_Internal_Flag_34".SD_AL := FALSE;
+	      
+	        "Data_Internal_Flag_and_Alarm"."Flag[43]_CYLHTRLeftOFF".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[44]_CYLHTRRightOff".SD_AL := FALSE;
+	       
+	        "Data_Internal_Flag_and_Alarm"."Flag[49]_CylHtrControlL".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[50]_CylHtrControlR".SD_AL := FALSE;
+	   
+	        "Data_Internal_Flag_and_Alarm"."Flag[52]_ARS_Occurred_L".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[53]_ARS_Occurred_R".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[54]_LOW_VAC_PT11_L".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[55]_LOW_VAC_PT11_R".SD_AL := FALSE;
+	        
+	        "Data_Internal_Flag_and_Alarm"."Flag[56]_Ready_to_Xver_L".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[57]_Ready_to_Xver_R".SD_AL := FALSE;
+	      
+	        "Data_Internal_Flag_and_Alarm"."Flag[60]_CrossoverInitiated".SD_AL := FALSE;
+	       
+	        "Data_Internal_Flag_and_Alarm"."Flag[69]_LOW_VACUUM_PT2_R".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[66]_LOW_PRG_PRESS_PT2_R".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[67]_V3_NOT_ACTUATING_R".SD_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[68]_LOW_VACUUM_PT1_R".SD_AL := FALSE;
+	      
+	      
+	        
+	    END_REGION
+	    
+	    REGION IntFlg FT RESET
+	        // Statement section REGION
+	        "Data_Internal_Flag_and_Alarm"."Flag[1]_PurgeComplete_L".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[2]_PurgeComplete_R".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[3]_VENT_UNAVAILABLE_L".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[4]_VENT_UNAVAILABLE_R".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[5]_Internal_Flag_5".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[6]_Internal_Flag_6".FT_AL := FALSE;
+	        
+	        "Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED".Trigger := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED".Enable_1 := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED".Enable_3 := FALSE;
+	        
+	        "Data_Internal_Flag_and_Alarm"."Flag[8]_UVIR1AlarmFlag_L".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[9]_UVIR2AlarmFlag_R".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[10]_UVIR_FLAME_VERFY_L".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[11]_UVIR_FLAME_VERFY_R".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[12]_B_UDisable".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[13]_Process_Flag_L".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[14]_Process_Flag_R".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[15]_Internal_Flag_15".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[16]_HIGH_TEMPERATURE".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[17]_HIGH_TEMPERATURE_R".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[18]_V4Lock_L".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[19]_V4Lock_R".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[20]_V5Lock_L".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[21]_V5Lock_R".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[22]_LOW_VACUUM_PT2_L".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[23]_LOW_PRG_PRESS_PT2_L".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[24]_V3_NOT_ACTUATING_L".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[25]_LOW_VACUUM_PT1_L".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[26]_PrcBckgrndL".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[27]_PrcBckgrndL1".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[28]_PrcBckgrndR".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[29]_PrcBckgrndR1".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[30]_Cond_L".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[31]_Cond_R".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[32]_FirstCondPromptL".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[33]_FirstCondPromptR".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[34]_Internal_Flag_34".FT_AL := FALSE;
+	       
+	  
+	        "Data_Internal_Flag_and_Alarm"."Flag[43]_CYLHTRLeftOFF".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[44]_CYLHTRRightOff".FT_AL := FALSE;
+	       
+	        "Data_Internal_Flag_and_Alarm"."Flag[49]_CylHtrControlL".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[50]_CylHtrControlR".FT_AL := FALSE;
+	        
+	        "Data_Internal_Flag_and_Alarm"."Flag[52]_ARS_Occurred_L".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[53]_ARS_Occurred_R".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[54]_LOW_VAC_PT11_L".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[55]_LOW_VAC_PT11_R".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[56]_Ready_to_Xver_L".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[57]_Ready_to_Xver_R".FT_AL := FALSE;
+	     
+	        "Data_Internal_Flag_and_Alarm"."Flag[60]_CrossoverInitiated".FT_AL := FALSE;
+	       
+	        "Data_Internal_Flag_and_Alarm"."Flag[69]_LOW_VACUUM_PT2_R".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[66]_LOW_PRG_PRESS_PT2_R".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[67]_V3_NOT_ACTUATING_R".FT_AL := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[68]_LOW_VACUUM_PT1_R".FT_AL := FALSE;
+	     
+	        
+	    
+	        
+	    END_REGION
+	    
+	    REGION relay M status
+	        // Statement section REGION
+	        // 
+	        
+	    
+	        "Data_RelayDefault".Fault_Alarm_Lamp.M_Status := FALSE;
+	        "Data_RelayDefault".ShutDown_Alarm_Lamp.M_Status := FALSE;
+	        "Data_RelayDefault".GAS_Flow_Lamp.M_Status := FALSE;
+	        "Data_RelayDefault".Buzzer.M_Status := FALSE;
+	        // "Data_RelayDefault".Master_Valve.M_Status := FALSE; // 2025/1/22 power up bug fix
+	        // "Data_RelayDefault".Gas_Unavail_L.M_Status := FALSE;// 2025/1/22 power up bug fix
+	        // "Data_RelayDefault".Gas_Unavail_R.M_Status := FALSE;// 2025/1/22 power up bug fix
+	        "Data_RelayDefault".Shutdown_Alarm_EX.M_Status := FALSE;
+	        "Data_RelayDefault".Fault_Alarm_EX.M_Status := FALSE;
+	        
+	        "Data_RelayDefault".Smoke_Detector_Reset_1.M_Status := TRUE;
+	        "Data_RelayDefault".UVIR_Alarm_L.M_Status := FALSE;  //2025/5/27 amat fix bug
+	        "Data_RelayDefault".UVIR_Shutdown_L.M_Status := FALSE;  //2025/5/27 amat fix bug
+	        "Data_RelayDefault".UVIR_Alarm_R.M_Status := FALSE; //2025/5/27 amat fix bug
+	        "Data_RelayDefault".UVIR_Shutdown_R.M_Status := FALSE;  //2025/5/27 amat fix bug
+	        "Data_RelayDefault".PLC_Reset.M_Status := TRUE;
+	        
+	        "Data_RelayDefault".ARS_Stop.M_Status := FALSE;
+	
+	 
+	        
+	    END_REGION
+	    
+	    REGION Ialarm SD reset
+	        // Statement section REGION
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[1]_POWER_UP".SD_AL := false;
+	     
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[3]_OPERATOR_INPUT_TIME_OUT_L".SD_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[4]_LEAK_CHECK_FAILURE_L".SD_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[5]_I/O_ERROR".SD_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[6]_NETWORK_COMM_FAILURE".SD_AL := false;
+	    
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[8]_INVALID_COMMAND".SD_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[9]_TEST_GLOBAL_SHUTDOWN".SD_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[10]_TEST_GLOBAL_FAULT".SD_AL := false;
+	      
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[14]_IGNORED_VALVE_LOCK".SD_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[15]_IGNORED_V_AND_VLR".SD_AL := false;
+	   
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[18]_ARS_PLC_FAULT".SD_AL := false;
+	    
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".SD_AL := false;
+	     
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[22]_Expiration date 1st notice Left source".SD_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[23]_Expiration date 2nd notice Left source".SD_AL := false;
+	  
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[25]_Expiration date 1st notice Right source".SD_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[26]_Expiration date 2nd notice Right source".SD_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[27]_OPERATOR_INPUT_TIME_OUT_R".SD_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[28]_LEAK_CHECK_FAILURE_R".SD_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[29]_WAIT_FOR_ALARM_TIME_OUT_R".SD_AL := false;
+	  
+	        
+	    END_REGION
+	    
+	    REGION Ialarm FT reset
+	        // Statement section REGION
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[1]_POWER_UP".FT_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[1]_POWER_UP".Enable_1 := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[1]_POWER_UP".Enable_3 := false;
+	   
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[3]_OPERATOR_INPUT_TIME_OUT_L".FT_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[4]_LEAK_CHECK_FAILURE_L".FT_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[5]_I/O_ERROR".FT_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[6]_NETWORK_COMM_FAILURE".FT_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[6]_NETWORK_COMM_FAILURE".Enable_1 := FALSE;
+	    
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[8]_INVALID_COMMAND".FT_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[9]_TEST_GLOBAL_SHUTDOWN".FT_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[10]_TEST_GLOBAL_FAULT".FT_AL := false;
+	       
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[14]_IGNORED_VALVE_LOCK".FT_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[15]_IGNORED_V_AND_VLR".FT_AL := false;
+	     
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[18]_ARS_PLC_FAULT".FT_AL := false;
+	
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".FT_AL := false;
+	 
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[22]_Expiration date 1st notice Left source".FT_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[23]_Expiration date 2nd notice Left source".FT_AL := false;
+	    
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[25]_Expiration date 1st notice Right source".FT_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[26]_Expiration date 2nd notice Right source".FT_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[27]_OPERATOR_INPUT_TIME_OUT_R".FT_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[28]_LEAK_CHECK_FAILURE_R".FT_AL := false;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[29]_WAIT_FOR_ALARM_TIME_OUT_R".FT_AL := false;
+	     
+	    END_REGION
+	    
+	    
+	    
+	    REGION Resp. Alarm #15 OnAlarmReset 
+	        
+	        //Resp. Alarm #15 OnAlarmReset 
+	        IF "Data_ModBusData"."MB[752].9_HMI_Alarm_Reset" = TRUE
+	        THEN
+	            "Data_Analog_Alarm"."AI1_7_RgtSideNotInStdby_PT1-L_F".Enable_1 := FALSE;
+	            "Data_Analog_Alarm"."AI2_6_RgtSideNotInStdby_PT2-L_F".Enable_1 := FALSE;
+	            "Data_Analog_Alarm"."AI3_3_RgtSideNotInStdby_SCALE-L_F".Enable_1 := FALSE;
+	            "Data_Analog_Alarm"."AI5_7_LeftSideNotInStdby_PT1-R_F".Enable_3 := FALSE;
+	            "Data_Analog_Alarm"."AI6_6_LftSideNotInStdby_PT2-R_F".Enable_3 := FALSE;
+	            "Data_Analog_Alarm"."AI7_3_LeftSideNotInStdby_SCALE-R_F".Enable_3 := FALSE;
+	            "Data_Internal_Flag_and_Alarm"."Flag[52]_ARS_Occurred_L".Trigger := FALSE;
+	            "Data_Internal_Flag_and_Alarm"."Flag[53]_ARS_Occurred_R".Trigger := FALSE;
+	            "Data_Internal_Flag_and_Alarm"."Flag[60]_CrossoverInitiated".Trigger := FALSE;
+	            "Data_Internal_Flag_and_Alarm"."IAlarm[3]_OPERATOR_INPUT_TIME_OUT_L".Trigger := FALSE;
+	            "Data_Internal_Flag_and_Alarm"."IAlarm[27]_OPERATOR_INPUT_TIME_OUT_R".Trigger := FALSE;
+	            
+	        
+	         
+	            
+	        END_IF;
+	    END_REGION
+	    
+	    REGION Page clean
+	        // Statement section REGION
+	        "Data_ModBusData"."MB[783].7_Valve_Reset_Common_show" := FALSE;
+	        "Data_Prompt".Prompt_Common_L := "Data_Prompt".Prompt_Clean;
+	    END_REGION
+	    
+	    FOR #X := 0 TO 500 DO
+	        
+	        "Data_Zone_ACK".ACK[#X] := FALSE;
+	    END_FOR;
+	    
+	    
+	    "PLC_Reset" := TRUE;
+	    //清掉Reset Set 0618 test ok
+	    #wait_08s_On := TRUE;
+	    IF #"wait 0.8".Q 
+	    THEN
+	        #wait_1s_On := FALSE;
+	        "Data_ModBusData"."MB[752].9_HMI_Alarm_Reset" := FALSE;
+	        "PLC_Reset" := FALSE;
+	        #wait_08s_On := FALSE;
+	      
+	    END_IF;
+	    "Data_ModBusData"."MB[752].8_HMI_Alarm_Ack" := FALSE;
+	    
+	    
+	    
+	    
+	    REGION UVIR Detect Reset 
+	        
+	        
+	        IF "Data_Digital_Alarm".Flame_Detect_L.SD_AL
+	            OR "Data_Digital_Alarm".Flame_Detect_L.FT_AL
+	            OR "Data_Digital_Alarm".Flame_Detect_L.NL_AL
+	            OR "Data_Digital_Alarm".Flame_Detect_R.SD_AL
+	            OR "Data_Digital_Alarm".Flame_Detect_R.FT_AL
+	            OR "Data_Digital_Alarm".Flame_Detect_R.NL_AL
+	            OR "Data_Digital_Alarm".SMOKE_Detect_L.SD_AL
+	           OR  "Data_Digital_Alarm".SMOKE_Detect_L.FT_AL
+	        THEN
+	            "Data_RelayDefault".Hrdw_Mstr_Res.M_Status := TRUE;
+	            "Data_RelayDefault".Smoke_Detector_Reset_1.M_Status := TRUE;
+	            #wait_1s_On := TRUE;
+	         
+	        END_IF;
+	        
+	        // "Data_RelayDefault".Hrdw_Mstr_Res.M_Status := TRUE;
+	        // #wait_1s_On := TRUE;
+	        
+	    END_REGION
+	    
+	    
+	END_IF;
+	
+	
+	#"UVIR wait".TON(IN := #wait_1s_On,
+	                 PT := T#0.5S);
+	
+	
+	IF #"UVIR wait".Q
+	THEN
+	    "Data_RelayDefault".Hrdw_Mstr_Res.M_Status := FALSE;
+	    "Data_RelayDefault".Smoke_Detector_Reset_1.M_Status := FALSE;
+	    "Data_Digital_Alarm".Flame_Detect_L.FT_AL := false;
+	    "Data_Digital_Alarm".Flame_Detect_R.FT_AL := false;
+	    "Data_Digital_Alarm".Flame_Detect_R.SD_AL := false;
+	    "Data_Digital_Alarm".Flame_Detect_L.SD_AL := false;
+	    "Data_Digital_Alarm".SMOKE_Detect_L.FT_AL := false;
+	    "Data_Digital_Alarm".SMOKE_Detect_L.SD_AL := false;
+	    "Data_Digital_Alarm".SMOKE_Detect_R.FT_AL := false;
+	    "Data_Digital_Alarm".SMOKE_Detect_R.SD_AL := false;
+	    
+	    "Test_Saint" := FALSE;
+	    #wait_1s_On := FALSE;
+	END_IF;
+	
+	     
+	
+	
+END_FUNCTION_BLOCK
+

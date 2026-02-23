@@ -1,0 +1,46 @@
+﻿FUNCTION "Countdown_Timer" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_IN_OUT 
+      Start_bit : Bool;
+      Duration_Set : Int;
+      "timer" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      Display_Hr : DInt;
+      Display_Min : DInt;
+      Display_Sec : DInt;
+   END_VAR
+
+   VAR_TEMP 
+      PT_temp : DInt;
+      ET_temp : DInt;
+      Excute_time_temp : DInt;
+   END_VAR
+
+
+BEGIN
+	//Timer set
+	
+	#timer.TON(IN := #Start_bit,
+	                 PT := DINT_TO_TIME(INT_TO_DINT(#Duration_Set) * 1000*60));
+	
+	
+	
+	      #PT_temp := TIME_TO_DINT(#timer.PT);
+	      #ET_temp := TIME_TO_DINT(#timer.ET);
+	
+	
+	#Excute_time_temp := #PT_temp  - #ET_temp;
+	#Display_Hr := #Excute_time_temp / (60 * 60 * 1000);
+	#Display_Min := #Excute_time_temp / (60 * 1000) - (#Display_Hr  * 60);
+	IF #Display_Hr < 1 OR #Display_Hr = 0
+	THEN
+	    #Display_Sec := (#Excute_time_temp / 1000) - (#Display_Min * 60);
+	ELSIF #Display_Hr > 1 OR #Display_Hr = 1
+	THEN
+	    #Display_Sec := ((#Excute_time_temp / 1000) - (#Display_Min * 60 ))-(#Display_Hr*3600);
+	END_IF;
+	
+	
+	
+END_FUNCTION
+

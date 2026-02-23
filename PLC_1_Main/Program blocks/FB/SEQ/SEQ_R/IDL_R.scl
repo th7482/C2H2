@@ -1,0 +1,832 @@
+﻿FUNCTION_BLOCK "IDL_R"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR 
+      "wait 1" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; ExternalAccessible := 'False'; ExternalVisible := 'False'; ExternalWritable := 'False'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 2" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; ExternalAccessible := 'False'; ExternalVisible := 'False'; ExternalWritable := 'False'; S7_SetPoint := 'False'} : IEC_TIMER;
+      wait_1s_On { S7_SetPoint := 'True'} : Bool;
+      wait_2s_On { S7_SetPoint := 'True'} : Bool;
+   END_VAR
+
+   VAR_TEMP 
+      X : Int;
+   END_VAR
+
+
+BEGIN
+	#"wait 2".TON(IN := #wait_2s_On,
+	              PT := T#2S);
+	#"wait 1".TON(IN := #wait_1s_On,
+	              PT := T#1S);
+	
+	"RisingEdgeDetection"(signal := "Data_SEQ".Step_IDLE_R[0],
+	                      RisingDetection := "Data_SEQ".IDLE_R_Ons1.temp,
+	                      thirdVariable := "Data_SEQ".IDLE_R_Ons1.Q);
+	
+	//Step_IDLE_R[0] : DE I35
+	
+	// IF "Data_Option_Code"."OP[49]_LP Active Control"
+	// THEN
+	//     IF "Data_MODE".RIGHT.MODE.SET = NOT 1 //不是Process Gas
+	//     THEN
+	//         "Data_Internal_Flag_and_Alarm"."Flag[35]_Zero_Flow_Active".Trigger := FALSE;
+	//         "Data_SEQ".Step_IDLE_R[0] := TRUE;
+	//     END_IF;
+	// ELSE
+	//     "Data_SEQ".Step_IDLE_R[0] := TRUE;
+	// END_IF;
+	
+	
+	///////////////////////////////////////////////////////
+	//DISABLE ALL
+	///////////////////////////////////////////////////////
+	//ALL Alarm Enable
+	//
+	
+	
+	
+	
+	IF "Data_SEQ".IDLE_R_Ons1.temp
+	THEN
+	    // IF "Data_Option_Code"."OP[29]_LL Flt Alarm"
+	    // THEN
+	    //     #wait_2s_On := true;
+	    //     IF #"wait 2".Q
+	    //     THEN
+	    //         "Data_SEQ".Step_IDLE_R[1] := TRUE;
+	    //     END_IF;
+	    // ELSE
+	    "Data_SEQ".Step_IDLE_R[1] := TRUE;
+	    
+	END_IF;
+	
+	
+	
+	IF "Data_SEQ".Step_IDLE_R[1]
+	THEN
+	    #wait_2s_On := FALSE;
+	    "Data_SEQ".Step_IDLE_R[0] := FALSE;
+	    /////DI DISABLE
+	    "Data_Digital_Alarm".Emergency_Stop.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".VENT_UNAVAILABLE.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".Remote_Shutdown.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".Z_Purge.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".Low_Pneumatics.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".Excess_Flow_R.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".Excess_Flow_R.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".Low_Exhaust_R.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".Uvir_Fault_R.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".High_Temperature_R.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".Flame_Detect_R.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".ARS_Clock_IN.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".Life_Safety_R.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".Uvir_Fault_R.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".High_Temperature_R.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".Low_Exhaust_R.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".Flame_Detect_R.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".Hardwire_Shutdown.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".Life_Safety_R.Enable_3 := FALSE;
+	
+	    "Data_Digital_Alarm".POWER_SUPPLY_1.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".SMOKE_Detect_R.Enable_3 := FALSE;
+	  
+	    "Data_Digital_Alarm".Door_Open_R.Enable_3 := FALSE;
+	 
+	    
+	    
+	    "Data_Digital_Alarm".REMOTE_V29.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".REMOTE_V29_1.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".REMOTE_V29_2.Enable_3 := FALSE;
+	    "Data_Digital_Alarm".REMOTE_V29_3.Enable_3 := FALSE;
+	    
+	    
+	    /////AI DISABLE 
+	    "Data_Analog_Alarm"."AI1_1_LOW_PROCESS_CYL_PT1-L_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI1_2_V_LOW_PROCESS_CYL_PT1-L_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI1_4_LOW_PURGE_PRES_PT1-L_S".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI1_5_HIGH_PRESS_PT1-L_S".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI1_7_RgtSideNotInStdby_PT1-L_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI1_8_VALVE_4_LOCK-OUT_PT1-L_NL".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI1_9_Valve 5_Lock-Out _PT1-L_NL".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI1_17_OVERLAP_PID-L_PT1-L_SC".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI1_18_V3_OPEN_OVRLP-L_PT1-L_SC".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI2_1_HIGH_PROCESS_DEL_PT2-L_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI2_2_LOW_PROCESS_DEL_PT2-L_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI2_5_V_LOW_PROCESS_DEL_PT2-L_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI2_6_RgtSideNotInStdby_PT2-L_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI2_7_V_HIGH_PROCESS_DEL_PT2-L_S".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI2_8_VACUUM_CHECK_PT2-L_NL".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI2_9_V3_ACTUATING_CHECK_PT2-L_NL".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI2_10_PT2_PURGE_CHECK_PT2-L_NL".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI2_11_V_HI_PROC_DEL_USER_PT2-L_S".Enable_3 := FALSE;
+	   
+	    "Data_Analog_Alarm"."AI3_1_LOW_CYL_WEIGHT_SCALE-L_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI3_2_V_LOW_CYL_WEIGHT_SCALE-L_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI3_3_RgtSideNotInStdby_SCALE-L_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI4_1_LOW_VACUUM_PT5_L_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI4_2_HI_VENT_PRESS_PT5_L_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI4_3_V5_OPEN_PT5_L_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI5_1_LOW_PROCESS_CYL_PT1-R_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI5_2_V_LOW_PROCESS_CYL_PT1-R_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI5_3_LOW_VACUUM_PT1-R_NL".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI5_4_LOW_PURGE_PRES_PT1-R_S".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI5_5_HIGH_PRESS_PT1-R_S".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI5_6_LOW HP PURGE PT1-R_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI5_7_LeftSideNotInStdby_PT1-R_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI5_8_VALVE_4/5_LOCK-OUT_PT1-R_NL".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI5_9_Valve_5_LockOut _PT1-R_NL".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI5_10_HIGH_HP_PURGE_PT1-R_F".Enable_3 := FALSE;
+	   
+	    "Data_Analog_Alarm"."AI6_1_HIGH_PROCESS_DEL_PT2-R_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI6_2_LOW_PROCESS_DEL_PT2-R_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI6_3_LOW_VACUUM_PT2-R_S".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI6_5_V_LOW_PROCESS_DEL_PT2-R_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI6_6_LftSideNotInStdby_PT2-R_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI6_7_V_HIGH_PROCESS_DEL_PT2-R_S".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI6_8_VACUUM_CHECK_PT2-R_NL".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI6_9_V3_ACTUATING_CHECK_PT2-R_NL".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI6_10_PT2_PURGE_CHECK_PT2-R_NL".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI6_11_V_HI_PROC_DEL_USER_PT2-R_S".Enable_3 := FALSE;
+	   
+	    "Data_Analog_Alarm"."AI7_1_LOW_CYL_WEIGHT_SCALE-R_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI7_2_V_LOW_CYL_WEIGHT_SCALE-R_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI7_3_LeftSideNotInStdby_SCALE-R_F".Enable_3 := FALSE;
+	    
+	   
+	    
+	    "Data_Analog_Alarm"."AI8_1_LOW_PURGE_DEL_PT8_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI8_2_HIGH_PURGE_DEL_PT8_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI8_3_HI_BACK_PRESS_PT8_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI8_4_V_HI_BACK_PRES_PT8_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI8_5_LOW_VACUUM_PT8_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI8_6_LOW_HP_PURGE_PT8_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI9_1_LOW_PURGE_CYL_PT3_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI9_2_V_LOW_PURGE_CYL_PT3_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI10_1_LOW_PURGE_DEL_PT4_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI10_2_HIGH_PURGE_DEL_PT4_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI10_3_HIGH_PRESSURE_PT4_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI10_4_V_HIGH_PRESS_PT4_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI11_1_LOW_VACUUM_PT5-R_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI11_2_HI_VENT_PRESS_PT5-R_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI11_3_V5_OPEN_PT5-R_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI12_1_LOW_PRESSURE_PT9_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI12_2_HIGH_PRESSURE_PT9_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI12_3_VHIGH_PRESSURE_PT9_S".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI15_1_LOW_PRESSURE_PT9-R_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI15_2_HIGH_PRESSURE_PT9-R_F".Enable_3 := FALSE;
+	    "Data_Analog_Alarm"."AI15_3_VHIGH_PRESSURE_PT9-R_S".Enable_3 := FALSE;
+	 
+	    
+	    
+	    "Data_Analog_Alarm"."AI7_4_Hi_CYL_WEIGHT_SCALE-R_F".Enable_1 := FALSE;
+	  
+	    
+	    //IntFlag Disable  
+	    "Data_Internal_Flag_and_Alarm"."Flag[1]_PurgeComplete_L".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[2]_PurgeComplete_R".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[3]_VENT_UNAVAILABLE_L".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[4]_VENT_UNAVAILABLE_R".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[5]_Internal_Flag_5".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[6]_Internal_Flag_6".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[8]_UVIR1AlarmFlag_L".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[9]_UVIR2AlarmFlag_R".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[10]_UVIR_FLAME_VERFY_L".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[11]_UVIR_FLAME_VERFY_R".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[12]_B_UDisable".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[13]_Process_Flag_L".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[14]_Process_Flag_R".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[15]_Internal_Flag_15".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[16]_HIGH_TEMPERATURE".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[17]_HIGH_TEMPERATURE_R".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[18]_V4Lock_L".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[19]_V4Lock_R".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[20]_V5Lock_L".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[21]_V5Lock_R".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[22]_LOW_VACUUM_PT2_L".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[23]_LOW_PRG_PRESS_PT2_L".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[24]_V3_NOT_ACTUATING_L".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[25]_LOW_VACUUM_PT1_L".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[26]_PrcBckgrndL".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[27]_PrcBckgrndL1".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[28]_PrcBckgrndR".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[29]_PrcBckgrndR1".Enable_3 := FALSE;
+	   
+	    "Data_Internal_Flag_and_Alarm"."Flag[31]_Cond_R".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[32]_FirstCondPromptL".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[33]_FirstCondPromptR".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[34]_Internal_Flag_34".Enable_3 := FALSE;
+	   
+	   
+	    "Data_Internal_Flag_and_Alarm"."Flag[43]_CYLHTRLeftOFF".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[44]_CYLHTRRightOff".Enable_3 := FALSE;
+	 
+	    "Data_Internal_Flag_and_Alarm"."Flag[49]_CylHtrControlL".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[50]_CylHtrControlR".Enable_3 := FALSE;
+	   
+	    "Data_Internal_Flag_and_Alarm"."Flag[52]_ARS_Occurred_L".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[53]_ARS_Occurred_R".Enable_3 := FALSE;
+	    
+	    "Data_Internal_Flag_and_Alarm"."Flag[55]_LOW_VAC_PT11_R".Enable_3 := FALSE;
+	  
+	    "Data_Internal_Flag_and_Alarm"."Flag[56]_Ready_to_Xver_L".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[57]_Ready_to_Xver_R".Enable_3 := FALSE;
+	   
+	    "Data_Internal_Flag_and_Alarm"."Flag[60]_CrossoverInitiated".Enable_3 := FALSE;
+	 
+	  
+	    "Data_Internal_Flag_and_Alarm"."Flag[69]_LOW_VACUUM_PT2_R".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[66]_LOW_PRG_PRESS_PT2_R".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[67]_V3_NOT_ACTUATING_R".Enable_3 := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[68]_LOW_VACUUM_PT1_R".Enable_3 := FALSE;
+	    
+	    "Data_Internal_Flag_and_Alarm"."Flag[28]_PrcBckgrndR".Trigger := FALSE;
+	    "Data_Internal_Flag_and_Alarm"."Flag[29]_PrcBckgrndR1".Trigger := FALSE;
+	    
+	    "Data_Internal_Flag_and_Alarm".R1_Proc_Flag := FALSE;
+	    "Data_Internal_Flag_and_Alarm".R1_Standby_Flag := FALSE;
+	    
+	    
+	    REGION IAlarm Off
+	        // Statement section REGION
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[1]_POWER_UP".Enable_3 := FALSE;
+	   
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[3]_OPERATOR_INPUT_TIME_OUT_L".Enable_3 := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[4]_LEAK_CHECK_FAILURE_L".Enable_3 := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[5]_I/O_ERROR".Enable_3 := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[6]_NETWORK_COMM_FAILURE".Enable_3 := FALSE;
+	      
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[8]_INVALID_COMMAND".Enable_3 := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[9]_TEST_GLOBAL_SHUTDOWN".Enable_3 := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[10]_TEST_GLOBAL_FAULT".Enable_3 := FALSE;
+	     
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[14]_IGNORED_VALVE_LOCK".Enable_3 := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[15]_IGNORED_V_AND_VLR".Enable_3 := FALSE;
+	       
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[18]_ARS_PLC_FAULT".Enable_3 := FALSE;
+	      
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Enable_3 := FALSE;
+	   
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[22]_Expiration date 1st notice Left source".Enable_3 := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[23]_Expiration date 2nd notice Left source".Enable_3 := FALSE;
+	
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[25]_Expiration date 1st notice Right source".Enable_3 := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[26]_Expiration date 2nd notice Right source".Enable_3 := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[27]_OPERATOR_INPUT_TIME_OUT_R".Enable_3 := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[27]_OPERATOR_INPUT_TIME_OUT_R".Enable_1 := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[28]_LEAK_CHECK_FAILURE_R".Enable_3 := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[29]_WAIT_FOR_ALARM_TIME_OUT_R".Enable_3 := FALSE;
+	     
+	        
+	        // "Data_Internal_Flag_and_Alarm"."IAlarm[4]_LEAK_CHECK_FAILURE".Trigger := FALSE;
+	        
+	        
+	    
+	        
+	    END_REGION
+	    
+	    
+	    
+	    REGION Valve R Prem Close
+	        "Data_Valve_Out".V1_R.Auto.Prem_1 := FALSE;
+	        "Data_Valve_Out".V2_R.Auto.Prem_1 := FALSE;
+	        "Data_Valve_Out".V3_R.Auto.Prem_1 := FALSE;
+	        "Data_Valve_Out".V4_R.Auto.Prem_1 := FALSE;
+	        "Data_Valve_Out".V5_R.Auto.Prem_1 := FALSE;
+	        "Data_Valve_Out".V6_R.Auto.Prem_1 := FALSE;
+	        "Data_Valve_Out".V7_R.Auto.Prem_1 := FALSE;
+	        "Data_Valve_Out".V0_R_SB.Auto.Prem_1 := FALSE;
+	     
+	        
+	        "Data_Valve_Out".V44.Auto.Prem_2 := FALSE;
+	        "Data_Valve_Out".V10HP.Auto.Prem_2 := FALSE;
+	        "Data_Valve_Out".V11_LP.Auto.Prem_2 := FALSE;
+	        
+	        "Data_Valve_Out".V4_1_R.Auto.Prem_1 := FALSE;
+	        "Data_Valve_Out".CyFlac_R.Auto.Prem_1 := FALSE;
+	  
+	        "Data_Valve_Out".V24.Auto.Prem_2 := FALSE;
+	        
+	        "Data_Valve_Out".V29.Auto.Prem_2 := FALSE;
+	        "Data_Valve_Out"."V29-1".Auto.Prem_2 := FALSE;
+	        "Data_Valve_Out"."V29-2".Auto.Prem_2 := FALSE;
+	        "Data_Valve_Out"."V29-3".Auto.Prem_2 := FALSE;
+	        
+	        
+	     
+	    END_REGION
+	    
+	    REGION Leak off
+	        // Statement section REGION
+	        "Data_SEQ".V3_Leak_Test_R.Go_Leak_Test := FALSE;
+	        "Data_SEQ".V3_Leak_Test_R.Leak_Test_Fail := FALSE;
+	        
+	        "Data_SEQ".DECAY_Leak_Test_R.Go_Leak_Test := FALSE;
+	        "Data_SEQ".DECAY_Leak_Test_R.Leak_Test_Fail := FALSE;
+	        
+	        "Data_SEQ".HP_Leak_Test_R.Go_Leak_Test := FALSE;
+	        "Data_SEQ".HP_Leak_Test_R.Leak_Test_Fail := FALSE;
+	        
+	        "Data_SEQ".CYL_Leak_Test_R.Go_Leak_Test := FALSE;
+	        "Data_SEQ".CYL_Leak_Test_R.Leak_Test_Fail := FALSE;
+	        
+	        "Data_SEQ".Stable_Leak_Test_R.Go_Leak_Test := FALSE;
+	        "Data_SEQ".Stable_Leak_Test_R.Leak_Test_Fail := FALSE;
+	        
+	        "Data_SEQ".DECAY_Leak_Test_PT11R.Go_Leak_Test := FALSE;
+	        "Data_SEQ".DECAY_Leak_Test_PT11R.Leak_Test_Fail := FALSE;
+	        "Data_SEQ".Decay_PT11R_Go.End := FALSE;
+	        "Data_SEQ".Decay_PT11R_Go.Start := FALSE;
+	        
+	    END_REGION
+	    
+	    REGION _name_
+	        // Statement section REGION
+	        
+	    END_REGION
+	    
+	    REGION sub_seq res
+	        // Statement section REGION
+	        
+	        
+	    END_REGION
+	    "Data_SEQ".Case_Prepurge_R := 0; //Test 20250311
+	    "Data_SEQ".Case_ChangeCYL_R := 0;
+	    "Data_SEQ".Case_Post_R := 0;
+	    "Data_SEQ".Case_RoughLine_R := 0;
+	    "Data_SEQ".Case_Panel_R := 0;
+	    "Data_SEQ".Case_Proc_R := 0;
+	    
+	    "Data_SEQ".Case_HP_SIDE_R := 0;
+	    "Data_SEQ".Case_LP_PANEL_R := 0;
+	    "Data_SEQ".Case_LP_SIDE_R:= 0;
+	    "Data_SEQ".Case_COND_R := 0;
+	    "Data_SEQ".Case_Decay_PT11R := 0;
+	    FOR #X := 0 TO 63 DO
+	        
+	        "Data_SEQ".Step_Proc_Gas_R[#X] := 0;
+	        "Data_SEQ".Step_PrePurge_R[#X] := 0;
+	        "Data_SEQ".Step_Change_Cyl_R[#X] := 0;
+	        "Data_SEQ".Step_Post_Purge_R[#X] := 0;
+	        "Data_SEQ".Step_Rough_Line_R[#X] := 0;
+	        "Data_SEQ".Step_PanelPurge_R[#X] := 0;
+	        "Data_SEQ".Step_HP_Side_R[#X] := 0;
+	        "Data_SEQ".Step_LP_Side_R[#X] := 0;
+	        "Data_SEQ".Step_LP_Panel_R[#X] := 0;
+	        "Data_SEQ".Step_Inboard_R[#X] := 0;
+	        "Data_SEQ".Step_Outboard_R[#X] := 0;
+	        "Data_SEQ".Step_Cond_Cycle_R[#X] := 0;
+	        "Data_SEQ".Step_Boost_TMRL_R[#X] := 0;
+	        "Data_SEQ".Step_Extra_purge_R[#X] := 0;
+	        
+	    END_FOR;
+	    
+	    //清掉 Prompt 數據
+	    "Data_ModBusData"."MB[535]_Prompt_INFO_R" := 41;
+	    "Data_ModBusData"."MB[800].2_Prompt_Common_Comfirm_R" := FALSE;
+	    "Data_Prompt".Prompt_Common_R.On := FALSE;
+	    "Data_SEQ".SD_NotCrossover_R_Bit := FALSE;
+	    %DB15.DBD0 := 0;
+	    %DB15.DBD2 := 0;
+	    %DB15.DBD6 := 0;
+	    %DB15.DBD10 := 0;
+	    %DB15.DBD16 := 0;
+	    %DB15.DBD20 := 0;
+	    %DB15.DBD24 := 0;
+	    %DB15.DBD26 := 0;
+	    %DB15.DBD32 := 0;
+	    %DB15.DBD36 := 0;
+	    %DB15.DBD40 := 0;
+	    %DB15.DBD44 := 0;
+	    %DB15.DBD48 := 0;
+	    %DB15.DBD52 := 0;
+	    %DB15.DBD56 := 0;
+	    %DB15.DBD60 := 0;
+	    %DB15.DBD64 := 0;
+	    %DB15.DBD68 := 0;
+	    %DB15.DBD72 := 0;
+	    %DB15.DBD76 := 0;
+	    %DB15.DBD82 := 0;
+	    %DB15.DBD86 := 0;
+	    %DB15.DBD94 := 0;
+	    %DB15.DBD98 := 0;
+	    %DB15.DBD102 := 0;
+	    %DB15.DBD106 := 0;
+	    %DB15.DBD110 := 0;
+	    %DB15.DBD114 := 0;
+	    
+	    
+	    //清掉SUB SEQ Start & RES
+	    //
+	    "Data_SEQ".SubCycle_HP_R.Cycles_Start := FALSE;
+	    "Data_SEQ".SubCycle_HP_R.Cycles_Res := TRUE;
+	    
+	    "Data_SEQ".Subcycle_Cond_CyCle_R.Cycles_Start := FALSE;
+	    "Data_SEQ".Subcycle_Cond_CyCle_R.Cycles_Res := TRUE;
+	    
+	    "Data_SEQ".SubCycle_LP_R.Cycles_Start := FALSE;
+	    "Data_SEQ".SubCycle_LP_R.Cycles_Res := TRUE;
+	    
+	    "Data_SEQ".SubCycle_LP_Panel_R.Cycles_Start := FALSE;
+	    "Data_SEQ".SubCycle_LP_Panel_R.Cycles_Res := TRUE;
+	    
+	    "Data_SEQ".SubCycle_Outboard_R.Cycles_Start := FALSE;
+	    "Data_SEQ".SubCycle_Outboard_R.Cycles_Res := TRUE;
+	    
+	    "Data_SEQ".SubCycle_Extra_Purge_R.Cycles_Start := FALSE;
+	    "Data_SEQ".SubCycle_Extra_Purge_R.Cycles_Res := TRUE;
+	    
+	    //SUB SEQ Clear
+	    //
+	    "Data_SEQ".SubCycle_HP_R.GO := FALSE;
+	    "Data_SEQ".SubCycle_HP_R.END := FALSE;
+	    
+	    "Data_SEQ".Subcycle_Cond_CyCle_R.GO := FALSE;
+	    "Data_SEQ".Subcycle_Cond_CyCle_R.END := FALSE;
+	    
+	    "Data_SEQ".SubCycle_LP_R.GO := FALSE;
+	    "Data_SEQ".SubCycle_LP_R.END := FALSE;
+	    
+	    "Data_SEQ".SubCycle_LP_Panel_R.GO := FALSE;
+	    "Data_SEQ".SubCycle_LP_Panel_R.END := FALSE;
+	    
+	    "Data_SEQ".SubCycle_Outboard_R.GO := FALSE;
+	    "Data_SEQ".SubCycle_Outboard_R.END := FALSE;
+	    
+	    "Data_SEQ".SubCycle_Extra_Purge_R.GO := FALSE;
+	    "Data_SEQ".SubCycle_Extra_Purge_R.END := FALSE;
+	    
+	    
+	    "Data_ModBusData"."MB[787].2_Barcode_R_Pass_bit" := FALSE;
+	    
+	    
+	    "Data_Analog_Data".HMI.Scale_R1_NET.Show := FALSE;
+	    "Data_Barcode".Common.HMI.Show_Verify_R := FALSE;
+	    "Data_Barcode".Common.Barcode_check_NG_R := FALSE;
+	    "Data_ModBusData"."MB[780].11_Scale_R1_Barcode_Verify_Confirm" := FALSE;
+	    
+	    
+	    "Data_Analog_Data".HMI.Scale_R2_NET.Show := FALSE;
+	    "Data_Barcode".Common.HMI.Show_Verify_R_2 := FALSE;
+	    "Data_Barcode".Common.Barcode_check_NG_R_2 := FALSE;
+	    "Data_ModBusData"."MB[785].3_Scale_R2_Barcode_Verify_Confirm" := FALSE;
+	 
+	 
+	    "Data_Barcode".Common.HMI.Show_Verify_R_3 := FALSE;
+	    "Data_Barcode".Common.Barcode_check_NG_R_3 := FALSE;
+	    "Data_ModBusData"."MB[786].10_Scale_R3_Barcode_Verify_Confirm" := FALSE;
+	    
+	    "Data_Barcode".Common.HMI.Show_Verify_R_4 := FALSE;
+	    "Data_Barcode".Common.Barcode_check_NG_R_4 := FALSE;
+	    "Data_ModBusData"."MB[787].14_Scale_R4_Barcode_Verify_Confirm" := FALSE;
+	 
+	    "Data_Analog_Data".PT1R_Calibration.HMI_show := FALSE;
+	    "Data_Analog_Data".PT2R_Calibration.HMI_show := FALSE;
+	 
+	 
+	    #wait_1s_On := TRUE;
+	    
+	    
+	    
+	    
+	    //
+	    
+	    "Data_SEQ".Step_IDLE_R[2] := TRUE;
+	END_IF;
+	
+	
+	//檢查加熱設備有無啟動或失效  目前只有Heat trace
+	IF "Data_SEQ".Step_IDLE_R[2] AND #"wait 1".Q
+	THEN
+	    "Data_SEQ".SubCycle_LP_R.Cycles_Res := FALSE;
+	    "Data_SEQ".SubCycle_LP_Panel_R.Cycles_Res := FALSE;
+	    "Data_SEQ".SubCycle_HP_R.Cycles_Res := FALSE;
+	    "Data_SEQ".Subcycle_Cond_CyCle_R.Cycles_Res := FALSE;
+	    "Data_SEQ".SubCycle_Extra_Purge_R.Cycles_Res := FALSE;
+	    
+	    "Data_SEQ".Step_IDLE_R[1] := FALSE;
+	
+	    
+	    "Data_SEQ".Step_IDLE_R[3] := TRUE;
+	END_IF;
+	//檢查加熱設備有無啟動或失效  目前只有Heat trace 
+	IF "Data_SEQ".Step_IDLE_R[3]
+	THEN
+	    #wait_1s_On := FALSE;
+	    "Data_SEQ".Step_IDLE_R[2] := FALSE;
+	    IF "Data_Internal_Flag_and_Alarm"."Flag[44]_CYLHTRRightOff".NL_AL
+	    THEN
+	       
+	        
+	        "Data_Internal_Flag_and_Alarm"."Flag[44]_CYLHTRRightOff".Trigger := FALSE;
+	    END_IF;
+	    
+	    "Data_SEQ".Step_IDLE_R[4] := TRUE;
+	END_IF;
+	
+	//ChCylComplete 目前看起來沒有 20240409
+	IF "Data_SEQ".Step_IDLE_R[4]
+	THEN
+	    "Data_SEQ".Step_IDLE_R[3] := FALSE;
+	    
+	    "Data_Digital_Alarm".Emergency_Stop.Enable_3 := TRUE;
+	    "Data_Digital_Alarm".VENT_UNAVAILABLE.Enable_3 := true;
+	    "Data_Digital_Alarm".Remote_Shutdown.Enable_3 := true;
+	    "Data_Digital_Alarm".Z_Purge.Enable_3 := true;
+	    "Data_Digital_Alarm".Low_Pneumatics.Enable_3 := true;
+	    
+	    "Data_Analog_Alarm"."AI5_9_Valve_5_LockOut _PT1-R_NL".Enable_3 := TRUE;
+	    
+	  
+	    "Data_Digital_Alarm".Low_Exhaust_R.Enable_3 := true;
+	    
+	    
+	    
+	    
+	    
+	    
+	    
+	    IF "Data_Option_Code"."OP[68]Door_Open"
+	    THEN
+	        "Data_Digital_Alarm".Door_Open_R.Enable_3 := TRUE;
+	     
+	    END_IF;
+	    
+	    
+	    IF "Data_Option_Code"."OP[59]PT10"
+	    THEN
+	        "Data_Analog_Alarm".AI21_1_HIGH_INTERSTAGE_PT10R_F.Enable_3 := TRUE;
+	        "Data_Analog_Alarm".AI21_2_V_HIGH_INTERSTAGE_PT10R_S.Enable_3 := TRUE;
+	        
+	    END_IF;
+	    
+	        
+	        IF "Data_Option_Code"."OP[42]_V4_1" AND "Data_Option_Code"."OP[60]PT11"
+	        THEN
+	            "Data_Analog_Alarm".AI14_1_HIGH_PRESSURE_PT11R_F.Enable_3 := TRUE;
+	        END_IF;
+	    
+	    IF "Data_Option_Code"."OP[18]_UVIR"
+	    THEN
+	        "Data_Digital_Alarm".Uvir_Fault_R.Enable_3 := true;
+	        "Data_Digital_Alarm".Flame_Detect_R.Enable_3 := true;
+	    END_IF;
+	    
+	    IF ("Data_Option_Code"."OP[5]_AXO System" OR "Data_Option_Code"."OP[16]_DualEnclosure")
+	        AND "Data_Option_Code"."OP[18]_UVIR"
+	    THEN
+	        "Data_Digital_Alarm".Uvir_Fault_R.Enable_3 := true;
+	        "Data_Digital_Alarm".Flame_Detect_R.Enable_3 := true;
+	    END_IF;
+	    
+	    IF "Data_Option_Code"."OP[19]_TemperatureSwitch" AND "Data_Option_Code"."OP[16]_DualEnclosure"
+	    THEN
+	        "Data_Digital_Alarm".High_Temperature_R.Enable_3 := true;
+	     
+	        END_IF;
+	  
+	    
+	    "Data_Internal_Flag_and_Alarm"."Flag[31]_Cond_R".Enable_3 := TRUE;
+	    
+	    "Data_Digital_Alarm".Life_Safety_R.Enable_3 := true;
+	    "Data_Digital_Alarm".Life_Safety_R.Enable_3 := true;
+	    "Data_Digital_Alarm".Hardwire_Shutdown.Enable_3 := true;
+	    
+	    IF "Data_Option_Code"."OP[74]C2H2"
+	    THEN
+	        "Data_Analog_Alarm"."AI6_1_HIGH_PROCESS_DEL_PT2-R_F".Enable_3 := TRUE;
+	        "Data_Analog_Alarm"."AI6_7_V_HIGH_PROCESS_DEL_PT2-R_S".Enable_3 := TRUE;
+	    END_IF;
+	    
+	    IF "Data_Option_Code"."OP[41]_Redundant PS"
+	    THEN
+	        "Data_Digital_Alarm".POWER_SUPPLY_1.Enable_3 := true;
+	    END_IF;
+	    
+	    "Data_Digital_Alarm".SMOKE_Detect_R.Enable_3 := true;
+	    
+	    //IntFlag
+	    IF "Data_Option_Code"."OP[15]_Vent Switch"
+	THEN
+	    "Data_Internal_Flag_and_Alarm"."Flag[4]_VENT_UNAVAILABLE_R".Enable_3 := TRUE;
+	END_IF;
+	    "Data_Internal_Flag_and_Alarm"."Flag[21]_V5Lock_R".Enable_3 := TRUE;
+	    IF "Data_Option_Code"."OP[18]_UVIR"
+	    THEN
+	        "Data_Internal_Flag_and_Alarm"."Flag[9]_UVIR2AlarmFlag_R".Enable_3 := TRUE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[11]_UVIR_FLAME_VERFY_R".Enable_3 := TRUE;
+	    END_IF;
+	    
+	    
+	    "Data_Internal_Flag_and_Alarm"."Flag[12]_B_UDisable".Enable_3 := TRUE;
+	    
+	    IF "Data_Option_Code"."OP[19]_TemperatureSwitch"
+	    THEN
+	        "Data_Internal_Flag_and_Alarm"."Flag[17]_HIGH_TEMPERATURE_R".Enable_3 := TRUE;
+	    END_IF;
+	    
+	    "Data_Internal_Flag_and_Alarm"."Flag[19]_V4Lock_R".Enable_3 := TRUE;
+	    
+	    IF "Data_Option_Code"."OP[28]_V5Lock"
+	    THEN
+	        "Data_Internal_Flag_and_Alarm"."Flag[21]_V5Lock_R".Enable_3 := TRUE;
+	    END_IF;
+	    
+	    IF "Data_Option_Code"."OP[47]_Active Control"
+	    THEN
+	        "Data_Internal_Flag_and_Alarm"."Flag[60]_CrossoverInitiated".Enable_3 := TRUE;
+	      
+	    END_IF;
+	    
+	    "Data_Analog_Alarm"."AI5_8_VALVE_4/5_LOCK-OUT_PT1-R_NL".Enable_3 := TRUE;
+	    
+	    "Data_ModBusData".DI_ARRAY[1521] := 1;
+	    "Data_ModBusData".DI_ARRAY[1524] := 1;
+	    
+	    
+	    
+	    IF "Data_Option_Code"."OP[18]_UVIR"
+	    THEN
+	        "Data_Digital_Alarm".Uvir_Fault_R.Enable_3 := true;
+	        "Data_Digital_Alarm".Flame_Detect_R.Enable_3 := true;
+	    END_IF;
+	    
+	    IF ("Data_Option_Code"."OP[5]_AXO System" OR "Data_Option_Code"."OP[16]_DualEnclosure")
+	        AND "Data_Option_Code"."OP[18]_UVIR"
+	    THEN
+	        "Data_Digital_Alarm".Uvir_Fault_R.Enable_3 := true;
+	        "Data_Digital_Alarm".Flame_Detect_R.Enable_3 := true;
+	    END_IF;
+	    
+	    IF "Data_Option_Code"."OP[19]_TemperatureSwitch"
+	    THEN
+	        "Data_Digital_Alarm".High_Temperature_R.Enable_3 := true;
+	        "Data_Digital_Alarm".High_Temperature_R.Enable_3 := true;
+	    END_IF;
+	    
+	    IF "Data_Option_Code"."OP[52]_SmokeDet" AND "Data_Option_Code"."OP[16]_DualEnclosure"
+	    THEN
+	        "Data_Digital_Alarm".SMOKE_Detect_R.Enable_3 := true;
+	    END_IF;
+	    IF "Data_Option_Code"."OP[17]_DualVenturi"
+	    THEN
+	        "Data_Analog_Alarm"."AI11_2_HI_VENT_PRESS_PT5-R_F".Enable_3 := TRUE;
+	    END_IF;
+	    
+	    IF "Data_Option_Code"."OP[23]_PT-8"
+	    THEN
+	        "Data_Analog_Alarm".AI8_1_LOW_PURGE_DEL_PT8_F.Enable_3 := TRUE;
+	        "Data_Analog_Alarm".AI8_2_HIGH_PURGE_DEL_PT8_F.Enable_3 := TRUE;
+	        "Data_Analog_Alarm".AI8_3_HI_BACK_PRESS_PT8_F.Enable_3 := TRUE;
+	        "Data_Analog_Alarm".AI8_4_V_HI_BACK_PRES_PT8_F.Enable_3 := TRUE;
+	    END_IF;
+	    
+	    // IF "Data_Option_Code"."OP[21]_PT-3"
+	    // THEN
+	    //     "Data_Analog_Alarm".AI9_1_LOW_PURGE_CYL_PT3_F.Enable_3 := TRUE;
+	    //     "Data_Analog_Alarm".AI9_2_V_LOW_PURGE_CYL_PT3_F.Enable_3 := TRUE;
+	    // END_IF;
+	    
+	    // IF "Data_Option_Code"."OP[35]_PT-4"
+	    // THEN
+	    //     "Data_Analog_Alarm".AI10_1_LOW_PURGE_DEL_PT4_F.Enable_3 := TRUE;
+	    //     "Data_Analog_Alarm".AI10_2_HIGH_PURGE_DEL_PT4_F.Enable_3 := TRUE;
+	    //     "Data_Analog_Alarm".AI10_3_HIGH_PRESSURE_PT4_F.Enable_3 := TRUE;
+	    //     "Data_Analog_Alarm".AI10_4_V_HIGH_PRESS_PT4_F.Enable_3 := TRUE;
+	    // END_IF;
+	    
+	    
+	    // IF "Data_Option_Code"."OP[44]_PT-9" 
+	    // THEN
+	    //     IF "Data_Option_Code"."OP[5]_AXO System"
+	    //     THEN
+	    //         "Data_Analog_Alarm".AI12_2_HIGH_PRESSURE_PT9_F.Enable_3 := TRUE;
+	    //         "Data_Analog_Alarm".AI12_3_VHIGH_PRESSURE_PT9_S.Enable_3 := TRUE;
+	    //     ELSE
+	    //         "Data_Analog_Alarm"."AI15_2_HIGH_PRESSURE_PT9-R_F".Enable_3 := TRUE;
+	    //         "Data_Analog_Alarm"."AI15_3_VHIGH_PRESSURE_PT9-R_S".Enable_3 := TRUE;
+	    //     END_IF;
+	    // END_IF;
+	    
+	    
+	   
+	    IF "Data_Option_Code"."OP[51]_ARS"
+	    THEN
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[18]_ARS_PLC_FAULT".Enable_3 := TRUE;
+	    END_IF;
+	    
+	    
+	  
+	    
+	    "Data_SEQ".Step_IDLE_R[5] := TRUE;
+	
+	END_IF;
+	
+	
+	
+	IF "Data_SEQ".Step_IDLE_R[5]
+	THEN
+	    "Data_SEQ".Step_IDLE_R[4] := FALSE;
+	    
+	    IF "Data_Option_Code"."OP[40]_V3 Remote"
+	    THEN
+	        "Data_Internal_Flag_and_Alarm"."Flag[14]_Process_Flag_R".Trigger := FALSE;
+	    END_IF;
+	    
+	    IF "Data_Option_Code"."OP[32]_Conditioning Step"
+	    THEN
+	        "Data_Internal_Flag_and_Alarm"."Flag[31]_Cond_R".Trigger := FALSE;
+	        "Data_Internal_Flag_and_Alarm"."Flag[33]_FirstCondPromptR".Trigger := FALSE;
+	    END_IF;
+	    
+	    "Data_Internal_Flag_and_Alarm"."Flag[57]_Ready_to_Xver_R".Trigger := FALSE;
+	    
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[5]_I/O_ERROR".Enable_3 := TRUE;
+	    
+	  
+	    
+	    IF "Data_Option_Code"."OP[5]_AXO System"
+	    THEN
+	        "AUTOCROSSOVER_R" := FALSE;
+	        "Data_SEQ".Crossover_delay_Bit_R := FALSE;
+	        "Data_SEQ".Crossover_Logic_R := FALSE;
+	        "Data_SEQ".V3_Lock_Disable := FALSE;
+	    END_IF;
+	    
+	    
+	    "Data_SEQ".Step_IDLE_R[6] := TRUE;
+	END_IF;
+	
+	IF "Data_SEQ".Step_IDLE_R[6]
+	THEN
+	    "Data_SEQ".Step_IDLE_R[5] := FALSE;
+	    IF "Data_Option_Code"."OP[37]_Gas Unav. Relay"
+	    THEN
+	        #wait_1s_On := TRUE;
+	        IF #"wait 1".Q
+	        THEN
+	            "Data_RelayDefault".Gas_Unavail_R.M_Status := FALSE;
+	            #wait_1s_On := FALSE;
+	            
+	            IF "Data_MODE".LEFT.MODE.STATUS <> 1
+	            THEN
+	                REGION "V29_Unav"
+	                    IF "Data_Option_Code"."OP[70]V29"
+	                    THEN
+	                        IF "V29"
+	                        THEN
+	                            "Data_RelayDefault".V29_Unavail.M_Status := FALSE;
+	                        END_IF;
+	                    END_IF;
+	                    
+	                    IF "Data_Option_Code"."OP[71]V29-1"
+	                    THEN
+	                        IF "V29-1"
+	                        THEN
+	                            "Data_RelayDefault".V29_1_Unavail.M_Status := FALSE;
+	                        END_IF;
+	                        
+	                    END_IF;
+	                    IF "Data_Option_Code"."OP[72]V29-2"
+	                    THEN
+	                        IF "V29-2"
+	                        THEN
+	                            "Data_RelayDefault".V29_2_Unavail.M_Status := FALSE;
+	                        END_IF;
+	                        
+	                    END_IF;
+	                    IF "Data_Option_Code"."OP[73]V29-3"
+	                    THEN
+	                        IF "V29-3"
+	                        THEN
+	                            "Data_RelayDefault".V29_3_Unavail.M_Status := FALSE;
+	                        END_IF;
+	                        
+	                    END_IF;
+	                END_REGION
+	                
+	            END_IF;
+	            
+	            "Data_SEQ".Step_IDLE_R[7] := TRUE;
+	        END_IF;
+	    ELSE
+	        "Data_SEQ".Step_IDLE_R[7] := TRUE;
+	    END_IF;
+	END_IF;
+	
+	
+	IF "Data_SEQ".Step_IDLE_R[7]
+	THEN
+	    "Data_SEQ".Step_IDLE_R[0] := FALSE;
+	    "Data_SEQ".Step_IDLE_R[1] := FALSE;
+	    "Data_SEQ".Step_IDLE_R[2] := FALSE;
+	    "Data_SEQ".Step_IDLE_R[3] := FALSE;
+	    "Data_SEQ".Step_IDLE_R[4] := FALSE;
+	    "Data_SEQ".Step_IDLE_R[5] := FALSE;
+	    "Data_SEQ".Step_IDLE_R[6] := FALSE;
+	    "Data_SEQ".Step_IDLE_R[7] := FALSE;
+	END_IF;
+END_FUNCTION_BLOCK
+

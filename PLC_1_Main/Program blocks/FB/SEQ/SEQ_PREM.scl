@@ -1,0 +1,1131 @@
+﻿FUNCTION_BLOCK "SEQ_PREM"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+
+BEGIN
+	//////////***** L/R sequence operation*****//////////
+	////"Data_MODE".LEFT.MODE
+	//0=Idle, 1=ProcessGas, 2=Pruge, 3=Manual
+	///////////////////////////////////////////////////////////////////////////
+	////"Data_MODE".LEFT.MODE_STATUS  AND "Data_MODE".LEFT.MODE_STATUS_DISPLAY
+	//0=PowerUp, 
+	// 1=Proc Gas, 2=Proc Gas Stopped, 3=Proc Gas Failed,
+	// 4=Pre Purge, 5=Pre Purge Stopped, 6=Pre Purge Failed, 7=Pre Purge Completed,
+	// 8=Change Cyl, 9=Change Cyl Stopped, 10=Change Cyl Failed, 11=Change Cyl Completed,
+	// 12=Post Purge, 13=Post Purge Stopped, 14=Post Purge Failed, 15=Post Purge Completed,
+	// 16=Rough Line, 17=Rough Line Stopped, 18=Rough Line Failed, 19=Rough Line Completed,
+	// 20=Panel Purge, 21=Panel Purge Stopped, 22=Panel Purge Failed, 23=Panel Purge Completed,
+	// 24=Manual, 25=AC Standby
+	///////////////////////////////////////////////////////////////////////////
+	//
+	
+	REGION Communication Test Perm
+	    // Statement section REGION
+	    
+	    IF "Data_MODE".LEFT.MODE.STATUS <> 1   //Proc Gas running
+	        AND "Data_MODE".LEFT.MODE.STATUS <> 4
+	        AND "Data_MODE".LEFT.MODE.STATUS <> 8
+	        AND "Data_MODE".LEFT.MODE.STATUS <> 12
+	        AND "Data_MODE".LEFT.MODE.STATUS <> 16
+	        AND "Data_MODE".LEFT.MODE.STATUS <> 20
+	        AND   "Data_MODE".RIGHT.MODE.STATUS <> 1   //Proc Gas running
+	        AND "Data_MODE".RIGHT.MODE.STATUS <> 4
+	        AND "Data_MODE".RIGHT.MODE.STATUS <> 8
+	        AND "Data_MODE".RIGHT.MODE.STATUS <> 12
+	        AND "Data_MODE".RIGHT.MODE.STATUS <> 16
+	        AND "Data_MODE".RIGHT.MODE.STATUS <> 20
+	        AND "Data_ModBusData"."MB[781].8_Password_Lv3_Perm"
+	    THEN
+	        "Data_ModBusData"."MB[782].10_Communication_Test_Perm" := TRUE;
+	    ELSE
+	        "Data_ModBusData"."MB[782].10_Communication_Test_Perm" := FALSE;
+	    END_IF;
+	    
+	     
+	    
+	    
+	END_REGION
+	
+	
+	
+	REGION POWER UP MODE
+	    // Statement section REGION
+	    IF ((("Data_MODE".LEFT.MODE.STATUS <> 1   //Proc Gas running
+	        AND "Data_MODE".LEFT.MODE.STATUS <> 4
+	        AND "Data_MODE".LEFT.MODE.STATUS <> 8
+	        AND "Data_MODE".LEFT.MODE.STATUS <> 12
+	        AND "Data_MODE".LEFT.MODE.STATUS <> 16
+	        AND "Data_MODE".LEFT.MODE.STATUS <> 20)
+	        OR "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1"))
+	        AND
+	        (("Data_MODE".RIGHT.MODE.STATUS <> 1   //Proc Gas running
+	        AND "Data_MODE".RIGHT.MODE.STATUS <> 4
+	        AND "Data_MODE".RIGHT.MODE.STATUS <> 8
+	        AND "Data_MODE".RIGHT.MODE.STATUS <> 12
+	        AND "Data_MODE".RIGHT.MODE.STATUS <> 16
+	        AND "Data_MODE".RIGHT.MODE.STATUS <> 20)
+	        OR "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3")
+	        
+	    THEN
+	        "Data_ModBusData"."MB[769].9_POWERUP_MODE_PREM" := TRUE;
+	    ELSE
+	        "Data_ModBusData"."MB[769].9_POWERUP_MODE_PREM" := FALSE;
+	    END_IF;
+	        
+	END_REGION
+	
+	
+	
+	REGION Manual PREM
+	    //手動操作時狀態變成手動模式
+	    
+	    
+	    IF "Data_ModBusData"."MB[766].6_Manaul_HMI_Start_L"
+	    THEN
+	        "Data_MODE".LEFT.MODE.STATUS := 24;
+	    ELSIF "Data_Valve_Out".HMIl_Val_Prem.Manual_Prem_L = FALSE AND"Data_ModBusData"."MB[766].6_Manaul_HMI_Start_L" = FALSE
+	    THEN
+	        "Data_MODE".LEFT.MODE.STATUS := "Data_MODE".LEFT.MODE.TEMP;
+	    END_IF;
+	    
+	    
+	    IF "Data_ModBusData"."MB[767].6_Manaul_HMI_Start_R"
+	    THEN
+	        "Data_MODE".RIGHT.MODE.STATUS := 24;
+	    ELSIF "Data_Valve_Out".HMIl_Val_Prem.Manual_Prem_R = FALSE AND "Data_ModBusData"."MB[767].6_Manaul_HMI_Start_R" = FALSE
+	    THEN
+	        "Data_MODE".RIGHT.MODE.STATUS := "Data_MODE".RIGHT.MODE.TEMP;
+	    END_IF;
+	    
+	    
+	    IF ("Data_MODE".LEFT.MODE.STATUS = 1
+	        OR "Data_MODE".LEFT.MODE.STATUS = 4
+	        OR "Data_MODE".LEFT.MODE.STATUS = 8
+	        OR "Data_MODE".LEFT.MODE.STATUS = 12
+	        OR "Data_MODE".LEFT.MODE.STATUS = 16
+	        OR "Data_MODE".LEFT.MODE.STATUS = 20
+	        OR "Data_MODE".LEFT.MODE.STATUS = 25
+	        OR "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1"
+	        OR "Data_ModBusData"."MB[760].9_Total_Shutdown_Alarm_#2")
+	        OR ("Data_Password".LV2.Perm = FALSE AND "Data_Password".LV3.Perm = FALSE AND "Data_Password".LV4.Perm = FALSE)
+	        OR "Data_SEQ"."Crossover_Logic_L"
+	        
+	    THEN
+	        "Data_MODE".LEFT.Prem.Manaul := 0;
+	    ELSE
+	        "Data_MODE".LEFT.Prem.Manaul := 1;
+	    END_IF;
+	    
+	    IF ("Data_MODE".RIGHT.MODE.STATUS = 1
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 4
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 8
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 12
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 16
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 20
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 25
+	        OR "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3"
+	        OR "Data_ModBusData"."MB[760].11_Total_Shutdown_Alarm_#4")
+	        OR ("Data_Password".LV2.Perm = FALSE AND "Data_Password".LV3.Perm = FALSE AND "Data_Password".LV4.Perm = FALSE)
+	        OR "Data_SEQ"."Crossover_Logic_R"
+	        
+	    THEN
+	        "Data_MODE".RIGHT.Prem.Manaul := 0;
+	    ELSE
+	        "Data_MODE".RIGHT.Prem.Manaul := 1;
+	    END_IF;
+	END_REGION
+	
+	REGION HMI_Prem_Valve (Manual)
+	    // Statement section REGION
+	    IF "V0_L_SB" OR "V1_L_V24_V04" OR "V2_L" OR "V3_L" OR
+	        "V4_1_L" OR "V4_L" OR "V5_L" OR "V6_L" OR
+	        "Data_Valve_Out".Valve_7_Temp_L OR "V26_L" OR "Data_ModBusData"."MB[773].5_V44_Manaul_On"
+	        OR "Data_ModBusData"."MB[773].7_V11_LP_Manaul_On" OR "Data_ModBusData"."MB[773].6_V10HP_Manaul_On"
+	        OR "Data_ModBusData"."MB[800].9_V24_Manaul_On_L" OR "CyFlac_L"
+	        OR "Data_ModBusData".MB_Bool2[795].%X9
+	        OR "Data_ModBusData".MB_Bool2[795].%X13
+	        OR "Data_ModBusData".MB_Bool2[795].%X1
+	        OR "Data_ModBusData".MB_Bool2[795].%X5
+	      
+	    THEN
+	        "Data_Valve_Out".HMIl_Val_Prem.Manual_Prem_L := TRUE;
+	    ELSE
+	        "Data_Valve_Out".HMIl_Val_Prem.Manual_Prem_L := FALSE;
+	    END_IF;
+	    
+	    "RisingEdgeDetection"(signal:="Data_ModBusData"."MB[766].7_Manaul_HMI_Stop_L",
+	                          RisingDetection:="Data_Valve_Out".HMIl_Val_Prem.RisingData.temp,
+	                          thirdVariable:="Data_Valve_Out".HMIl_Val_Prem.RisingData.Q);
+	    
+	    IF "Data_Valve_Out".HMIl_Val_Prem.RisingData.temp
+	    THEN
+	        "GSetRst_Bool"(DBNum := 100,
+	                       StartByte := 1544,
+	                       StartBit := 5,
+	                       LengthBit := 13,
+	                       Set := FALSE);
+	        
+	        
+	        "Data_ModBusData".MB_Bool2[788].%X9 := 0; //V0_SBL2
+	        "Data_ModBusData".MB_Bool2[788].%X13 := 0; //V0_SBL3
+	        "Data_ModBusData".MB_Bool2[788].%X1 := 0;//V0_SBL4
+	        "Data_ModBusData".MB_Bool2[789].%X1 := 0; //CYFLG L2
+	        "Data_ModBusData".MB_Bool2[789].%X5 := 0;//CYFLG L3
+	        "Data_ModBusData".MB_Bool2[790].%X9 := 0;//CYFLG L4
+	        
+	        
+	        "Data_ModBusData".MB_Bool2[793].%X9 := 0; //IVL1
+	        "Data_ModBusData".MB_Bool2[793].%X13 := 0; //IVL2
+	        "Data_ModBusData".MB_Bool2[793].%X1 := 0; //IVL3
+	        "Data_ModBusData".MB_Bool2[793].%X5 := 0; //IVL4
+	        
+	        "Data_ModBusData"."MB[800].9_V24_Manaul_On_L" := FALSE;
+	        
+	        "Data_ModBusData".MB_Bool2[795].%X9 := 0;   //V29
+	        "Data_ModBusData".MB_Bool2[795].%X13 := 0;  //V29-1
+	        "Data_ModBusData".MB_Bool2[795].%X1 := 0;   //V29-2
+	        "Data_ModBusData".MB_Bool2[795].%X5 := 0;   //V29-3
+	        
+	        
+	    END_IF;
+	    
+	    
+	    IF "V0_R_SB" OR "V1_R_V04" OR "V2_R" OR "V3_R" OR
+	        "V4_R" OR "V4_1_R" OR "V5_R" OR "V6_R" OR
+	        "Data_Valve_Out".Valve_7_Temp_R OR "V26_R" OR "Data_ModBusData"."MB[784].13_V10HP_Manual_on_R"
+	        OR "Data_ModBusData"."MB[784].14_V11_LP_Manual_on_R"
+	        OR "Data_ModBusData"."MB[784].15_V44_Manual_on_R"
+	        OR "Data_ModBusData"."MB[800].12_V24_Manaul_On_R"
+	    
+	        OR "CyFlac_R"
+	        OR "Data_ModBusData"."MB[787].4_V29_Manaul_On_R"
+	        OR "Data_ModBusData"."MB[787].5_V29-1_Manaul_On_R"
+	        OR "Data_ModBusData"."MB[787].6_V29-2_Manaul_On_R"
+	        OR "Data_ModBusData"."MB[787].7_V29-3_Manaul_On_R"
+	        
+	    THEN
+	        "Data_Valve_Out".HMIl_Val_Prem.Manual_Prem_R := TRUE;
+	    ELSE
+	        "Data_Valve_Out".HMIl_Val_Prem.Manual_Prem_R := FALSE;
+	    END_IF;
+	    
+	    "RisingEdgeDetection"(signal := "Data_ModBusData"."MB[767].7_Manaul_HMI_Stop_R",
+	                          RisingDetection := "Data_Valve_Out".HMIl_Val_Prem.RisingData1.temp,
+	                          thirdVariable := "Data_Valve_Out".HMIl_Val_Prem.RisingData1.Q);
+	    
+	    IF "Data_Valve_Out".HMIl_Val_Prem.RisingData1.temp
+	    THEN
+	       
+	        "Data_ModBusData"."MB[784].13_V10HP_Manual_on_R" := FALSE;
+	        "Data_ModBusData"."MB[784].14_V11_LP_Manual_on_R" := FALSE;
+	        "Data_ModBusData"."MB[784].15_V44_Manual_on_R" := FALSE;
+	        
+	        "Data_ModBusData".MB_Bool2[788].%X5:= 0; //V0_SBR2
+	        "Data_ModBusData".MB_Bool2[789].%X9:= 0; //V0_SBR2
+	        "Data_ModBusData".MB_Bool2[789].%X13:= 0; //V0_SBR2
+	        
+	        "Data_ModBusData".MB_Bool2[790].%X13:= 0; //CYFLG R2
+	        "Data_ModBusData".MB_Bool2[790].%X1:= 0; //CYFLG R3
+	        "Data_ModBusData".MB_Bool2[790].%X5:= 0; //CYFLG R4
+	        
+	        
+	        "Data_ModBusData".MB_Bool2[794].%X5 := 0;  //IVR4
+	        "Data_ModBusData".MB_Bool2[794].%X1 := 0;//IVR3
+	        "Data_ModBusData".MB_Bool2[794].%X13 := 0;//IVR2
+	        "Data_ModBusData".MB_Bool2[794].%X9 := 0;//IVR1
+	        
+	        "Data_ModBusData"."MB[800].12_V24_Manaul_On_R" := FALSE;
+	        
+	        "Data_ModBusData"."MB[787].4_V29_Manaul_On_R" := 0;     //V29
+	        "Data_ModBusData"."MB[787].5_V29-1_Manaul_On_R" := 0;   //V29-1
+	        "Data_ModBusData"."MB[787].6_V29-2_Manaul_On_R" := 0;   //V29-2
+	        "Data_ModBusData"."MB[787].7_V29-3_Manaul_On_R" := 0;   //V29-3
+	        
+	        
+	        "GSetRst_Bool"(DBNum := 100,
+	                       StartByte := 1546,
+	                       StartBit := 2,
+	                       LengthBit := 10,
+	                       Set := FALSE);
+	    END_IF;
+	        
+	    REGION Valve Lock Rule
+	        //V3
+	        IF "Data_Option_Code"."OP[5]_AXO System"
+	        THEN
+	            IF  "AUTOCROSSOVER_L" = FALSE  AND   "AUTOCROSSOVER_R" = FALSE
+	            THEN
+	                
+	                IF "V3_L" AND "Data_SEQ".V3_Lock_Disable = FALSE
+	                THEN
+	                    "Data_Valve_Out".V3_R.Manual.Lock := TRUE;
+	                    "Data_ModBusData"."MB[774].12_V3_R_Manaul_On" := FALSE;
+	                    
+	                ELSE
+	                    "Data_Valve_Out".V3_R.Manual.Lock := FALSE;
+	                END_IF;
+	                IF "V3_R" AND "Data_SEQ".V3_Lock_Disable = FALSE
+	                THEN
+	                    "Data_Valve_Out".V3_L.Manual.Lock := TRUE;
+	                    "Data_ModBusData"."MB[773].15_V3_L_Manaul_On" := FALSE;
+	                    
+	                ELSE
+	                    "Data_Valve_Out".V3_L.Manual.Lock := FALSE;
+	                END_IF;
+	                
+	               
+	            ELSE
+	                "Data_Valve_Out".V3_R.Manual.Lock := FALSE;
+	                "Data_Valve_Out".V3_L.Manual.Lock := FALSE;
+	            END_IF;
+	            
+	        
+	        END_IF;
+	        
+	        //V10 V11
+	        //
+	        IF "Data_Option_Code"."OP[12]_valve10"
+	        THEN
+	            IF "V10HP"
+	            THEN
+	                "Data_Valve_Out".V11_LP.Manual.Lock := TRUE;
+	                "Data_ModBusData"."MB[773].7_V11_LP_Manaul_On" := FALSE;
+	            ELSE
+	                "Data_Valve_Out".V11_LP.Manual.Lock := FALSE;
+	            END_IF;
+	            
+	            IF "V10HP" AND ("Data_Valve_Out".V10HP.Auto.Prem_1 OR "Data_Valve_Out".V10HP.Auto.Prem_2)
+	            THEN
+	                "Data_Valve_Out".V10HP.Auto.Lock := TRUE;
+	            ELSE
+	                "Data_Valve_Out".V10HP.Auto.Lock := FALSE;
+	            END_IF;
+	        END_IF;
+	        
+	        IF "Data_Option_Code"."OP[13]_Valve11"
+	        THEN
+	            IF "V11_LP"
+	            THEN
+	                "Data_Valve_Out".V10HP.Manual.Lock := TRUE;
+	                "Data_ModBusData"."MB[773].6_V10HP_Manaul_On" := FALSE;
+	            ELSE
+	                "Data_Valve_Out".V10HP.Manual.Lock := FALSE;
+	            END_IF;
+	            
+	            IF "V11_LP" AND ("Data_Valve_Out".V11_LP.Auto.Prem_1 OR "Data_Valve_Out".V11_LP.Auto.Prem_2)
+	            THEN
+	                "Data_Valve_Out".V11_LP.Auto.Lock := TRUE;
+	            ELSE
+	                "Data_Valve_Out".V11_LP.Auto.Lock := FALSE;
+	            END_IF;
+	        END_IF;
+	        
+	        
+	        //使用alm response的V4 V5 FLAG
+	        
+	        
+	        
+	        //V5L
+	        //
+	       
+	        IF "Data_Internal_Flag_and_Alarm"."Flag[20]_V5Lock_L".NL_AL
+	        THEN
+	            "Data_Valve_Out".V5_L.Manual.Lock := TRUE;
+	            "Data_ModBusData"."MB[773].1_V5_L_Manaul_On" := FALSE;
+	        ELSE
+	            "Data_Valve_Out".V5_L.Manual.Lock := FALSE;
+	        END_IF;
+	        
+	       // V4L
+	        IF "Data_Internal_Flag_and_Alarm"."Flag[18]_V4Lock_L".NL_AL
+	        THEN
+	            "Data_Valve_Out".V4_L.Manual.Lock := TRUE;
+	            "Data_ModBusData"."MB[773].0_V4_L_Manaul_On" := FALSE;
+	        ELSE
+	            "Data_Valve_Out".V4_L.Manual.Lock := FALSE;
+	        END_IF;
+	        
+	        
+	        //V5R
+	        IF "Data_Internal_Flag_and_Alarm"."Flag[21]_V5Lock_R".NL_AL
+	        THEN
+	            "Data_Valve_Out".V5_R.Manual.Lock := TRUE;
+	            "Data_ModBusData"."MB[774].14_V5_R_Manaul_On" := FALSE;
+	        ELSE
+	            "Data_Valve_Out".V5_R.Manual.Lock := FALSE;
+	        END_IF;
+	        
+	        //V4R
+	        IF "Data_Internal_Flag_and_Alarm"."Flag[19]_V4Lock_R".NL_AL
+	        THEN
+	            "Data_Valve_Out".V4_R.Manual.Lock := TRUE;
+	            "Data_ModBusData"."MB[774].13_V4_R_Manaul_On" := FALSE;
+	        ELSE
+	            "Data_Valve_Out".V4_R.Manual.Lock := FALSE;
+	        END_IF;
+	        
+	        
+	        
+	        
+	        
+	       
+	        
+	        
+	        REGION V7 L/R
+	            // Statement section REGION
+	            IF "Data_ModBusData"."MB[773].3_V7_L_Manaul_On"
+	            THEN
+	                "Data_Valve_Out".V7_R.Manual.Lock := TRUE;
+	            ELSE
+	                "Data_Valve_Out".V7_R.Manual.Lock := FALSE;
+	            END_IF;
+	            
+	            IF "Data_ModBusData"."MB[774].0_V7_R_Manaul_On"
+	            THEN
+	                "Data_Valve_Out".V7_L.Manual.Lock := TRUE;
+	            ELSE
+	                "Data_Valve_Out".V7_L.Manual.Lock := FALSE;
+	            END_IF;
+	            
+	            
+	        END_REGION
+	        
+	        
+	        REGION V24 Lock
+	            // Statement section REGION
+	            IF "Data_ModBusData"."MB[800].9_V24_Manaul_On_L"
+	            THEN
+	                "Data_ModBusData"."MB[769].14_V24_Lock_R" := TRUE;
+	            ELSE
+	                "Data_ModBusData"."MB[769].14_V24_Lock_R" := FALSE;
+	            END_IF;
+	            
+	            IF "Data_ModBusData"."MB[800].12_V24_Manaul_On_R"
+	            THEN
+	                "Data_ModBusData"."MB[769].13_V24_Lock_L" := TRUE;
+	            ELSE
+	                "Data_ModBusData"."MB[769].13_V24_Lock_L" := FALSE;
+	            END_IF;
+	            
+	            
+	        END_REGION
+	        
+	        
+	        REGION "V29"
+	            // Statement section REGION
+	            
+	            IF "Data_ModBusData".MB_Bool2[795].%X9 = FALSE AND "Data_ModBusData"."MB[787].4_V29_Manaul_On_R" = FALSE
+	            THEN
+	                "Data_ModBusData"."MB[999].9_V29_Lock" := FALSE;
+	            ELSE
+	                "Data_ModBusData"."MB[999].9_V29_Lock" := TRUE;
+	            END_IF;
+	            
+	            
+	            
+	            IF "Data_ModBusData".MB_Bool2[795].%X13 = FALSE AND "Data_ModBusData"."MB[787].5_V29-1_Manaul_On_R" = FALSE
+	            THEN
+	                "Data_ModBusData"."MB[999].10_V29_1_Lock" := FALSE;
+	            ELSE
+	                "Data_ModBusData"."MB[999].10_V29_1_Lock" := TRUE;
+	            END_IF;
+	            
+	            
+	            IF "Data_ModBusData".MB_Bool2[795].%X1 = FALSE AND "Data_ModBusData"."MB[787].6_V29-2_Manaul_On_R" = FALSE
+	            THEN
+	                "Data_ModBusData"."MB[999].11_V29_2_Lock" := FALSE;
+	            ELSE
+	                "Data_ModBusData"."MB[999].11_V29_2_Lock" := TRUE;
+	            END_IF;
+	            
+	            
+	            IF "Data_ModBusData".MB_Bool2[795].%X5 = FALSE AND "Data_ModBusData"."MB[787].7_V29-3_Manaul_On_R" = FALSE
+	            THEN
+	                "Data_ModBusData"."MB[999].12_V29_3_Lock" := FALSE;
+	            ELSE
+	                "Data_ModBusData"."MB[999].12_V29_3_Lock" := TRUE;
+	            END_IF;
+	            
+	        
+	            
+	        END_REGION
+	        
+	    END_REGION
+	
+	        
+	        
+	    
+	    
+	    
+	    
+	END_REGION
+	
+	
+	
+	REGION Proc_Gas_L Prem
+	    
+	    IF ("Data_MODE".LEFT.MODE.STATUS = 1        //1=Proc Gas,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 0    //POWER UP
+	        OR "Data_MODE".LEFT.MODE.STATUS = 2    //2=Proc Gas Stopped,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 3    //3=Proc Gas Failed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 7    //7=Pre Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 15  //15=Post Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 19   //19=Rough Line Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 23
+	        OR "Data_MODE".LEFT.MODE.STATUS = 25)   //23=Panel Purge Completed,
+	        
+	        AND
+	        ("Data_MODE".RIGHT.MODE.STATUS = 0   //1=power up,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 1   //1=Proc Gas,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 2   //2=Proc Gas Stopped,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 3   //3=Proc Gas Failed,
+	        
+	        // 4=Pre Purge, 5=Pre Purge Stopped, 6=Pre Purge Failed, 7=Pre Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 4 OR "Data_MODE".RIGHT.MODE.STATUS = 5
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 6 OR "Data_MODE".RIGHT.MODE.STATUS = 7
+	        
+	        // 8=Change Cyl, 9=Change Cyl Stopped, 10=Change Cyl Failed, 11=Change Cyl Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 8 OR "Data_MODE".RIGHT.MODE.STATUS = 9
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 10 OR "Data_MODE".RIGHT.MODE.STATUS = 11
+	        
+	        // 12=Post Purge, 13=Post Purge Stopped, 14=Post Purge Failed, 15=Post Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 12 OR "Data_MODE".RIGHT.MODE.STATUS = 13
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 14 OR "Data_MODE".RIGHT.MODE.STATUS = 15
+	        
+	        //17=Rough Line Stopped, 18=Rough Line Failed, 19=Rough Line Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 17 OR "Data_MODE".RIGHT.MODE.STATUS = 18
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 19
+	        
+	        // 20=Panel Purge, 21=Panel Purge Stopped, 22=Panel Purge Failed, 23=Panel Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 20 OR "Data_MODE".RIGHT.MODE.STATUS = 21
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 22 OR "Data_MODE".RIGHT.MODE.STATUS = 23
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 25      //AC Standby
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 24 )   //Manual Mode 
+	        AND "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1" = FALSE
+	        AND "Data_SEQ"."Crossover_Logic_L" = FALSE
+	    THEN
+	        "Data_MODE".LEFT.Prem.PROC_GAS := 1 ;
+	    ELSE
+	        "Data_MODE".LEFT.Prem.PROC_GAS := 0;
+	    END_IF;
+	END_REGION
+	
+	REGION "Proc_Gas_R" Prem
+	    // "Proc_Gas_R" Prem
+	    IF ("Data_MODE".RIGHT.MODE.STATUS = 1        //1=Proc Gas,
+	        
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 0 // power up
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 2    //2=Proc Gas Stopped,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 3    //3=Proc Gas Failed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 7    //7=Pre Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 15  //15=Post Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 19   //19=Rough Line Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 23
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 25)   //23=Panel Purge Completed,
+	        
+	        AND
+	        ("Data_MODE".LEFT.MODE.STATUS = 0  // power up
+	        OR "Data_MODE".LEFT.MODE.STATUS = 1   //1=Proc Gas,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 2   //2=Proc Gas Stopped,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 3   //3=Proc Gas Failed,
+	        
+	        // 4=Pre Purge, 5=Pre Purge Stopped, 6=Pre Purge Failed, 7=Pre Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 4 OR "Data_MODE".LEFT.MODE.STATUS = 5
+	        OR "Data_MODE".LEFT.MODE.STATUS = 6 OR "Data_MODE".LEFT.MODE.STATUS = 7
+	        
+	        // 8=Change Cyl, 9=Change Cyl Stopped, 10=Change Cyl Failed, 11=Change Cyl Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 8 OR "Data_MODE".LEFT.MODE.STATUS = 9
+	        OR "Data_MODE".LEFT.MODE.STATUS = 10 OR "Data_MODE".LEFT.MODE.STATUS = 11
+	        
+	        // 12=Post Purge, 13=Post Purge Stopped, 14=Post Purge Failed, 15=Post Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 12 OR "Data_MODE".LEFT.MODE.STATUS = 13
+	        OR "Data_MODE".LEFT.MODE.STATUS = 14 OR "Data_MODE".LEFT.MODE.STATUS = 15
+	        
+	        //17=Rough Line Stopped, 18=Rough Line Failed, 19=Rough Line Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 17 OR "Data_MODE".LEFT.MODE.STATUS = 18
+	        OR "Data_MODE".LEFT.MODE.STATUS = 19
+	        
+	        // 20=Panel Purge, 21=Panel Purge Stopped, 22=Panel Purge Failed, 23=Panel Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 20 OR "Data_MODE".LEFT.MODE.STATUS = 21
+	        OR "Data_MODE".LEFT.MODE.STATUS = 22 OR "Data_MODE".LEFT.MODE.STATUS = 23
+	        OR "Data_MODE".LEFT.MODE.STATUS = 25
+	        OR "Data_MODE".LEFT.MODE.STATUS = 24)
+	        AND "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3" = FALSE
+	        AND "Data_SEQ"."Crossover_Logic_R" = FALSE
+	        
+	        //OR "Data_MODE".RIGHT.MODE.STATUS <> 24 // 24=Manual,
+	    THEN
+	        "Data_MODE".RIGHT.Prem.PROC_GAS := 1;
+	    ELSE
+	        "Data_MODE".RIGHT.Prem.PROC_GAS := 0;
+	    END_IF;
+	    
+	END_REGION
+	
+	REGION PRE_PURGE L
+	    // PRE PURGE L
+	    // 2=Proc Gas Stopped, 3=Proc Gas Failed,
+	    IF ("Data_MODE".LEFT.MODE.STATUS = 2 OR "Data_MODE".LEFT.MODE.STATUS = 3
+	        
+	        OR "Data_MODE".LEFT.MODE.STATUS = 0 // power up
+	        
+	        // 4=Pre Purge, 5=Pre Purge Stopped, 6=Pre Purge Failed, 7=Pre Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 4 OR "Data_MODE".LEFT.MODE.STATUS = 5
+	        OR "Data_MODE".LEFT.MODE.STATUS = 6 OR "Data_MODE".LEFT.MODE.STATUS = 7
+	        
+	        // 8=Change Cyl, 9=Change Cyl Stopped, 10=Change Cyl Failed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 9 OR "Data_MODE".LEFT.MODE.STATUS = 10
+	        
+	        // 13=Post Purge Stopped, 14=Post Purge Failed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 13 OR "Data_MODE".LEFT.MODE.STATUS = 14
+	        
+	        // 17=Rough Line Stopped, 18=Rough Line Failed, 19=Rough Line Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 17 OR "Data_MODE".LEFT.MODE.STATUS = 18
+	        OR "Data_MODE".LEFT.MODE.STATUS = 19
+	        
+	        // 21=Panel Purge Stopped, 22=Panel Purge Failed, 23=Panel Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 21 OR "Data_MODE".LEFT.MODE.STATUS = 22
+	        OR "Data_MODE".LEFT.MODE.STATUS = 23)
+	        
+	        AND
+	        
+	        ("Data_MODE".RIGHT.MODE.STATUS = 0 // power up
+	        OR
+	        // //1=Proc Gas, 2=Proc Gas Stopped, 3=Proc Gas Failed,
+	         "Data_MODE".RIGHT.MODE.STATUS = 1
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 2 OR "Data_MODE".RIGHT.MODE.STATUS = 3
+	        
+	        // 5=Pre Purge Stopped, 6=Pre Purge Failed, 7=Pre Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 5
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 6 OR "Data_MODE".RIGHT.MODE.STATUS = 7
+	        
+	        // 9=Change Cyl Stopped, 10=Change Cyl Failed, 11=Change Cyl Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 9
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 10 OR "Data_MODE".RIGHT.MODE.STATUS = 11
+	        
+	        // 13=Post Purge Stopped, 14=Post Purge Failed, 15=Post Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 13
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 14 OR "Data_MODE".RIGHT.MODE.STATUS = 15
+	        
+	        //17=Rough Line Stopped, 18=Rough Line Failed, 19=Rough Line Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 17 OR "Data_MODE".RIGHT.MODE.STATUS = 18
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 19
+	        
+	        // 21=Panel Purge Stopped, 22=Panel Purge Failed, 23=Panel Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 21
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 22 OR "Data_MODE".RIGHT.MODE.STATUS = 23
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 24 )
+	        
+	        //OR "Data_MODE".LEFT.MODE.STATUS <> 24) // 24=Manual,
+	        AND "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1" = FALSE
+	        
+	    THEN
+	        "Data_MODE".LEFT.Prem.Pre_Purge := 1;
+	    ELSE
+	        "Data_MODE".LEFT.Prem.Pre_Purge := 0;
+	    END_IF;
+	END_REGION
+	
+	REGION PRE_PURGE R
+	    // PRE PURGE R
+	    IF ("Data_MODE".RIGHT.MODE.STATUS = 2 OR "Data_MODE".RIGHT.MODE.STATUS = 3
+	        
+	        OR "Data_MODE".RIGHT.MODE.STATUS =0 // power up
+	        
+	        // 4=Pre Purge, 5=Pre Purge Stopped, 6=Pre Purge Failed, 7=Pre Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 4 OR "Data_MODE".RIGHT.MODE.STATUS = 5
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 6 OR "Data_MODE".RIGHT.MODE.STATUS = 7
+	        
+	        // 8=Change Cyl, 9=Change Cyl Stopped, 10=Change Cyl Failed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 9 OR "Data_MODE".RIGHT.MODE.STATUS = 10
+	        
+	        // 13=Post Purge Stopped, 14=Post Purge Failed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 13 OR "Data_MODE".RIGHT.MODE.STATUS = 14
+	        
+	        // 17=Rough Line Stopped, 18=Rough Line Failed, 19=Rough Line Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 17 OR "Data_MODE".RIGHT.MODE.STATUS = 18
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 19
+	        
+	        // 21=Panel Purge Stopped, 22=Panel Purge Failed, 23=Panel Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 21 OR "Data_MODE".RIGHT.MODE.STATUS = 22
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 23)
+	        AND
+	        
+	        // //1=Proc Gas, 2=Proc Gas Stopped, 3=Proc Gas Failed,
+	        ("Data_MODE".LEFT.MODE.STATUS = 0 //power up
+	        OR
+	        "Data_MODE".LEFT.MODE.STATUS = 1
+	        OR "Data_MODE".LEFT.MODE.STATUS = 2 OR "Data_MODE".LEFT.MODE.STATUS = 3
+	        
+	        // 5=Pre Purge Stopped, 6=Pre Purge Failed, 7=Pre Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 5
+	        OR "Data_MODE".LEFT.MODE.STATUS = 6 OR "Data_MODE".LEFT.MODE.STATUS = 7
+	        
+	        // 9=Change Cyl Stopped, 10=Change Cyl Failed, 11=Change Cyl Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 9
+	        OR "Data_MODE".LEFT.MODE.STATUS = 10 OR "Data_MODE".LEFT.MODE.STATUS = 11
+	        
+	        // 13=Post Purge Stopped, 14=Post Purge Failed, 15=Post Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 13
+	        OR "Data_MODE".LEFT.MODE.STATUS = 14 OR "Data_MODE".LEFT.MODE.STATUS = 15
+	        
+	        //17=Rough Line Stopped, 18=Rough Line Failed, 19=Rough Line Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 17 OR "Data_MODE".LEFT.MODE.STATUS = 18
+	        OR "Data_MODE".LEFT.MODE.STATUS = 19
+	        
+	        // 21=Panel Purge Stopped, 22=Panel Purge Failed, 23=Panel Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 21
+	        OR "Data_MODE".LEFT.MODE.STATUS = 22 OR "Data_MODE".LEFT.MODE.STATUS = 23
+	        OR "Data_MODE".LEFT.MODE.STATUS = 24 )
+	        
+	        AND "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3" = FALSE
+	        
+	        //OR "Data_MODE".LEFT.MODE.STATUS <> 24 // 24=Manual,
+	    THEN
+	        "Data_MODE".RIGHT.Prem.Pre_Purge := 1;
+	    ELSE
+	        "Data_MODE".RIGHT.Prem.Pre_Purge := 0;
+	    END_IF;
+	END_REGION
+	
+	
+	REGION Change_Cyl_L
+	    // Change_Cyl_L
+	    
+	    
+	    
+	    // 7=Pre Purge Completed,
+	    IF ("Data_MODE".LEFT.MODE.STATUS = 7
+	        
+	        
+	        
+	        // 8=Change Cyl, 9=Change Cyl Stopped, 10=Change Cyl Failed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 8 OR "Data_MODE".LEFT.MODE.STATUS = 9
+	        OR "Data_MODE".LEFT.MODE.STATUS = 10 OR "Data_MODE".LEFT.MODE.STATUS = 11
+	        
+	        // 13=Post Purge Stopped, 14=Post Purge Failed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 13 OR "Data_MODE".LEFT.MODE.STATUS = 14)
+	        
+	        AND
+	        
+	        // //1=Proc Gas, 2=Proc Gas Stopped, 3=Proc Gas Failed,
+	       ( "Data_MODE".RIGHT.MODE.STATUS = 0  // power up
+	        OR
+	         "Data_MODE".RIGHT.MODE.STATUS = 1
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 2 OR "Data_MODE".RIGHT.MODE.STATUS = 3
+	        
+	        // 5=Pre Purge Stopped, 6=Pre Purge Failed, 7=Pre Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 5
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 6 OR "Data_MODE".RIGHT.MODE.STATUS = 7
+	        
+	        // 9=Change Cyl Stopped, 10=Change Cyl Failed, 11=Change Cyl Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 9
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 10 OR "Data_MODE".RIGHT.MODE.STATUS = 11
+	        
+	        // 13=Post Purge Stopped, 14=Post Purge Failed, 15=Post Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 13
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 14 OR "Data_MODE".RIGHT.MODE.STATUS = 15
+	        
+	        //17=Rough Line Stopped, 18=Rough Line Failed, 19=Rough Line Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 17 OR "Data_MODE".RIGHT.MODE.STATUS = 18
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 19
+	        
+	        // 21=Panel Purge Stopped, 22=Panel Purge Failed, 23=Panel Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 21
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 22 OR "Data_MODE".RIGHT.MODE.STATUS = 23
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 24)
+	        AND "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1" = FALSE
+	       // OR "Data_MODE".LEFT.MODE.STATUS <> 24 // 24=Manual,
+	    THEN
+	        "Data_MODE".LEFT.Prem.Change_Cyl := 1;
+	    ELSE
+	        "Data_MODE".LEFT.Prem.Change_Cyl := 0;
+	    END_IF;
+	END_REGION
+	
+	REGION Change_Cyl_R
+	    // Change_Cyl_R
+	    
+	    // 7=Pre Purge Completed,
+	    IF ("Data_MODE".RIGHT.MODE.STATUS = 7
+	        
+	       
+	        
+	        // 8=Change Cyl, 9=Change Cyl Stopped, 10=Change Cyl Failed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 8 OR "Data_MODE".RIGHT.MODE.STATUS = 9
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 10 OR "Data_MODE".RIGHT.MODE.STATUS = 11
+	        
+	        // 13=Post Purge Stopped, 14=Post Purge Failed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 13 OR "Data_MODE".RIGHT.MODE.STATUS = 14)
+	        
+	        AND
+	        
+	        // //1=Proc Gas, 2=Proc Gas Stopped, 3=Proc Gas Failed,
+	        ("Data_MODE".LEFT.MODE.STATUS = 0 
+	        OR
+	         "Data_MODE".LEFT.MODE.STATUS = 1
+	        OR "Data_MODE".LEFT.MODE.STATUS = 2 OR "Data_MODE".LEFT.MODE.STATUS = 3
+	        
+	        // 5=Pre Purge Stopped, 6=Pre Purge Failed, 7=Pre Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 5
+	        OR "Data_MODE".LEFT.MODE.STATUS = 6 OR "Data_MODE".LEFT.MODE.STATUS = 7
+	        
+	        // 9=Change Cyl Stopped, 10=Change Cyl Failed, 11=Change Cyl Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 9
+	        OR "Data_MODE".LEFT.MODE.STATUS = 10 OR "Data_MODE".LEFT.MODE.STATUS = 11
+	        
+	        // 13=Post Purge Stopped, 14=Post Purge Failed, 15=Post Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 13
+	        OR "Data_MODE".LEFT.MODE.STATUS = 14 OR "Data_MODE".LEFT.MODE.STATUS = 15
+	        
+	        //17=Rough Line Stopped, 18=Rough Line Failed, 19=Rough Line Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 17 OR "Data_MODE".LEFT.MODE.STATUS = 18
+	        OR "Data_MODE".LEFT.MODE.STATUS = 19
+	        
+	        // 21=Panel Purge Stopped, 22=Panel Purge Failed, 23=Panel Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 21
+	        OR "Data_MODE".LEFT.MODE.STATUS = 22 OR "Data_MODE".LEFT.MODE.STATUS = 23
+	        OR "Data_MODE".LEFT.MODE.STATUS = 24)
+	        AND "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3" = FALSE
+	      //  OR "Data_MODE".RIGHT.MODE.STATUS <> 24 // 24=Manual,
+	    THEN
+	        "Data_MODE".RIGHT.Prem.Change_Cyl := 1;
+	    ELSE
+	        "Data_MODE".RIGHT.Prem.Change_Cyl := 0;
+	    END_IF;
+	END_REGION
+	    
+	    
+	REGION POST_PURGE_L
+	    // POST_PURGE_L
+	    
+	    IF ("Data_MODE".LEFT.MODE.STATUS = 11   //11=Change Cyl Completed
+	        
+	        
+	        
+	        // 12=Post Purge, 13=Post Purge Stopped, 14=Post Purge Failed, 15=Post Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 12 OR "Data_MODE".LEFT.MODE.STATUS = 13
+	        OR "Data_MODE".LEFT.MODE.STATUS = 14 OR "Data_MODE".LEFT.MODE.STATUS = 15)
+	        
+	        AND
+	        
+	       ( "Data_MODE".RIGHT.MODE.STATUS = 0
+	        OR
+	        // //1=Proc Gas, 2=Proc Gas Stopped, 3=Proc Gas Failed,
+	        "Data_MODE".RIGHT.MODE.STATUS = 1
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 2 OR "Data_MODE".RIGHT.MODE.STATUS = 3
+	        
+	        // 5=Pre Purge Stopped, 6=Pre Purge Failed, 7=Pre Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 5
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 6 OR "Data_MODE".RIGHT.MODE.STATUS = 7
+	        
+	        // 9=Change Cyl Stopped, 10=Change Cyl Failed, 11=Change Cyl Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 9
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 10 OR "Data_MODE".RIGHT.MODE.STATUS = 11
+	        
+	        // 13=Post Purge Stopped, 14=Post Purge Failed, 15=Post Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 13
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 14 OR "Data_MODE".RIGHT.MODE.STATUS = 15
+	        
+	        //17=Rough Line Stopped, 18=Rough Line Failed, 19=Rough Line Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 17 OR "Data_MODE".RIGHT.MODE.STATUS = 18
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 19
+	        
+	        // 21=Panel Purge Stopped, 22=Panel Purge Failed, 23=Panel Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 21
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 22 OR "Data_MODE".RIGHT.MODE.STATUS = 23
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 24)
+	        AND "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1" = FALSE
+	        //  OR "Data_MODE".LEFT.MODE.STATUS <> 24 // 24=Manual,
+	    THEN
+	        "Data_MODE".LEFT.Prem.Post_Purge := 1;
+	    ELSE
+	        "Data_MODE".LEFT.Prem.Post_Purge := 0;
+	    END_IF;
+	END_REGION
+	REGION POST_PURGE_R
+	    // POST_PURGE_R
+	    
+	    IF ("Data_MODE".RIGHT.MODE.STATUS = 11   //11=Change Cyl Completed
+	        
+	       
+	        
+	        // 12=Post Purge, 13=Post Purge Stopped, 14=Post Purge Failed, 15=Post Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 12 OR "Data_MODE".RIGHT.MODE.STATUS = 13
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 14 OR "Data_MODE".RIGHT.MODE.STATUS = 15)
+	        
+	        AND
+	        
+	        ("Data_MODE".LEFT.MODE.STATUS = 0
+	        OR
+	        // //1=Proc Gas, 2=Proc Gas Stopped, 3=Proc Gas Failed,
+	         "Data_MODE".LEFT.MODE.STATUS = 1
+	        OR "Data_MODE".LEFT.MODE.STATUS = 2 OR "Data_MODE".LEFT.MODE.STATUS = 3
+	        
+	        // 5=Pre Purge Stopped, 6=Pre Purge Failed, 7=Pre Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 5
+	        OR "Data_MODE".LEFT.MODE.STATUS = 6 OR "Data_MODE".LEFT.MODE.STATUS = 7
+	        
+	        // 9=Change Cyl Stopped, 10=Change Cyl Failed, 11=Change Cyl Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 9
+	        OR "Data_MODE".LEFT.MODE.STATUS = 10 OR "Data_MODE".LEFT.MODE.STATUS = 11
+	        
+	        // 13=Post Purge Stopped, 14=Post Purge Failed, 15=Post Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 13
+	        OR "Data_MODE".LEFT.MODE.STATUS = 14 OR "Data_MODE".LEFT.MODE.STATUS = 15
+	        
+	        //17=Rough Line Stopped, 18=Rough Line Failed, 19=Rough Line Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 17 OR "Data_MODE".LEFT.MODE.STATUS = 18
+	        OR "Data_MODE".LEFT.MODE.STATUS = 19
+	        
+	        // 21=Panel Purge Stopped, 22=Panel Purge Failed, 23=Panel Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 21
+	        OR "Data_MODE".LEFT.MODE.STATUS = 22 OR "Data_MODE".LEFT.MODE.STATUS = 23
+	        OR "Data_MODE".LEFT.MODE.STATUS = 24)
+	        AND "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3" = FALSE
+	      //  OR "Data_MODE".RIGHT.MODE.STATUS <> 24 // 24=Manual,
+	    THEN
+	        "Data_MODE".RIGHT.Prem.Post_Purge := 1;
+	    ELSE
+	        "Data_MODE".RIGHT.Prem.Post_Purge := 0;
+	    END_IF;
+	END_REGION
+	    
+	REGION Rough_Line_L
+	    
+	    // Rough_Line_L
+	    
+	    IF ("Data_MODE".LEFT.MODE.STATUS = 2    //2=Proc Gas Stopped,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 3    //3=Proc Gas Failed,
+	        
+	       
+	        
+	        OR "Data_MODE".LEFT.MODE.STATUS = 7    //7=Pre_Purge Complete,
+	        
+	        // 15=Post Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 15
+	        
+	        
+	        
+	        // 16=Rough Line, 17=Rough Line Stopped, 18=Rough Line Failed, 19=Rough Line Completed,
+	        OR  "Data_MODE".LEFT.MODE.STATUS = 16 OR "Data_MODE".LEFT.MODE.STATUS = 17
+	        OR "Data_MODE".LEFT.MODE.STATUS = 18 OR "Data_MODE".LEFT.MODE.STATUS = 19
+	        
+	        // 21=Panel Purge Stopped,23=Panel Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 21 OR "Data_MODE".LEFT.MODE.STATUS = 23)
+	        
+	        AND
+	        
+	        ("Data_MODE".RIGHT.MODE.STATUS = 0
+	        OR
+	        // 2=Proc Gas Stopped, 3=Proc Gas Failed,
+	         "Data_MODE".RIGHT.MODE.STATUS = 2 OR "Data_MODE".RIGHT.MODE.STATUS = 3
+	        
+	        // 5=Pre Purge Stopped, 6=Pre Purge Failed, 7=Pre Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 5
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 6 OR "Data_MODE".RIGHT.MODE.STATUS = 7
+	        
+	        // 9=Change Cyl Stopped, 10=Change Cyl Failed, 11=Change Cyl Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 9
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 10 OR "Data_MODE".RIGHT.MODE.STATUS = 11
+	        
+	        // 13=Post Purge Stopped, 14=Post Purge Failed, 15=Post Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 13
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 14 OR "Data_MODE".RIGHT.MODE.STATUS = 15
+	        
+	        //17=Rough Line Stopped, 18=Rough Line Failed, 19=Rough Line Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 17 OR "Data_MODE".RIGHT.MODE.STATUS = 18
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 19
+	        
+	        // 21=Panel Purge Stopped, 22=Panel Purge Failed, 23=Panel Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 21
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 22 OR "Data_MODE".RIGHT.MODE.STATUS = 23
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 24)
+	        AND "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1" = FALSE
+	       // OR "Data_MODE".LEFT.MODE.STATUS <> 24 // 24=Manual,
+	    THEN
+	        "Data_MODE".LEFT.Prem.Rough_Line := 1;
+	    ELSE
+	        "Data_MODE".LEFT.Prem.Rough_Line := 0;
+	    END_IF;
+	END_REGION
+	REGION Rough_Line_R
+	    // Rough_Line_R
+	    
+	    IF ("Data_MODE".RIGHT.MODE.STATUS = 2    //2=Proc Gas Stopped,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 3    //3=Proc Gas Failed,
+	        
+	        
+	        
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 7    //7=Pre_Purge Complete,
+	        
+	        // 15=Post Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 15
+	        
+	        // 16=Rough Line, 17=Rough Line Stopped, 18=Rough Line Failed, 19=Rough Line Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 16 OR "Data_MODE".RIGHT.MODE.STATUS = 17
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 18 OR "Data_MODE".RIGHT.MODE.STATUS = 19
+	        
+	        // 21=Panel Purge Stopped,23=Panel Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 21 OR "Data_MODE".RIGHT.MODE.STATUS = 23)
+	        
+	        AND
+	        
+	       ( "Data_MODE".LEFT.MODE.STATUS = 0
+	        OR
+	        // 2=Proc Gas Stopped, 3=Proc Gas Failed,
+	        "Data_MODE".LEFT.MODE.STATUS = 2 OR "Data_MODE".LEFT.MODE.STATUS = 3
+	        
+	        // 5=Pre Purge Stopped, 6=Pre Purge Failed, 7=Pre Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 5
+	        OR "Data_MODE".LEFT.MODE.STATUS = 6 OR "Data_MODE".LEFT.MODE.STATUS = 7
+	        
+	        // 9=Change Cyl Stopped, 10=Change Cyl Failed, 11=Change Cyl Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 9
+	        OR "Data_MODE".LEFT.MODE.STATUS = 10 OR "Data_MODE".LEFT.MODE.STATUS = 11
+	        
+	        // 13=Post Purge Stopped, 14=Post Purge Failed, 15=Post Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 13
+	        OR "Data_MODE".LEFT.MODE.STATUS = 14 OR "Data_MODE".LEFT.MODE.STATUS = 15
+	        
+	        //17=Rough Line Stopped, 18=Rough Line Failed, 19=Rough Line Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 17 OR "Data_MODE".LEFT.MODE.STATUS = 18
+	        OR "Data_MODE".LEFT.MODE.STATUS = 19
+	        
+	        // 21=Panel Purge Stopped, 22=Panel Purge Failed, 23=Panel Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 21
+	        OR "Data_MODE".LEFT.MODE.STATUS = 22 OR "Data_MODE".LEFT.MODE.STATUS = 23
+	        OR "Data_MODE".LEFT.MODE.STATUS = 24)
+	        AND "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3" = FALSE
+	        //   OR "Data_MODE".RIGHT.MODE.STATUS <> 24 // 24=Manual,
+	    THEN
+	        "Data_MODE".RIGHT.Prem.Rough_Line := 1;
+	    ELSE
+	        "Data_MODE".RIGHT.Prem.Rough_Line := 0;
+	    END_IF;
+	END_REGION
+	    
+	    
+	REGION Panel_Purge_L
+	    
+	    // Panel_Purge_L
+	    
+	    IF ("Data_MODE".LEFT.MODE.STATUS = 2    //2=Proc Gas Stopped,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 3    //3=Proc Gas Failed,
+	        
+	       
+	        
+	        OR "Data_MODE".LEFT.MODE.STATUS = 7    //7=Pre_Purge Complete,
+	        
+	        // 15=Post Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 15
+	        
+	        // 17=Rough Line Stopped,19=Rough Line Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 17 OR "Data_MODE".LEFT.MODE.STATUS = 19
+	        
+	        // 20=Panel Purge, 21=Panel Purge Stopped, 22=Panel Purge Failed, 23=Panel Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 20 OR "Data_MODE".LEFT.MODE.STATUS = 21
+	        OR "Data_MODE".LEFT.MODE.STATUS = 22 OR "Data_MODE".LEFT.MODE.STATUS = 23)
+	        
+	        AND
+	        
+	        ("Data_MODE".RIGHT.MODE.STATUS = 0
+	        OR
+	        // 1=Proc Gas, 2=Proc Gas Stopped, 3=Proc Gas Failed,
+	       "Data_MODE".RIGHT.MODE.STATUS = 1 OR "Data_MODE".RIGHT.MODE.STATUS = 2
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 3
+	        
+	        // 5=Pre Purge Stopped, 6=Pre Purge Failed, 7=Pre Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 5
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 6 OR "Data_MODE".RIGHT.MODE.STATUS = 7
+	        
+	        // 9=Change Cyl Stopped, 10=Change Cyl Failed, 11=Change Cyl Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 9
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 10 OR "Data_MODE".RIGHT.MODE.STATUS = 11
+	        
+	        // 13=Post Purge Stopped, 14=Post Purge Failed, 15=Post Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 13
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 14 OR "Data_MODE".RIGHT.MODE.STATUS = 15
+	        
+	        //17=Rough Line Stopped, 18=Rough Line Failed, 19=Rough Line Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 17 OR "Data_MODE".RIGHT.MODE.STATUS = 18
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 19
+	        
+	        // 21=Panel Purge Stopped, 22=Panel Purge Failed, 23=Panel Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 21
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 22 OR "Data_MODE".RIGHT.MODE.STATUS = 23
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 24)
+	        AND "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1" = FALSE
+	      //  OR "Data_MODE".LEFT.MODE.STATUS <> 24 // 24=Manual,
+	    THEN
+	        "Data_MODE".LEFT.Prem.Panel_Purge := 1;
+	    ELSE
+	        "Data_MODE".LEFT.Prem.Panel_Purge := 0;
+	    END_IF;
+	END_REGION
+	    
+	REGION Panel_Purge_R
+	    
+	    // Panel_Purge_R
+	    
+	    IF ("Data_MODE".RIGHT.MODE.STATUS = 2    //2=Proc Gas Stopped,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 3    //3=Proc Gas Failed,
+	        
+	       
+	        
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 7    //7=Pre_Purge Complete,
+	        
+	        // 15=Post Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 15
+	        
+	        // 17=Rough Line Stopped,19=Rough Line Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 17 OR "Data_MODE".RIGHT.MODE.STATUS = 19
+	        
+	        // 20=Panel Purge, 21=Panel Purge Stopped, 22=Panel Purge Failed, 23=Panel Purge Completed,
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 20 OR "Data_MODE".RIGHT.MODE.STATUS = 21
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 22 OR "Data_MODE".RIGHT.MODE.STATUS = 23)
+	        
+	        AND 
+	        
+	       ( "Data_MODE".LEFT.MODE.STATUS = 0
+	        OR
+	        // 1=Proc Gas, 2=Proc Gas Stopped, 3=Proc Gas Failed,
+	         "Data_MODE".LEFT.MODE.STATUS = 1 OR "Data_MODE".LEFT.MODE.STATUS = 2
+	        OR "Data_MODE".LEFT.MODE.STATUS = 3
+	        
+	        // 5=Pre Purge Stopped, 6=Pre Purge Failed, 7=Pre Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 5
+	        OR "Data_MODE".LEFT.MODE.STATUS = 6 OR "Data_MODE".LEFT.MODE.STATUS = 7
+	        
+	        // 9=Change Cyl Stopped, 10=Change Cyl Failed, 11=Change Cyl Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 9
+	        OR "Data_MODE".LEFT.MODE.STATUS = 10 OR "Data_MODE".LEFT.MODE.STATUS = 11
+	        
+	        // 13=Post Purge Stopped, 14=Post Purge Failed, 15=Post Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 13
+	        OR "Data_MODE".LEFT.MODE.STATUS = 14 OR "Data_MODE".LEFT.MODE.STATUS = 15
+	        
+	        //17=Rough Line Stopped, 18=Rough Line Failed, 19=Rough Line Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 17 OR "Data_MODE".LEFT.MODE.STATUS = 18
+	        OR "Data_MODE".LEFT.MODE.STATUS = 19
+	        
+	        // 21=Panel Purge Stopped, 22=Panel Purge Failed, 23=Panel Purge Completed,
+	        OR "Data_MODE".LEFT.MODE.STATUS = 21
+	        OR "Data_MODE".LEFT.MODE.STATUS = 22 OR "Data_MODE".LEFT.MODE.STATUS = 23
+	        OR "Data_MODE".LEFT.MODE.STATUS = 24)
+	        AND "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3" = FALSE
+	      //  OR "Data_MODE".RIGHT.MODE.STATUS <> 24 // 24=Manual,
+	    THEN
+	        "Data_MODE".RIGHT.Prem.Panel_Purge := 1;
+	    ELSE
+	        "Data_MODE".RIGHT.Prem.Panel_Purge := 0;
+	    END_IF;
+	END_REGION
+	    
+	    
+	    
+	    
+	    
+	    
+END_FUNCTION_BLOCK
+

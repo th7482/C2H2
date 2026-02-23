@@ -1,0 +1,55 @@
+﻿FUNCTION_BLOCK "Barcode_Type_In"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR 
+      Timer1 {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+   END_VAR
+
+
+BEGIN
+	
+	
+	
+	IF "Data_ModBusData"."MB[780].10_Scale_L1_Barcode_Verify_Confirm"
+	THEN
+	    "Data_ModBusData"."MB[780].10_Scale_L1_Barcode_Verify_Confirm" := FALSE;
+	END_IF;
+	IF "Data_ModBusData"."MB[780].11_Scale_R1_Barcode_Verify_Confirm"
+	THEN
+	    "Data_ModBusData"."MB[780].11_Scale_R1_Barcode_Verify_Confirm" := FALSE;
+	END_IF;
+	
+	IF "Data_ModBusData"."MB[785].3_Scale_R2_Barcode_Verify_Confirm"
+	THEN
+	    "Data_ModBusData"."MB[785].3_Scale_R2_Barcode_Verify_Confirm" := FALSE;
+	END_IF;
+	IF "Data_ModBusData"."MB[785].2_Scale_L2_Barcode_Verify_Confirm"
+	THEN
+	    "Data_ModBusData"."MB[785].2_Scale_L2_Barcode_Verify_Confirm" := FALSE;
+	END_IF;
+	
+	IF "Data_ModBusData"."MB[785].7_Scale_L3_Barcode_Verify_Confirm"
+	THEN
+	    "Data_ModBusData"."MB[785].7_Scale_L3_Barcode_Verify_Confirm" := FALSE;
+	END_IF;
+	IF "Data_ModBusData"."MB[786].10_Scale_R3_Barcode_Verify_Confirm"
+	THEN
+	    "Data_ModBusData"."MB[786].10_Scale_R3_Barcode_Verify_Confirm" := FALSE;
+	END_IF;
+	
+	IF "Data_ModBusData"."MB[786].13_Scale_L4_Barcode_Verify_Confirm"
+	THEN
+	    "Data_ModBusData"."MB[786].13_Scale_L4_Barcode_Verify_Confirm" := FALSE;
+	END_IF;
+	IF "Data_ModBusData"."MB[787].14_Scale_R4_Barcode_Verify_Confirm"
+	THEN
+	    "Data_ModBusData"."MB[787].14_Scale_R4_Barcode_Verify_Confirm" := FALSE;
+	END_IF;
+	
+	
+	
+	
+	
+	
+END_FUNCTION_BLOCK
+

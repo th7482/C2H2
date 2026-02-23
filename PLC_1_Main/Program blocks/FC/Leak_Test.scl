@@ -1,0 +1,81 @@
+﻿FUNCTION "Leak_Test" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_IN_OUT 
+      InOUT : "Leak_Test_Type";
+   END_VAR
+
+   VAR_TEMP 
+      PT_temp : DInt;
+      ET_temp : DInt;
+      Excute_time_temp : DInt;
+   END_VAR
+
+
+BEGIN
+	//Leak Timer 時間設定
+	
+	#InOUT.Timer.TON(IN := #InOUT.Go_Leak_Test,
+	                 PT := DINT_TO_TIME(INT_TO_DINT(#InOUT.Duration_Set) * 1000*60));
+	
+	#InOUT.Delay.TON(IN := #InOUT.Go_Leak_Test,
+	                 PT := T#1S);
+	
+	//"Leak 時間設定" 如小於 "最小時間值"則以最小時間測漏
+	// IF #InOUT.Duration_Set < #InOUT.Minmum_Set
+	// THEN
+	//     #InOUT.Duration_Set := #InOUT.Minmum_Set;
+	// END_IF;
+	
+	
+	//上緣觸發暫存
+	"RisingEdgeDetection"(signal := #InOUT.Go_Leak_Test,
+	                      RisingDetection := #InOUT.Rising_data.temp,
+	                      thirdVariable := #InOUT.Rising_data.Q);
+	//開始測漏時記錄當下數值
+	IF #InOUT.Rising_data.temp
+	THEN
+	    #InOUT.Temp_AI := #InOUT.AI_Leak;
+	END_IF;
+	
+	IF #InOUT.Timer.IN AND #InOUT.Delay.Q
+	THEN
+	    IF (#InOUT.Delta) < 0
+	    THEN
+	        IF (#InOUT.Temp_AI - #InOUT.AI_Leak) > ABS(#InOUT.Delta * 10) AND (#InOUT.AI_Leak < #InOUT.Temp_AI)
+	        THEN
+	            #InOUT.Leak_Test_Fail := TRUE;
+	            
+	        END_IF;
+	    END_IF;
+	    
+	    IF (#InOUT.Delta) > 0
+	    THEN
+	        IF (#InOUT.AI_Leak - #InOUT.Temp_AI ) > ABS(#InOUT.Delta*10)  AND (#InOUT.AI_Leak > #InOUT.Temp_AI)
+	        THEN
+	            #InOUT.Leak_Test_Fail := TRUE;
+	            
+	        END_IF;
+	    END_IF;
+	
+	END_IF;
+	
+	#PT_temp := TIME_TO_DINT(#InOUT.Timer.PT);
+	#ET_temp := TIME_TO_DINT(#InOUT.Timer.ET);
+	
+	
+	#Excute_time_temp := #PT_temp  - #ET_temp;
+	#InOUT.Display_Time.Hr := #Excute_time_temp / (60 * 60 * 1000);
+	#InOUT.Display_Time.Min := #Excute_time_temp / (60 * 1000) - (#InOUT.Display_Time.Hr  * 60);
+	IF #InOUT.Display_Time.Hr < 1 OR #InOUT.Display_Time.Hr = 0
+	THEN
+	    #InOUT.Display_Time.Sec := (#Excute_time_temp / 1000) - (#InOUT.Display_Time.Min * 60);
+	ELSIF #InOUT.Display_Time.Hr > 1 OR #InOUT.Display_Time.Hr = 1
+	THEN
+	    #InOUT.Display_Time.Sec := ((#Excute_time_temp / 1000) - (#InOUT.Display_Time.Min * 60 ))-(#InOUT.Display_Time.Hr*3600);
+	END_IF;
+	
+	
+	
+END_FUNCTION
+

@@ -1,0 +1,185 @@
+﻿FUNCTION "Valve_output_single_set_V29" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      Interlock : Bool;
+      Prem_1 : Bool;
+      Prem_2 : Bool;
+      SD1 : Bool;
+      SD2 : Bool;
+      Side : Int;
+      Reset_INFO_NUM : Int;
+      Enable : Bool;
+      Requst : Bool;
+   END_VAR
+
+   VAR_IN_OUT 
+      InOut_1 : "Valve_Out";
+      Valve_Output : Bool;
+      HMI_Show : Bool;
+      Count_RST : Bool;
+      PreMan2 : Bool;
+      PreMan1 : Bool;
+      Reset_Comfirm_bit : Bool;
+      Count_CV : Int;
+      Count {InstructionName := 'IEC_COUNTER'; LibVersion := '1.0'} : IEC_COUNTER;
+   END_VAR
+
+   VAR_TEMP 
+      Rising : Struct
+         temp : Bool;
+         q : Bool;
+         Rising : Struct
+            temp : Bool;
+            q : Bool;
+         END_STRUCT;
+      END_STRUCT;
+      Rising1 : Struct
+         temp : Bool;
+         q : Bool;
+      END_STRUCT;
+      Rising2 : Struct
+         temp : Bool;
+         q : Bool;
+      END_STRUCT;
+   END_VAR
+
+
+BEGIN
+	IF #Interlock = FALSE
+	THEN
+	    IF ((#Prem_1 = TRUE OR #PreMan1 = TRUE) AND #SD1 = FALSE
+	        OR (#Prem_2 = TRUE OR #PreMan2 = TRUE) AND #SD2 = FALSE) AND #Enable AND #Requst = FALSE
+	    THEN
+	        #Valve_Output := TRUE;
+	    ELSE
+	        #Valve_Output := FALSE;
+	    END_IF;
+	ELSE
+	    #Valve_Output := FALSE;
+	END_IF;
+	#Count.CTU(CU := #Valve_Output,
+	           R := #Count_RST,
+	           PV := 16#FFF,
+	           CV => #Count_CV);
+	REGION Valve Open/Close POP
+	    
+	   
+	    
+	    
+	    REGION //L R M 3張畫面任一張關閉就關閉各別Valve的開啟頁面bit
+	        
+	        
+	        "RisingEdgeDetection"(signal := "Data_Valve_Out".HMI_Valve_TEMP.POP_Off_Bit,
+	                              RisingDetection := #InOut_1.Manual.RisingEdge3.temp,
+	                              thirdVariable := #InOut_1.Manual.RisingEdge3.Q);
+	        
+	        IF NOT "Data_ModBusData"."MB[773].8_Common_Valve_L_HMI_Show"
+	            AND NOT "Data_ModBusData"."MB[773].9_Common_Valve_R_HMI_Show"
+	            AND NOT "Data_ModBusData"."MB[773].10_Common_Valve_M_HMI_Show"
+	        THEN
+	            "Data_Valve_Out".HMI_Valve_TEMP.POP_Off_Bit := TRUE;
+	        ELSE
+	            "Data_Valve_Out".HMI_Valve_TEMP.POP_Off_Bit := FALSE;
+	        END_IF;
+	        
+	        IF #InOut_1.Manual.RisingEdge3.temp
+	        THEN
+	            #HMI_Show := FALSE;
+	        END_IF;
+	    END_REGION
+	
+	    
+	    
+	    
+	   
+	    REGION 各別頁面啟動後開啟L R M的開啟畫面
+	        "RisingEdgeDetection"(signal := #HMI_Show,
+	                              RisingDetection := #InOut_1.Manual.RisingEdge2.temp,
+	                              thirdVariable := #InOut_1.Manual.RisingEdge2.Q);
+	        
+	        IF #InOut_1.Manual.RisingEdge2.temp
+	        THEN
+	            
+	            IF #Side = 0 //L side
+	            THEN
+	                "Data_ModBusData"."MB[773].8_Common_Valve_L_HMI_Show" := TRUE;
+	            END_IF;
+	            IF #Side = 1 //R side
+	            THEN
+	                "Data_ModBusData"."MB[773].9_Common_Valve_R_HMI_Show" := TRUE;
+	                ;
+	            END_IF;
+	            IF #Side = 2 //M side
+	            THEN
+	                "Data_ModBusData"."MB[773].10_Common_Valve_M_HMI_Show" := TRUE;
+	                ;
+	            END_IF;
+	        END_IF;
+	    END_REGION
+	
+	    
+	    //各別頁面的啟動按鈕訊號
+	    IF #HMI_Show
+	    THEN
+	        "RisingEdgeDetection"(signal := "Data_ModBusData"."MB[773].11_Common_Valve_On",
+	                              RisingDetection := #InOut_1.Manual.RisingEdge1.temp,
+	                              thirdVariable := #InOut_1.Manual.RisingEdge1.Q);
+	        IF #InOut_1.Manual.RisingEdge1.temp
+	        THEN
+	            IF "Data_ModBusData"."MB[766].6_Manaul_HMI_Start_L"
+	            THEN
+	                #PreMan1 := TRUE;
+	            ELSIF
+	                "Data_ModBusData"."MB[767].6_Manaul_HMI_Start_R"
+	            THEN
+	                #PreMan2 := TRUE;
+	            END_IF;
+	        END_IF;
+	        
+	    END_IF;
+	END_REGION
+	
+	        REGION Conter Reset Confirm POP
+	            // Statement section REGION
+	            
+	            "RisingEdgeDetection"(signal := #Reset_Comfirm_bit,
+	                                  RisingDetection := #Rising.temp,
+	                                  thirdVariable := #Rising.q);
+	            
+	            "RisingEdgeDetection"(signal := "Data_ModBusData"."MB[784].9_Valve_Reset_Comm_show_off",
+	                                  RisingDetection := #Rising1.temp,
+	                                  thirdVariable := #Rising1.q);
+	            "RisingEdgeDetection"(signal := NOT #Count_RST,
+	                                  RisingDetection := #Rising2.temp,
+	                                  thirdVariable := #Rising2.q);
+	            
+	            IF #Rising.temp
+	            THEN
+	                "Data_ModBusData"."MB[783].7_Valve_Reset_Common_show" := TRUE;
+	                "Data_ModBusData"."MB[1024]_Valve_Common_INFO_Reset" := #Reset_INFO_NUM;
+	                
+	            END_IF;
+	            
+	            IF #Rising1.temp
+	            THEN
+	                "Data_ModBusData"."MB[783].7_Valve_Reset_Common_show" := FALSE;
+	                
+	            END_IF;
+	            
+	            IF "Data_ModBusData"."MB[783].7_Valve_Reset_Common_show" AND #Reset_Comfirm_bit
+	            THEN
+	                #Count_RST := "Data_ModBusData"."MB[784].8_Valve_Reset_Comm_Confirm";
+	                
+	            END_IF;
+	            
+	            IF #Rising2.temp AND "Data_ModBusData"."MB[783].7_Valve_Reset_Common_show" = FALSE
+	            THEN
+	                #Reset_Comfirm_bit := FALSE;
+	                
+	            END_IF;
+	            
+	        END_REGION
+	        
+END_FUNCTION
+

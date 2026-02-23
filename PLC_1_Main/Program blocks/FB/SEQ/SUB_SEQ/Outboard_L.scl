@@ -1,0 +1,248 @@
+﻿FUNCTION_BLOCK "Outboard_L"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR 
+      "wait 5" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 3" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 2" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 60min" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 15min" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      wait_1s_On_1 { S7_SetPoint := 'True'} : Bool;
+      wait_5s_On { S7_SetPoint := 'True'} : Bool;
+      wait_3s_On { S7_SetPoint := 'True'} : Bool;
+      wait_2s_On { S7_SetPoint := 'True'} : Bool;
+      wait_15m_On : Bool;
+      wait_60m_On : Bool;
+   END_VAR
+
+   VAR_TEMP 
+      X : Int;
+      Y : Int;
+   END_VAR
+
+
+BEGIN
+	#"wait 5".TON(IN := #wait_5s_On,
+	              PT := "SEC_5S");
+	#"wait 3".TON(IN := #wait_3s_On,
+	              PT := "SEC_3S");
+	#"wait 2".TON(IN := #wait_2s_On,
+	              PT := "SEC_2S");
+	
+	
+	
+	
+	
+	#"wait 15min".TON(IN := #wait_15m_On,
+	                  PT := T#900S);
+	#"wait 60min".TON(IN := #wait_60m_On,
+	                  PT := T#3600S);
+	
+	
+	
+	
+	"Data_SEQ".SubCycle_Outboard_L.Cycles.CTU(CU := "Data_SEQ".SubCycle_Outboard_L.Cycles_Start,
+	                                    R := "Data_SEQ".SubCycle_Outboard_L.Cycles_Res,
+	                                    PV := "Data_SEQ".SubCycle_Outboard_L.Cycles_Set);
+	
+	
+	
+	"RisingEdgeDetection"(signal := "Data_SEQ".SubCycle_Outboard_L.GO,
+	                      RisingDetection := "Data_SEQ".SubCycle_Outboard_L.ons.temp,
+	                      thirdVariable := "Data_SEQ".SubCycle_Outboard_L.ons.Q);
+	
+	
+	
+	IF "Data_SEQ".SubCycle_Outboard_L.ons.temp
+	THEN
+	  
+	    
+	  
+	    #wait_2s_On := FALSE;
+	   
+	    #wait_3s_On := FALSE;
+	    #wait_5s_On := FALSE;
+	  
+	    #wait_1s_On_1 := FALSE;
+	  
+	    #wait_60m_On := FALSE;
+	    #wait_15m_On := FALSE;
+	    
+	    "Data_SEQ".SubCycle_Outboard_L.Cycles_Res := FALSE;
+	    
+	    IF ("Data_SEQ".SubCycle_Outboard_L.Cycles_Set > 0) AND "Data_SEQ".SubCycle_Outboard_L.Cycles.QU = FALSE
+	    THEN
+	        "Data_SEQ".Step_Outboard_L[0] := TRUE;
+	    ELSE
+	        "Data_SEQ".SubCycle_Outboard_L.END := TRUE;
+	    END_IF;
+	END_IF;
+	
+	
+	
+	
+	IF "Data_SEQ".Step_Outboard_L[0]
+	THEN
+	    #wait_3s_On := FALSE;
+	    
+	    "Data_SEQ".SubCycle_Outboard_L.Cycles_Start := TRUE;
+	    "Data_SEQ".SubCycle_Outboard_L.GO := FALSE;
+	    "Data_SEQ".Step_Outboard_L[3] := FALSE;
+	    
+	    
+	    "Data_Prompt"."PROMPT #49,43,50_PREPARE_FOR_OUTBOARD_HE_LEAK_CHECK_PRESS_OK_WHEN_READY_L1".Trigger := TRUE;
+	    "FC_Prompt_L"(Time_Done := #"wait 60min".Q,
+	                Line := 1,
+	                Time_ET := #"wait 60min".ET,
+	                Time_Start := #wait_60m_On,
+	                Now_Step := "Data_SEQ".Step_Outboard_L[0],
+	                Next_Step := "Data_SEQ".Step_Outboard_L[1],
+	                  Info_Num:=17,
+	                Prompt := "Data_Prompt"."PROMPT #49,43,50_PREPARE_FOR_OUTBOARD_HE_LEAK_CHECK_PRESS_OK_WHEN_READY_L1",
+	                Alarm := "Data_Internal_Flag_and_Alarm"."IAlarm[3]_OPERATOR_INPUT_TIME_OUT_L");
+	END_IF;
+	
+	
+	IF "Data_SEQ".Step_Outboard_L[1]
+	THEN
+	    "Data_SEQ".Step_Outboard_L[0] := FALSE;
+	    IF "Data_Option_Code"."OP[13]_Valve11" AND "Data_Option_Code"."OP[9]_HPLeakPanel" = FALSE
+	    THEN
+	        "Data_Valve_Out".V11_LP.Auto.Prem_1 := TRUE;
+	    END_IF;
+	    
+	    IF "Data_Option_Code"."OP[9]_HPLeakPanel"
+	    THEN
+	        "Data_Valve_Out".V10HP.Auto.Prem_1 := TRUE;
+	    END_IF;
+	    
+	    "Data_Valve_Out".V4_L.Auto.Prem_1 := TRUE;
+	    IF "Data_Option_Code"."OP[42]_V4_1"
+	    THEN
+	        "Data_Valve_Out".V4_1_L.Auto.Prem_1 := TRUE;
+	    END_IF;
+	    
+	    IF "Data_Option_Code"."OP[11]_Valve44"
+	    THEN
+	        "Data_Valve_Out".V44.Auto.Prem_1 := TRUE;
+	    END_IF;
+	    
+	    
+	    IF "Data_Option_Code"."OP[10]_Valve1"
+	    THEN
+	        "Data_Valve_Out".V1_L.Auto.Prem_1 := TRUE;
+	    END_IF;
+	    
+	  
+	    
+	    #wait_5s_On := TRUE;
+	    IF #"wait 5".Q
+	    THEN
+	        
+	        
+	        IF "Data_Option_Code"."OP[9]_HPLeakPanel"
+	        THEN
+	            "Data_Analog_Alarm"."AI1_6_LOW_HP_PURGE_PT1-L_F".Enable_1 := TRUE;
+	        ELSE
+	            "Data_Analog_Alarm"."AI1_4_LOW_PURGE_PRES_PT1-L_S".Enable_1 := TRUE;
+	        END_IF;
+	        
+	        #wait_2s_On := TRUE;
+	        IF #"wait 2".Q
+	        THEN
+	            
+	            
+	            "Data_Prompt"."PROMPT #68,69,0_CONDUCT_HELIUM_LEAK_TEST_L1".Trigger := TRUE;
+	            "FC_Prompt_L"(Time_Done := #"wait 60min".Q,
+	                        Line := 1,
+	                        Time_ET := #"wait 60min".ET,
+	                        Time_Start := #wait_60m_On,
+	                        Now_Step := "Data_SEQ".Step_Outboard_L[1],
+	                        Next_Step := "Data_SEQ".Step_Outboard_L[2],
+	                          Info_Num:=29,
+	                        Prompt := "Data_Prompt"."PROMPT #68,69,0_CONDUCT_HELIUM_LEAK_TEST_L1",
+	                        Alarm := "Data_Internal_Flag_and_Alarm"."IAlarm[3]_OPERATOR_INPUT_TIME_OUT_L");
+	            
+	        END_IF;
+	    END_IF;
+	END_IF;
+	
+	
+	
+	IF "Data_SEQ".Step_Outboard_L[2]
+	THEN
+	    #wait_5s_On := FALSE;
+	    #wait_2s_On := FALSE;
+	    "Data_SEQ".Step_Outboard_L[1] := FALSE;
+	    IF "Data_Option_Code"."OP[10]_Valve1"
+	    THEN
+	        "Data_Valve_Out".V1_L.Auto.Prem_1 := FALSE;
+	    END_IF;
+	    
+	  
+	    
+	    "Data_Valve_Out".V4_L.Auto.Prem_1 := FALSE;
+	    IF "Data_Option_Code"."OP[42]_V4_1"
+	    THEN
+	        "Data_Valve_Out".V4_1_L.Auto.Prem_1 := FALSE;
+	    END_IF;
+	    
+	    IF "Data_Option_Code"."OP[11]_Valve44"
+	    THEN
+	        "Data_Valve_Out".V44.Auto.Prem_1 := FALSE;
+	    END_IF;
+	    
+	    IF "Data_Option_Code"."OP[9]_HPLeakPanel"
+	    THEN
+	        "Data_Valve_Out".V10HP.Auto.Prem_1 := FALSE;
+	    END_IF;
+	    
+	    IF "Data_Option_Code"."OP[13]_Valve11" AND "Data_Option_Code"."OP[9]_HPLeakPanel" = FALSE
+	    THEN
+	        "Data_Valve_Out".V11_LP.Auto.Prem_1 := FALSE;
+	    END_IF;
+	    
+	    
+	    IF "Data_Option_Code"."OP[9]_HPLeakPanel"
+	    THEN
+	        "Data_Analog_Alarm"."AI1_6_LOW_HP_PURGE_PT1-L_F".Enable_1 := FALSE;
+	    ELSE
+	        "Data_Analog_Alarm"."AI1_4_LOW_PURGE_PRES_PT1-L_S".Enable_1 := FALSE;
+	    END_IF;
+	    
+	    "Data_SEQ".Step_Outboard_L[3] := TRUE;
+	    
+	END_IF;
+	
+	
+	IF "Data_SEQ".Step_Outboard_L[3]
+	THEN
+	    "Data_SEQ".Step_Outboard_L[2] := FALSE;
+	    #wait_3s_On := TRUE;
+	    IF "Data_SEQ".SubCycle_Outboard_L.Cycles.QU
+	    THEN
+	        "Data_SEQ".SubCycle_Outboard_L.Cycles_Res := TRUE;
+	        "Data_SEQ".SubCycle_Outboard_L.Cycles_Start := FALSE;
+	        FOR #X := 0 TO 100 DO
+	            "Data_SEQ".Step_Outboard_L[#X] := 0;
+	        END_FOR;
+	        "Data_SEQ".SubCycle_Outboard_L.END := TRUE;
+	        
+	        //未執行完 跳回第0步繼續執行
+	    ELSE
+	        "Data_SEQ".SubCycle_Outboard_L.Cycles_Start := FALSE;
+	        IF #"wait 3".Q
+	        THEN
+	            "Data_SEQ".Step_Outboard_L[0] := TRUE;
+	        END_IF;
+	    END_IF;
+	    
+	    
+	END_IF;
+	
+	
+	
+	
+	
+END_FUNCTION_BLOCK
+

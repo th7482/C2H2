@@ -1,0 +1,1424 @@
+﻿FUNCTION_BLOCK "Alarm_Output"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_TEMP 
+      DI : Bool;
+   END_VAR
+
+
+BEGIN
+	
+	
+	REGION Delay
+	    // REGION SOV Master
+	    //     // Statement section REGION
+	    
+	    IF "Data_Digital_Alarm".Emergency_Stop.SD_AL = FALSE
+	        AND "Data_Digital_Alarm".Remote_Shutdown.SD_AL = FALSE
+	        AND "Data_Digital_Alarm".Life_Safety_L.SD_AL = FALSE
+	        AND "Data_Digital_Alarm".Flame_Detect_L.SD_AL = FALSE
+	        AND "Data_Digital_Alarm".Flame_Detect_R.SD_AL = FALSE
+	        AND "Data_Digital_Alarm".Life_Safety_R.SD_AL = FALSE
+	    THEN
+	        "Data_RelayDefault".Master_Valve.M_Status := TRUE;
+	    ELSE
+	        "Data_RelayDefault".Master_Valve.M_Status := FALSE;
+	    END_IF;
+	    
+	    // END_REGION
+	    
+	    REGION DI_Alarm Output
+	        
+	        
+	        
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "Emergency_Stop",
+	                              TEST_Button := "Data_ModBusData"."MB[960].8_Emergency_Stop_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[970].8_Emergency_Stop_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[980].8_Emergency_Stop_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".Emergency_Stop,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[0],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[101]_Emergency_Stop_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[102]_Emergency_Stop_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[103]_Emergency_Stop_DelayTime");
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "VENT_UNAVAILABLE",
+	                              TEST_Button := "Data_ModBusData"."MB[960].9_VENT_UNAVAILABLE_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[970].9_VENT_UNAVAILABLE_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[980].9_VENT_UNAVAILABLE_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".VENT_UNAVAILABLE,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[1],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[106]_VENT_UNAVAILABLE_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[107]_VENT_UNAVAILABLE_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[108]_VENT_UNAVAILABLE_DelayTime");
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "Remote_Shutdown",
+	                              TEST_Button := "Data_ModBusData"."MB[960].10_Remote_Shutdown_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[970].10_Remote_Shutdown_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[980].10_Remote_Shutdown_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".Remote_Shutdown,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[2],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[111]_Remote_Shutdown_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[112]_Remote_Shutdown_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[113]_Remote_Shutdown_DelayTime");
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "Z_Purge",
+	                              TEST_Button := "Data_ModBusData"."MB[960].11_Z_Purge_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[970].11_Z_Purge_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[980].11_Z_Purge_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".Z_Purge,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[3],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[116]_Z_Purge_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[117]_Z_Purge_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[118]_Z_Purge_DelayTime");
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "Low_Pneumatics",
+	                              TEST_Button := "Data_ModBusData"."MB[960].12_Low_Pneumatics_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[970].12_Low_Pneumatics_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[980].12_Low_Pneumatics_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".Low_Pneumatics,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[4],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[121]_Low_Pneumatics_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[122]_Low_Pneumatics_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[123]_Low_Pneumatics_DelayTime");
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "Excess_Flow_L",
+	                              TEST_Button := "Data_ModBusData"."MB[960].13_Excess_Flow_L_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[970].13_Excess_Flow_L_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[980].13_Excess_Flow_L_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".Excess_Flow_L,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[5],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[126]_Excess_Flow_L_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[127]_Excess_Flow_L_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[128]_Excess_Flow_L_DelayTime");
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "Excess_Flow_R",
+	                              TEST_Button := "Data_ModBusData"."MB[960].14_Excess_Flow_R_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[970].14_Excess_Flow_R_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[980].14_Excess_Flow_R_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".Excess_Flow_R,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[6],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[131]_Excess_Flow_R_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[132]_Excess_Flow_R_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[133]_Excess_Flow_R_DelayTime");
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "Low_Exhaust_L",
+	                              TEST_Button := "Data_ModBusData"."MB[960].15_Low_Exhaust_L_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[970].15_Low_Exhaust_L_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[980].15_Low_Exhaust_L_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".Low_Exhaust_L,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[7],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[136]_Low_Exhaust_L_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[137]_Low_Exhaust_L_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[138]_Low_Exhaust_L_DelayTime");
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "Uvir_Fault_L",
+	                              TEST_Button := "Data_ModBusData"."MB[960].0_Uvir_Fault_L_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[970].0_Uvir_Fault_L_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[980].0_Uvir_Fault_L_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".Uvir_Fault_L,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[8],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[141]_Uvir_Fault_L_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[142]_Uvir_Fault_L_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[143]_Uvir_Fault_L_DelayTime");
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "High_Temperature_L",
+	                              TEST_Button := "Data_ModBusData"."MB[960].1_High_Temperature_L_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[970].1_High_Temperature_L_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[980].1_High_Temperature_L_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".High_Temperature_L,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[9],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[146]_High_Temperature_L_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[147]_High_Temperature_L_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[148]_High_Temperature_L_DelayTime");
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "Flame_Detect_L",
+	                              TEST_Button := "Data_ModBusData"."MB[960].2_Flame_Detect_L_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[970].2_Flame_Detect_L_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[980].2_Flame_Detect_L_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".Flame_Detect_L,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[10],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[151]_Flame_Detect_L_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[152]_Flame_Detect_L_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[153]_Flame_Detect_L_DelayTime");
+	        
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "Life_Safety_L",
+	                              TEST_Button := "Data_ModBusData"."MB[960].4_Life_Safety_L_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[970].4_Life_Safety_L_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[980].4_Life_Safety_L_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".Life_Safety_L,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[12],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[161]_Life_Safety_L_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[162]_Life_Safety_L_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[163]_Life_Safety_L_DelayTime");
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "Uvir_Fault_R",
+	                              TEST_Button := "Data_ModBusData"."MB[960].5_Uvir_Fault_R_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[970].5_Uvir_Fault_R_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[980].5_Uvir_Fault_R_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".Uvir_Fault_R,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[13],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[166]_Uvir_Fault_R_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[167]_Uvir_Fault_R_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[168]_Uvir_Fault_R_DelayTime");
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "High_Temperature_R",
+	                              TEST_Button := "Data_ModBusData"."MB[960].6_High_Temperature_R_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[970].6_High_Temperature_R_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[980].6_High_Temperature_R_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".High_Temperature_R,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[14],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[171]_High_Temperature_R_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[172]_High_Temperature_R_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[173]_High_Temperature_R_DelayTime");
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "Low_Exhaust_R",
+	                              TEST_Button := "Data_ModBusData"."MB[960].7_Low_Exhaust_R_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[970].7_Low_Exhaust_R_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[980].7_Low_Exhaust_R_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".Low_Exhaust_R,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[15],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[176]_Low_Exhaust_R_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[177]_Low_Exhaust_R_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[178]_Low_Exhaust_R_DelayTime");
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "Flame_Detect_R",
+	                              TEST_Button := "Data_ModBusData"."MB[961].8_Flame_Detect_R_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[971].8_Flame_Detect_R_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[981].8_Flame_Detect_R_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".Flame_Detect_R,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[16],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[181]_Flame_Detect_R_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[182]_Flame_Detect_R_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[183]_Flame_Detect_R_DelayTime");
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "Hardwire_Shutdown",
+	                              TEST_Button := "Data_ModBusData"."MB[961].9_Hardwire Shutdown_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[971].9_Hardwire Shutdown_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[981].9_Hardwire Shutdown_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".Hardwire_Shutdown,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[17],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[186]_Hardwire Shutdown_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[187]_Hardwire Shutdown_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[188]_Hardwire Shutdown_DelayTime");
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "Life_Safety_R",
+	                              TEST_Button := "Data_ModBusData"."MB[961].10_Life_Safety_R_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[971].10_Life_Safety_R_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[981].10_Life_Safety_R_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".Life_Safety_R,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[18],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[191]_Life_Safety_R_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[192]_Life_Safety_R_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[193]_Life_Safety_R_DelayTime");
+	        
+	        
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "POWER_SUPPLY_1",
+	                              TEST_Button := "Data_ModBusData"."MB[961].13_POWER_SUPPLY_1_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[971].13_POWER_SUPPLY_#1_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[981].13_POWER_SUPPLY_#1_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".POWER_SUPPLY_1,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[21],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[206]_POWER_SUPPLY_#1_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[207]_POWER_SUPPLY_#1_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[208]_POWER_SUPPLY_#1_DelayTime");
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "SMOKE_Detect_L",
+	                              TEST_Button := "Data_ModBusData"."MB[961].14_SMOKE_Detect_L_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[971].14_SMOKE_Detect_L_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[981].14_SMOKE_Detect_L_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".SMOKE_Detect_L,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[22],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[211]_SMOKE_Detect_L_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[212]_SMOKE_Detect_L_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[213]_SMOKE_Detect_L_DelayTime");
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "SMOKE_Detect_R",
+	                              TEST_Button := "Data_ModBusData"."MB[961].15_SMOKE_Detect_R_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[971].15_SMOKE_Detect_R_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[981].15_SMOKE_Detect_R_FT_AL",
+	                              "Digital AL data" := "Data_Digital_Alarm".SMOKE_Detect_R,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[23],
+	                              "Alarm Condition" := "Data_ModBusData"."MB[216]_SMOKE_Detect_R_Condition",
+	                              "Alarm Type" := "Data_ModBusData"."MB[217]_SMOKE_Detect_R_Type",
+	                              "Delay Time" := "Data_ModBusData"."MB[218]_SMOKE_Detect_R_DelayTime");
+	        
+	        
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "Door_open_L",
+	                              TEST_Button := "Data_ModBusData".MB_Bool7[973].%X8,
+	                              "SD Alarm Display" => "Data_ModBusData".MB_Bool7[973].%X9,
+	                              "FT Alarm Display" => "Data_ModBusData".MB_Bool7[973].%X10,
+	                              "Digital AL data" := "Data_Digital_Alarm".Door_Open_L,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[322],
+	                              "Alarm Condition" := "Data_ModBusData".DI_ARRAY[1472],
+	                              "Alarm Type" := "Data_ModBusData".DI_ARRAY[1473],
+	                              "Delay Time" := "Data_ModBusData".DI_ARRAY[1474]);
+	        
+	        "Alarm_Output_DI_BOX"("Signal Input" := "Door_open_R",
+	                              TEST_Button := "Data_ModBusData".MB_Bool7[973].%X12,
+	                              "SD Alarm Display" => "Data_ModBusData".MB_Bool7[973].%X13,
+	                              "FT Alarm Display" => "Data_ModBusData".MB_Bool7[973].%X14,
+	                              "Digital AL data" := "Data_Digital_Alarm".Door_Open_R,
+	                              ACK_matrix := "Data_Zone_ACK".ACK[323],
+	                              "Alarm Condition" := "Data_ModBusData".DI_ARRAY[1475],
+	                              "Alarm Type" := "Data_ModBusData".DI_ARRAY[1476],
+	                              "Delay Time" := "Data_ModBusData".DI_ARRAY[1477]);
+	        
+	        
+	        
+	        
+	        REGION "V29"
+	            //type
+	            "Data_ModBusData".DI_ARRAY[1527] := 2;
+	            "Data_ModBusData".DI_ARRAY[1530] := 2;
+	            "Data_ModBusData".DI_ARRAY[1533] := 2;
+	            "Data_ModBusData".DI_ARRAY[1536] := 2;
+	            
+	            // Condition
+	            "Data_ModBusData".DI_ARRAY[1526] := 1;
+	            "Data_ModBusData".DI_ARRAY[1529] := 1;
+	            "Data_ModBusData".DI_ARRAY[1532] := 1;
+	            "Data_ModBusData".DI_ARRAY[1535] := 1;
+	            
+	            
+	            "Alarm_Output_DI_BOX_V29"("Signal Input" := "Remote_Req_V29",
+	                                      V29_Remote_Req := "Data_ModBusData"."MB[800].4_V29_Enable",
+	                                      TEST_Button := "Data_ModBusData".MB_Bool7[977].%X0,
+	                                      "SD Alarm Display" => "Data_ModBusData".MB_Bool7[977].%X1,
+	                                      "FT Alarm Display" => "Data_ModBusData".MB_Bool7[977].%X2,
+	                                      "Digital AL data" := "Data_Digital_Alarm".REMOTE_V29,
+	                                      ACK_matrix := "Data_Zone_ACK".ACK[349],
+	                                      "Alarm Condition" := "Data_ModBusData".DI_ARRAY[1526],
+	                                      "Alarm Type" := "Data_ModBusData".DI_ARRAY[1527],
+	                                      "Delay Time" := "Data_ModBusData".DI_ARRAY[1528]);
+	            
+	            "Alarm_Output_DI_BOX_V29"("Signal Input" := "Remote_Req_V29_1",
+	                                      V29_Remote_Req := "Data_ModBusData"."MB[800].5_V29_1_Enable",
+	                                      TEST_Button := "Data_ModBusData".MB_Bool7[977].%X4,
+	                                      "SD Alarm Display" => "Data_ModBusData".MB_Bool7[977].%X5,
+	                                      "FT Alarm Display" => "Data_ModBusData".MB_Bool7[977].%X6,
+	                                      "Digital AL data" := "Data_Digital_Alarm".REMOTE_V29_1,
+	                                      ACK_matrix := "Data_Zone_ACK".ACK[350],
+	                                      "Alarm Condition" := "Data_ModBusData".DI_ARRAY[1529],
+	                                      "Alarm Type" := "Data_ModBusData".DI_ARRAY[1530],
+	                                      "Delay Time" := "Data_ModBusData".DI_ARRAY[1531]);
+	            
+	            "Alarm_Output_DI_BOX_V29"("Signal Input" := "Remote_Req_V29_2",
+	                                      V29_Remote_Req := "Data_ModBusData"."MB[800].6_V29_2_Enable",
+	                                      TEST_Button := "Data_ModBusData".MB_Bool7[978].%X8,
+	                                      "SD Alarm Display" => "Data_ModBusData".MB_Bool7[978].%X9,
+	                                      "FT Alarm Display" => "Data_ModBusData".MB_Bool7[978].%X10,
+	                                      "Digital AL data" := "Data_Digital_Alarm".REMOTE_V29_2,
+	                                      ACK_matrix := "Data_Zone_ACK".ACK[351],
+	                                      "Alarm Condition" := "Data_ModBusData".DI_ARRAY[1532],
+	                                      "Alarm Type" := "Data_ModBusData".DI_ARRAY[1533],
+	                                      "Delay Time" := "Data_ModBusData".DI_ARRAY[1534]);
+	            
+	            "Alarm_Output_DI_BOX_V29"("Signal Input" := "Remote_Req_V29_3",
+	                                      V29_Remote_Req := "Data_ModBusData"."MB[800].7_V29_3_Enable",
+	                                      TEST_Button := "Data_ModBusData".MB_Bool7[978].%X12,
+	                                      "SD Alarm Display" => "Data_ModBusData".MB_Bool7[978].%X13,
+	                                      "FT Alarm Display" => "Data_ModBusData".MB_Bool7[978].%X14,
+	                                      "Digital AL data" := "Data_Digital_Alarm".REMOTE_V29_3,
+	                                      ACK_matrix := "Data_Zone_ACK".ACK[352],
+	                                      "Alarm Condition" := "Data_ModBusData".DI_ARRAY[1535],
+	                                      "Alarm Type" := "Data_ModBusData".DI_ARRAY[1536],
+	                                      "Delay Time" := "Data_ModBusData".DI_ARRAY[1537]);
+	            
+	            
+	            
+	        END_REGION
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	    END_REGION
+	    REGION AI Normal Alarm & Test Alarm 可各別Test & ACK
+	        
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[963].8_AI1_1_LOW_PROCESS_CYL_PT1-L_F_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[982].8_AI1_1_LOW_PROCESS_CYL_PT1_L_F_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[988].8_AI1_1_LOW_PROCESS_CYL_PT1_L_F_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI1_1_LOW_PROCESS_CYL_PT1-L_F",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[50]);
+	        
+	        
+	        
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[963].10_AI1_3_LOW_VACUUM_PT1-L_NL_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[982].10_AI1_3_LOW_VACUUM_PT1_L_NL_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[988].10_AI1_3_LOW_VACUUM_PT1_L_NL_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[52]);
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[963].11_AI1_4_LOW_PURGE_PRES_PT1-L_S_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[982].11_AI1_4_LOW_PURGE_PRES_PT1_L_S_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[988].11_AI1_4_LOW_PURGE_PRES_PT1_L_S_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI1_4_LOW_PURGE_PRES_PT1-L_S",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[53]);
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[963].12_AI1_5_HIGH_PRESS_PT1-L_S_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[982].12_AI1_5_HIGH_PRESS_PT1_L_S_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[988].12_AI1_5_HIGH_PRESS_PT1_L_S_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI1_5_HIGH_PRESS_PT1-L_S",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[54]);
+	        
+	        
+	        //後續補上AI ALARM OUTPUT
+	        //PT1-L #6
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[962].7_AI1_6_LOW_HP_PURGE_PT1_L_F_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[981].7_AI1_6_LOW_HP_PURGE_PT1_L_F_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[987].7_AI1_6_LOW_HP_PURGE_PT1_L_F_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI1_6_LOW_HP_PURGE_PT1-L_F",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[24]);
+	        
+	        
+	        
+	        
+	        
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[963].13_AI1_7_RgtSideNotInStdby_PT1-L_F_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[982].13_AI1_7_RgtSideNotInStdby_PT1_L_F_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[988].13_AI1_7_RgtSideNotInStdby_PT1_L_F_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI1_7_RgtSideNotInStdby_PT1-L_F",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[55]);
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[963].14_AI1_8_VALVE_4/5_LOCK-OUT_PT1-L_NL_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[982].14_AI1_8_VALVE_4/5_LOCK_OUT_PT1_L_NL_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[988].14_AI1_8_VALVE_4/5_LOCK_OUT_PT1_L_NL_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI1_8_VALVE_4_LOCK-OUT_PT1-L_NL",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[56]);
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[963].15_AI1_9_Valve 5_Lock-Out _PT1-L_NL_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[982].15_AI1_9_Valve 5_Lock-Out _PT1-L_NL_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[988].15_AI1_9_Valve 5_Lock-Out _PT1-L_NL_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI1_9_Valve 5_Lock-Out _PT1-L_NL",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[57]);
+	        //HP
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[962].6_AI1_10_HIGH_HP_PURGE_PT1_L_F_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[987].0_AI1_10_HIGH_HP_PURGE_PT1_L_F_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[993].0_AI1_10_HIGH_HP_PURGE_PT1_L_F_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI1_10_HIGH_HP_PURGE_PT1-L_F",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[25]);
+	        
+	        
+	        
+	        
+	        
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[963].0_AI1_17_OVERLAP_PID-L_PT1-L_SC_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[982].0_AI1_17_OVERLAP_PID_L_PT1_L_SC_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[988].0_AI1_17_OVERLAP_PID_L_PT1_L_SC_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI1_17_OVERLAP_PID-L_PT1-L_SC",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[58]);
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[963].1_AI1_18_V3_OPEN_OVRLP-L_PT1-L_SC_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[982].1_AI1_18_V3_OPEN_OVRLP_L_PT1_L_SC_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[988].1_AI1_18_V3_OPEN_OVRLP_L_PT1_L_SC_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI1_18_V3_OPEN_OVRLP-L_PT1-L_SC",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[59]);
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[963].2_AI2_1_HIGH_PROCESS_DEL_PT2-L_F_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[982].2_AI2_1_HIGH_PROCESS_DEL_PT2_L_F_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[988].2_AI2_1_HIGH_PROCESS_DEL_PT2_L_F_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI2_1_HIGH_PROCESS_DEL_PT2-L_F",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[60]);
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[963].3_AI2_2_LOW_PROCESS_DEL_PT2-L_F_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[982].3_AI2_2_LOW_PROCESS_DEL_PT2_L_F_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[988].3_AI2_2_LOW_PROCESS_DEL_PT2_L_F_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI2_2_LOW_PROCESS_DEL_PT2-L_F",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[61]);
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[963].4_AI2_3_LOW_VACUUM_PT2-L_S_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[982].4_AI2_3_LOW_VACUUM_PT2_L_S_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[988].4_AI2_3_LOW_VACUUM_PT2_L_S_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[62]);
+	        
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[963].6_AI2_6_RgtSideNotInStdby_PT2-L_F_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[982].6_AI2_6_RgtSideNotInStdby_PT2_L_F_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[988].6_AI2_6_RgtSideNotInStdby_PT2_L_F_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI2_6_RgtSideNotInStdby_PT2-L_F",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[64]);
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[963].7_AI2_7_V_HIGH_PROCESS_DEL_PT2-L_S_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[982].7_AI2_7_V_HIGH_PROCESS_DEL_PT2_L_S_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[988].7_AI2_7_V_HIGH_PROCESS_DEL_PT2_L_S_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI2_7_V_HIGH_PROCESS_DEL_PT2-L_S",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[65]);
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[964].8_AI2_8_VACUUM_CHECK_PT2-L_NL_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[983].8_AI2_8_VACUUM_CHECK_PT2_L_NL_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[989].8_AI2_8_VACUUM_CHECK_PT2_L_NL_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI2_8_VACUUM_CHECK_PT2-L_NL",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[66]);
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[964].9_AI2_9_V3_ACTUATING_CHECK_PT2-L_NL_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[983].9_AI2_9_V3_ACTUATING_CHECK_PT2_L_NL_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[989].9_AI2_9_V3_ACTUATING_CHECK_PT2_L_NL_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI2_9_V3_ACTUATING_CHECK_PT2-L_NL",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[67]);
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[964].10_AI2_10_PT2_PURGE_CHECK_PT2-L_NL_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[983].10_AI2_10_PT2_PURGE_CHECK_PT2_L_NL_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[989].10_AI2_10_PT2_PURGE_CHECK_PT2_L_NL_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI2_10_PT2_PURGE_CHECK_PT2-L_NL",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[68]);
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[964].11_AI2_11_V_HI_PROC_DEL_USER_PT2-L_S_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[983].11_AI2_11_V_HI_PROC_DEL_USER_PT2_L_S_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[989].11_AI2_11_V_HI_PROC_DEL_USER_PT2_L_S_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI2_11_V_HI_PROC_DEL_USER_PT2-L_S",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[69]);
+	        
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[964].13_AI3_1_LOW_CYL_WEIGHT_SCALE-L_F_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[983].13_AI3_1_LOW_CYL_WEIGHT_SCALE_L_F_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[989].13_AI3_1_LOW_CYL_WEIGHT_SCALE_L_F_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI3_1_LOW_CYL_WEIGHT_SCALE-L_F",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[71]);
+	        
+	        "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[964].15_AI3_3_RgtSideNotInStdby_SCALE-L_F_HMI_TEST",
+	                              "SD Alarm Display" => "Data_ModBusData"."MB[983].15_AI3_3_RgtSideNotInStdby_SCALE_L_F_SD_AL",
+	                              "FT Alarm Display" => "Data_ModBusData"."MB[989].15_AI3_3_RgtSideNotInStdby_SCALE_L_F_FT_AL",
+	                              "Analog AL data" := "Data_Analog_Alarm"."AI3_3_RgtSideNotInStdby_SCALE-L_F",
+	                              ACK_matrix := "Data_Zone_ACK".ACK[73]);
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        "Alarm_Output_AI_BOX_all_line"(Test_Button := "Data_ModBusData"."MB[964].0_AI4_1_LOW_VACUUM_PT5_L_F_HMI_TEST",
+	                                       "L_SD Alarm Display" => "Data_ModBusData"."MB[983].0_AI4_1_LOW_VACUUM_PT5_L_F_#1_SD_AL",
+	                                       "L_FT Alarm Display" => "Data_ModBusData"."MB[989].0_AI4_1_LOW_VACUUM_PT5_L_F_#1_FT_AL",
+	                                       "R_SD Alarm Display" => "Data_ModBusData"."MB[986].1_AI4_1_LOW_VACUUM_PT5_L_F_#3_SD_AL",
+	                                       "R_FT Alarm Display" => "Data_ModBusData"."MB[992].1_AI4_1_LOW_VACUUM_PT5_L_F_#3_FT_AL",
+	                                       "Analog AL data" := "Data_Analog_Alarm"."AI4_1_LOW_VACUUM_PT5_L_F",
+	                                       ACK_matrix := "Data_Zone_ACK".ACK[74]);
+	        
+	        "Alarm_Output_AI_BOX_all_line"(Test_Button := "Data_ModBusData"."MB[964].1_AI4_2_HI_VENT_PRESS_PT5_L_F_HMI_TEST",
+	                                       "L_SD Alarm Display" => "Data_ModBusData"."MB[983].1_AI4_2_HI_VENT_PRESS_PT5_L_F_#1_SD_AL",
+	                                       "L_FT Alarm Display" => "Data_ModBusData"."MB[989].1_AI4_2_HI_VENT_PRESS_PT5_L_F_#1_FT_AL",
+	                                       "R_SD Alarm Display" => "Data_ModBusData"."MB[986].2_AI4_2_HI_VENT_PRESS_PT5_L_F_#3_SD_AL",
+	                                       "R_FT Alarm Display" => "Data_ModBusData"."MB[992].2_AI4_2_HI_VENT_PRESS_PT5_L_F_#3_FT_AL",
+	                                       "Analog AL data" := "Data_Analog_Alarm"."AI4_2_HI_VENT_PRESS_PT5_L_F",
+	                                       ACK_matrix := "Data_Zone_ACK".ACK[75]);
+	        
+	        "Alarm_Output_AI_BOX_all_line"(Test_Button := "Data_ModBusData"."MB[964].2_AI4_3_V5_OPEN_PT5_L_F_HMI_TEST",
+	                                       "L_SD Alarm Display" => "Data_ModBusData"."MB[983].2_AI4_3_V5_OPEN_PT5_L_F_#1_SD_AL",
+	                                       "L_FT Alarm Display" => "Data_ModBusData"."MB[989].2_AI4_3_V5_OPEN_PT5_L_F_#1_FT_AL",
+	                                       "R_SD Alarm Display" => "Data_ModBusData"."MB[986].3_AI4_3_V5_OPEN_PT5_L_F_#3_SD_AL",
+	                                       "R_FT Alarm Display" => "Data_ModBusData"."MB[992].3_AI4_3_V5_OPEN_PT5_L_F_#3_FT_AL",
+	                                       "Analog AL data" := "Data_Analog_Alarm"."AI4_3_V5_OPEN_PT5_L_F",
+	                                       ACK_matrix := "Data_Zone_ACK".ACK[76]);
+	        
+	        
+	    END_REGION
+	    
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[964].3_AI5_1_LOW_PROCESS_CYL_PT1-R_F_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[983].3_AI5_1_LOW_PROCESS_CYL_PT1_R_F_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[989].3_AI5_1_LOW_PROCESS_CYL_PT1_R_F_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI5_1_LOW_PROCESS_CYL_PT1-R_F",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[77]);
+	    
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[964].5_AI5_3_LOW_VACUUM_PT1-R_NL_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[983].5_AI5_3_LOW_VACUUM_PT1_R_NL_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[989].5_AI5_3_LOW_VACUUM_PT1_R_NL_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI5_3_LOW_VACUUM_PT1-R_NL",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[79]);
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[964].6_AI5_4_LOW_PURGE_PRES_PT1-R_S_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[983].6_AI5_4_LOW_PURGE_PRES_PT1_R_S_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[989].6_AI5_4_LOW_PURGE_PRES_PT1_R_S_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI5_4_LOW_PURGE_PRES_PT1-R_S",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[80]);
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[964].7_AI5_5_HIGH_PRESS_PT1-R_S_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[983].7_AI5_5_HIGH_PRESS_PT1_R_S_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[989].7_AI5_5_HIGH_PRESS_PT1_R_S_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI5_5_HIGH_PRESS_PT1-R_S",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[81]);
+	    
+	    //後續補上AI ALARM OUTPUT
+	    //PT1-R #6
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[967].0_AI5_6_LOW HP_PURGE_PT1_R_F_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[986].0_AI5_6_LOW HP_PURGE_PT1_R_F_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[992].0_AI5_6_LOW HP_PURGE_PT1_R_F_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI5_6_LOW HP PURGE PT1-R_F",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[302]);
+	    
+	    
+	    
+	    
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[965].8_AI5_7_LeftSideNotInStdby_PT1-R_F_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[984].8_AI5_7_LeftSideNotInStdby_PT1_R_F_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[990].8_AI5_7_LeftSideNotInStdby_PT1_R_F_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI5_7_LeftSideNotInStdby_PT1-R_F",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[82]);
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[965].9_AI5_8_VALVE_4/5_LOCK-OUT_PT1-R_NL_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[984].9_AI5_8_VALVE_4/5_LOCK_OUT_PT1_R_NL_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[990].9_AI5_8_VALVE_4_LOCK_OUT_PT1_R_NL_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI5_8_VALVE_4/5_LOCK-OUT_PT1-R_NL",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[83]);
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[965].10_AI5_9_EFS_LOW_PRESSURE_PT1-R_S_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[984].10_AI5_9_Valve_5_LockOut_PT1-R_NL_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[990].10_AI5_9_VALVE_5_LOCK_OUT_PT1_R_S_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI5_9_Valve_5_LockOut _PT1-R_NL",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[84]);
+	    //HP 
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[962].5_AI5_10_HIGH_HP_PURGE_PT1_R_F_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[987].1_AI5_10_HIGH_HP_PURGE_PT1_R_F_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[993].1_AI5_10_HIGH_HP_PURGE_PT1_R_F_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI5_10_HIGH_HP_PURGE_PT1-R_F",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[26]);
+	    
+	    
+	    
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[965].13_AI6_1_HIGH_PROCESS_DEL_PT2-R_F_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[984].13_AI6_1_HIGH_PROCESS_DEL_PT2_R_F_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[990].13_AI6_1_HIGH_PROCESS_DEL_PT2_R_F_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI6_1_HIGH_PROCESS_DEL_PT2-R_F",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[87]);
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[965].14_AI6_2_LOW_PROCESS_DEL_PT2-R_F_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[984].14_AI6_2_LOW_PROCESS_DEL_PT2_R_F_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[990].14_AI6_2_LOW_PROCESS_DEL_PT2_R_F_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI6_2_LOW_PROCESS_DEL_PT2-R_F",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[88]);
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[965].15_AI6_3_LOW_VACUUM_PT2-R_S_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[984].15_AI6_3_LOW_VACUUM_PT2_R_S_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[990].15_AI6_3_LOW_VACUUM_PT2_R_S_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI6_3_LOW_VACUUM_PT2-R_S",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[89]);
+	    
+	    
+	    
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[965].1_AI6_6_LftSideNotInStdby_PT2-R_F_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[984].1_AI6_6_LftSideNotInStdby_PT2_R_F_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[990].1_AI6_6_LftSideNotInStdby_PT2_R_F_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI6_6_LftSideNotInStdby_PT2-R_F",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[91]);
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[965].2_AI6_7_V_HIGH_PROCESS_DEL_PT2-R_S_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[984].2_AI6_7_V_HIGH_PROCESS_DEL_PT2_R_S_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[990].2_AI6_7_V_HIGH_PROCESS_DEL_PT2_R_S_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI6_7_V_HIGH_PROCESS_DEL_PT2-R_S",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[92]);
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[965].3_AI6_8_VACUUM_CHECK_PT2-R_NL_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[984].3_AI6_8_VACUUM_CHECK_PT2_R_NL_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[990].3_AI6_8_VACUUM_CHECK_PT2_R_NL_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI6_8_VACUUM_CHECK_PT2-R_NL",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[93]);
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[965].4_AI6_9_V3_ACTUATING_CHECK_PT2-R_NL_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[984].4_AI6_9_V3_ACTUATING_CHECK_PT2_R_NL_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[990].4_AI6_9_V3_ACTUATING_CHECK_PT2_R_NL_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI6_9_V3_ACTUATING_CHECK_PT2-R_NL",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[94]);
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[965].5_AI6_10_PT2_PURGE_CHECK_PT2-R_NL_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[984].5_AI6_10_PT2_PURGE_CHECK_PT2_R_NL_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[990].5_AI6_10_PT2_PURGE_CHECK_PT2_R_NL_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI6_10_PT2_PURGE_CHECK_PT2-R_NL",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[95]);
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[965].6_AI6_11_V_HI_PROC_DEL_USER_PT2-R_S_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[984].6_AI6_11_V_HI_PROC_DEL_USER_PT2_R_S_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[990].6_AI6_11_V_HI_PROC_DEL_USER_PT2_R_S_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI6_11_V_HI_PROC_DEL_USER_PT2-R_S",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[96]);
+	    
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[966].8_AI7_1_LOW_CYL_WEIGHT_SCALE-R_F_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[985].8_AI7_1_LOW_CYL_WEIGHT_SCALE_R_F_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[991].8_AI7_1_LOW_CYL_WEIGHT_SCALE_R_F_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI7_1_LOW_CYL_WEIGHT_SCALE-R_F",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[98]);
+	    
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[966].10_AI7_3_LeftSideNotInStdby_SCALE-R_F_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[985].10_AI7_3_LeftSideNotInStdby_SCALE_R_F_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[991].10_AI7_3_LeftSideNotInStdby_SCALE_R_F_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm"."AI7_3_LeftSideNotInStdby_SCALE-R_F",
+	                          ACK_matrix := "Data_Zone_ACK".ACK[100]);
+	    
+	    
+	    
+	    
+	    
+	    
+	    REGION V LOW AI ALARM
+	        // Statement section REGION
+	        
+	        
+	        "Alarm_Output_AI_BOX_VLOW"(Side := 0,
+	                                   "SD Alarm Display" => "Data_ModBusData"."MB[982].9_AI1_2_V_LOW_PROCESS_CYL_PT1_L_F_SD_AL",
+	                                   "FT Alarm Display" => "Data_ModBusData"."MB[988].9_AI1_2_V_LOW_PROCESS_CYL_PT1_L_F_FT_AL",
+	                                   "Analog AL data" := "Data_Analog_Alarm"."AI1_2_V_LOW_PROCESS_CYL_PT1-L_F",
+	                                   ACK_matrix := "Data_Zone_ACK".ACK[51],
+	                                   Test_Button := "Data_ModBusData"."MB[963].9_AI1_2_V_LOW_PROCESS_CYL_PT1-L_F_HMI_TEST",
+	                                   Cross_Bit := "AUTOCROSSOVER_L",
+	                                   Cross_Delay_Bit := "Data_SEQ".Crossover_delay_Bit_L,
+	                                   Cross_Stop_Bit := "Data_SEQ"."Crossover_Logic_L");
+	        
+	        
+	        "Alarm_Output_AI_BOX_VLOW"(Side := 0,
+	                                   "SD Alarm Display" => "Data_ModBusData"."MB[982].5_AI2_5_V_LOW_PROCESS_DEL_PT2_L_F_SD_AL",
+	                                   "FT Alarm Display" => "Data_ModBusData"."MB[988].5_AI2_5_V_LOW_PROCESS_DEL_PT2_L_F_FT_AL",
+	                                   "Analog AL data" := "Data_Analog_Alarm"."AI2_5_V_LOW_PROCESS_DEL_PT2-L_F",
+	                                   ACK_matrix := "Data_Zone_ACK".ACK[63],
+	                                   Test_Button := "Data_ModBusData"."MB[963].5_AI2_5_V_LOW_PROCESS_DEL_PT2-L_F_HMI_TEST",
+	                                   Cross_Bit := "AUTOCROSSOVER_L",
+	                                   Cross_Delay_Bit := "Data_SEQ".Crossover_delay_Bit_L,
+	                                   Cross_Stop_Bit := "Data_SEQ"."Crossover_Logic_L");
+	        
+	        
+	        "Alarm_Output_AI_BOX_VLOW"(Side := 0,
+	                                   "SD Alarm Display" => "Data_ModBusData"."MB[983].14_AI3_2_V_LOW_CYL_WEIGHT_SCALE_L_F_SD_AL",
+	                                   "FT Alarm Display" => "Data_ModBusData"."MB[989].14_AI3_2_V_LOW_CYL_WEIGHT_SCALE_L_F_FT_AL",
+	                                   "Analog AL data" := "Data_Analog_Alarm"."AI3_2_V_LOW_CYL_WEIGHT_SCALE-L_F",
+	                                   ACK_matrix := "Data_Zone_ACK".ACK[72],
+	                                   Test_Button := "Data_ModBusData"."MB[964].14_AI3_2_V_LOW_CYL_WEIGHT_SCALE-L_F_HMI_TEST",
+	                                   Cross_Bit := "AUTOCROSSOVER_L",
+	                                   Cross_Delay_Bit := "Data_SEQ".Crossover_delay_Bit_L,
+	                                   Cross_Stop_Bit := "Data_SEQ"."Crossover_Logic_L");
+	        
+	        
+	        
+	        
+	        
+	        "Alarm_Output_AI_BOX_VLOW"(Side := 1,
+	                                   "SD Alarm Display" => "Data_ModBusData"."MB[983].4_AI5_2_V_LOW_PROCESS_CYL_PT1_R_F_SD_AL",
+	                                   "FT Alarm Display" => "Data_ModBusData"."MB[989].4_AI5_2_V_LOW_PROCESS_CYL_PT1_R_F_FT_AL",
+	                                   "Analog AL data" := "Data_Analog_Alarm"."AI5_2_V_LOW_PROCESS_CYL_PT1-R_F",
+	                                   ACK_matrix := "Data_Zone_ACK".ACK[78],
+	                                   Test_Button := "Data_ModBusData"."MB[964].4_AI5_2_V_LOW_PROCESS_CYL_PT1-R_F_HMI_TEST",
+	                                   Cross_Bit := "AUTOCROSSOVER_R",
+	                                   Cross_Delay_Bit := "Data_SEQ".Crossover_delay_Bit_R,
+	                                   Cross_Stop_Bit := "Data_SEQ"."Crossover_Logic_R");
+	        
+	        
+	        
+	        "Alarm_Output_AI_BOX_VLOW"(Side := 1,
+	                                   "SD Alarm Display" => "Data_ModBusData"."MB[984].0_AI6_5_V_LOW_PROCESS_DEL_PT2_R_F_SD_AL",
+	                                   "FT Alarm Display" => "Data_ModBusData"."MB[990].0_AI6_5_V_LOW_PROCESS_DEL_PT2_R_F_FT_AL",
+	                                   "Analog AL data" := "Data_Analog_Alarm"."AI6_5_V_LOW_PROCESS_DEL_PT2-R_F",
+	                                   ACK_matrix := "Data_Zone_ACK".ACK[90],
+	                                   Test_Button := "Data_ModBusData"."MB[965].0_AI6_5_V_LOW_PROCESS_DEL_PT2-R_F_HMI_TEST",
+	                                   Cross_Bit := "AUTOCROSSOVER_R",
+	                                   Cross_Delay_Bit := "Data_SEQ".Crossover_delay_Bit_R,
+	                                   Cross_Stop_Bit := "Data_SEQ"."Crossover_Logic_R");
+	        
+	        
+	        
+	        "Alarm_Output_AI_BOX_VLOW"(Side := 1,
+	                                   "SD Alarm Display" => "Data_ModBusData"."MB[985].9_AI7_2_V_LOW_CYL_WEIGHT_SCALE_R_F_SD_AL",
+	                                   "FT Alarm Display" => "Data_ModBusData"."MB[991].9_AI7_2_V_LOW_CYL_WEIGHT_SCALE_R_F_FT_AL",
+	                                   "Analog AL data" := "Data_Analog_Alarm"."AI7_2_V_LOW_CYL_WEIGHT_SCALE-R_F",
+	                                   ACK_matrix := "Data_Zone_ACK".ACK[99],
+	                                   Test_Button := "Data_ModBusData"."MB[966].9_AI7_2_V_LOW_CYL_WEIGHT_SCALE-R_F_HMI_TEST",
+	                                   Cross_Bit := "AUTOCROSSOVER_R",
+	                                   Cross_Delay_Bit := "Data_SEQ".Crossover_delay_Bit_R,
+	                                   Cross_Stop_Bit := "Data_SEQ"."Crossover_Logic_R");
+	        
+	        
+	        
+	        
+	        
+	        
+	    END_REGION
+	    
+	    
+	    REGION ALL LINE AI ALM PT3/PT4/PT8
+	        
+	        "Alarm_Output_AI_BOX_all_line"(Test_Button := "Data_ModBusData"."MB[966].11_AI8_1_LOW_PURGE_DEL_PT8_F_HMI_TEST",
+	                                       "L_SD Alarm Display" => "Data_ModBusData"."MB[985].11_AI8_1_LOW_PURGE_DEL_PT8_F_#1_SD_AL",
+	                                       "L_FT Alarm Display" => "Data_ModBusData"."MB[991].11_AI8_1_LOW_PURGE_DEL_PT8_F_#1_FT_AL",
+	                                       "R_SD Alarm Display" => "Data_ModBusData"."MB[986].4_AI8_1_LOW_PURGE_DEL_PT8_F_#3_SD_AL",
+	                                       "R_FT Alarm Display" => "Data_ModBusData"."MB[992].4_AI8_1_LOW_PURGE_DEL_PT8_F_#3_FT_AL",
+	                                       "Analog AL data" := "Data_Analog_Alarm"."AI8_1_LOW_PURGE_DEL_PT8_F",
+	                                       ACK_matrix := "Data_Zone_ACK".ACK[101]);
+	        "Alarm_Output_AI_BOX_all_line"(Test_Button := "Data_ModBusData"."MB[966].12_AI8_2_HIGH_PURGE_DEL_PT8_F_HMI_TEST",
+	                                       "L_SD Alarm Display" => "Data_ModBusData"."MB[985].12_AI8_2_HIGH_PURGE_DEL_PT8_F_#1_SD_AL",
+	                                       "L_FT Alarm Display" => "Data_ModBusData"."MB[991].12_AI8_2_HIGH_PURGE_DEL_PT8_F_#1_FT_AL",
+	                                       "R_SD Alarm Display" => "Data_ModBusData"."MB[986].5_AI8_2_HIGH_PURGE_DEL_PT8_F_#3_SD_AL",
+	                                       "R_FT Alarm Display" => "Data_ModBusData"."MB[992].5_AI8_2_HIGH_PURGE_DEL_PT8_F_#3_FT_AL",
+	                                       "Analog AL data" := "Data_Analog_Alarm"."AI8_2_HIGH_PURGE_DEL_PT8_F",
+	                                       ACK_matrix := "Data_Zone_ACK".ACK[102]);
+	        "Alarm_Output_AI_BOX_all_line"(Test_Button := "Data_ModBusData"."MB[966].13_AI8_3_HI_BACK_PRESS_PT8_F_HMI_TEST",
+	                                       "L_SD Alarm Display" => "Data_ModBusData"."MB[985].13_AI8_3_HI_BACK_PRESS_PT8_F_#1_SD_AL",
+	                                       "L_FT Alarm Display" => "Data_ModBusData"."MB[991].13_AI8_3_HI_BACK_PRESS_PT8_F_#1_FT_AL",
+	                                       "R_SD Alarm Display" => "Data_ModBusData"."MB[986].6_AI8_3_HI_BACK_PRESS_PT8_F_#3_SD_AL",
+	                                       "R_FT Alarm Display" => "Data_ModBusData"."MB[992].6_AI8_3_HI_BACK_PRESS_PT8_F_#3_FT_AL",
+	                                       "Analog AL data" := "Data_Analog_Alarm"."AI8_3_HI_BACK_PRESS_PT8_F",
+	                                       ACK_matrix := "Data_Zone_ACK".ACK[103]);
+	        "Alarm_Output_AI_BOX_all_line"(Test_Button := "Data_ModBusData"."MB[966].14_AI8_4_V_HI_BACK_PRES_PT8_F_HMI_TEST",
+	                                       "L_SD Alarm Display" => "Data_ModBusData"."MB[985].14_AI8_4_V_HI_BACK_PRES_PT8_F_#1_SD_AL",
+	                                       "L_FT Alarm Display" => "Data_ModBusData"."MB[991].14_AI8_4_V_HI_BACK_PRES_PT8_F_#1_FT_AL",
+	                                       "R_SD Alarm Display" => "Data_ModBusData"."MB[986].7_AI8_4_V_HI_BACK_PRES_PT8_F_#3_SD_AL",
+	                                       "R_FT Alarm Display" => "Data_ModBusData"."MB[992].7_AI8_4_V_HI_BACK_PRES_PT8_F_#3_FT_AL",
+	                                       "Analog AL data" := "Data_Analog_Alarm"."AI8_4_V_HI_BACK_PRES_PT8_F",
+	                                       ACK_matrix := "Data_Zone_ACK".ACK[104]);
+	        "Alarm_Output_AI_BOX_all_line"(Test_Button := "Data_ModBusData"."MB[966].15_AI8_5_LOW_VACUUM_PT8_F_HMI_TEST",
+	                                       "L_SD Alarm Display" => "Data_ModBusData"."MB[985].15_AI8_5_LOW_VACUUM_PT8_F_#1_SD_AL",
+	                                       "L_FT Alarm Display" => "Data_ModBusData"."MB[991].15_AI8_5_LOW_VACUUM_PT8_F_#1_FT_AL",
+	                                       "R_SD Alarm Display" => "Data_ModBusData"."MB[987].8_AI8_5_LOW_VACUUM_PT8_F_#3_SD_AL",
+	                                       "R_FT Alarm Display" => "Data_ModBusData"."MB[993].8_AI8_5_LOW_VACUUM_PT8_F_#3_FT_AL",
+	                                       "Analog AL data" := "Data_Analog_Alarm"."AI8_5_LOW_VACUUM_PT8_F",
+	                                       ACK_matrix := "Data_Zone_ACK".ACK[105]);
+	        "Alarm_Output_AI_BOX_all_line"(Test_Button := "Data_ModBusData"."MB[966].0_AI8_6_LOW_HP_PURGE_PT8_F_HMI_TEST",
+	                                       "L_SD Alarm Display" => "Data_ModBusData"."MB[985].0_AI8_6_LOW_HP_PURGE_PT8_F_#1_SD_AL",
+	                                       "L_FT Alarm Display" => "Data_ModBusData"."MB[991].0_AI8_6_LOW_HP_PURGE_PT8_F_#1_FT_AL",
+	                                       "R_SD Alarm Display" => "Data_ModBusData"."MB[987].9_AI8_6_LOW_HP_PURGE_PT8_F_#3_SD_AL",
+	                                       "R_FT Alarm Display" => "Data_ModBusData"."MB[993].9_AI8_6_LOW_HP_PURGE_PT8_F_#3_FT_AL",
+	                                       "Analog AL data" := "Data_Analog_Alarm"."AI8_6_LOW_HP_PURGE_PT8_F",
+	                                       ACK_matrix := "Data_Zone_ACK".ACK[106]);
+	        // "Alarm_Output_AI_BOX_all_line"(Test_Button := "Data_ModBusData"."MB[966].1_AI9_1_LOW_PURGE_CYL_PT3_F_HMI_TEST",
+	        //                                "L_SD Alarm Display" => "Data_ModBusData"."MB[985].1_AI9_1_LOW_PURGE_CYL_PT3_F_#1_SD_AL",
+	        //                                "L_FT Alarm Display" => "Data_ModBusData"."MB[991].1_AI9_1_LOW_PURGE_CYL_PT3_F_#1_FT_AL",
+	        //                                "R_SD Alarm Display" => "Data_ModBusData"."MB[987].10_AI9_1_LOW_PURGE_CYL_PT3_F_#3_SD_AL",
+	        //                                "R_FT Alarm Display" => "Data_ModBusData"."MB[993].10_AI9_1_LOW_PURGE_CYL_PT3_F_#3_FT_AL",
+	        //                                "Analog AL data" := "Data_Analog_Alarm"."AI9_1_LOW_PURGE_CYL_PT3_F",
+	        //                                ACK_matrix := "Data_Zone_ACK".ACK[107]);
+	        // "Alarm_Output_AI_BOX_all_line"(Test_Button := "Data_ModBusData"."MB[966].2_AI9_2_V_LOW_PURGE_CYL_PT3_F_HMI_TEST",
+	        //                                "L_SD Alarm Display" => "Data_ModBusData"."MB[985].2_AI9_2_V_LOW_PURGE_CYL_PT3_F_#1_SD_AL",
+	        //                                "L_FT Alarm Display" => "Data_ModBusData"."MB[991].2_AI9_2_V_LOW_PURGE_CYL_PT3_F_#1_FT_AL",
+	        //                                "R_SD Alarm Display" => "Data_ModBusData"."MB[987].11_AI9_2_V_LOW_PURGE_CYL_PT3_F_#3_SD_AL",
+	        //                                "R_FT Alarm Display" => "Data_ModBusData"."MB[993].11_AI9_2_V_LOW_PURGE_CYL_PT3_F_#3_FT_AL",
+	        //                                "Analog AL data" := "Data_Analog_Alarm"."AI9_2_V_LOW_PURGE_CYL_PT3_F",
+	        //                                ACK_matrix := "Data_Zone_ACK".ACK[108]);
+	        // "Alarm_Output_AI_BOX_all_line"(Test_Button := "Data_ModBusData"."MB[966].3_AI10_1_LOW_PURGE_DEL_PT4_F_HMI_TEST",
+	        //                                "L_SD Alarm Display" => "Data_ModBusData"."MB[985].3_AI10_1_LOW_PURGE_DEL_PT4_F_#1_SD_AL",
+	        //                                "L_FT Alarm Display" => "Data_ModBusData"."MB[991].3_AI10_1_LOW_PURGE_DEL_PT4_F_#1_FT_AL",
+	        //                                "R_SD Alarm Display" => "Data_ModBusData"."MB[987].12_AI10_1_LOW_PURGE_DEL_PT4_F_#3_SD_AL",
+	        //                                "R_FT Alarm Display" => "Data_ModBusData"."MB[993].12_AI10_1_LOW_PURGE_DEL_PT4_F_#3_FT_AL",
+	        //                                "Analog AL data" := "Data_Analog_Alarm"."AI10_1_LOW_PURGE_DEL_PT4_F",
+	        //                                ACK_matrix := "Data_Zone_ACK".ACK[109]);
+	        // "Alarm_Output_AI_BOX_all_line"(Test_Button := "Data_ModBusData"."MB[966].4_AI10_2_HIGH_PURGE_DEL_PT4_F_HMI_TEST",
+	        //                                "L_SD Alarm Display" => "Data_ModBusData"."MB[985].4_AI10_2_HIGH_PURGE_DEL_PT4_F_#1_SD_AL",
+	        //                                "L_FT Alarm Display" => "Data_ModBusData"."MB[991].4_AI10_2_HIGH_PURGE_DEL_PT4_F_#1_FT_AL",
+	        //                                "R_SD Alarm Display" => "Data_ModBusData"."MB[987].13_AI10_2_HIGH_PURGE_DEL_PT4_F_#3_SD_AL",
+	        //                                "R_FT Alarm Display" => "Data_ModBusData"."MB[993].13_AI10_2_HIGH_PURGE_DEL_PT4_F_#3_FT_AL",
+	        //                                "Analog AL data" := "Data_Analog_Alarm"."AI10_2_HIGH_PURGE_DEL_PT4_F",
+	        //                                ACK_matrix := "Data_Zone_ACK".ACK[110]);
+	        // "Alarm_Output_AI_BOX_all_line"(Test_Button := "Data_ModBusData"."MB[966].5_AI10_3_HIGH_PRESSURE_PT4_F_HMI_TEST",
+	        //                                "L_SD Alarm Display" => "Data_ModBusData"."MB[985].5_AI10_3_HIGH_PRESSURE_PT4_F_#1_SD_AL",
+	        //                                "L_FT Alarm Display" => "Data_ModBusData"."MB[991].5_AI10_3_HIGH_PRESSURE_PT4_F_#1_FT_AL",
+	        //                                "R_SD Alarm Display" => "Data_ModBusData"."MB[987].14_AI10_3_HIGH_PRESSURE_PT4_F_#3_SD_AL",
+	        //                                "R_FT Alarm Display" => "Data_ModBusData"."MB[993].14_AI10_3_HIGH_PRESSURE_PT4_F_#3_FT_AL",
+	        //                                "Analog AL data" := "Data_Analog_Alarm"."AI10_3_HIGH_PRESSURE_PT4_F",
+	        //                                ACK_matrix := "Data_Zone_ACK".ACK[111]);
+	        // "Alarm_Output_AI_BOX_all_line"(Test_Button := "Data_ModBusData"."MB[966].6_AI10_4_V_HIGH_PRESS_PT4_F_HMI_TEST",
+	        //                                "L_SD Alarm Display" => "Data_ModBusData"."MB[985].6_AI10_4_V_HIGH_PRESS_PT4_F_#1_SD_AL",
+	        //                                "L_FT Alarm Display" => "Data_ModBusData"."MB[991].6_AI10_4_V_HIGH_PRESS_PT4_F_#1_FT_AL",
+	        //                                "R_SD Alarm Display" => "Data_ModBusData"."MB[987].15_AI10_4_V_HIGH_PRESS_PT4_F_#3_SD_AL",
+	        //                                "R_FT Alarm Display" => "Data_ModBusData"."MB[993].15_AI10_4_V_HIGH_PRESS_PT4_F_#3_FT_AL",
+	        //                                "Analog AL data" := "Data_Analog_Alarm"."AI10_4_V_HIGH_PRESS_PT4_F",
+	        //                                ACK_matrix := "Data_Zone_ACK".ACK[112]);
+	    END_REGION
+	    
+	    
+	    // "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[966].7_AI11_1_LOW_VACUUM_PT5-R_F_HMI_TEST",
+	    //                       "SD Alarm Display" => "Data_ModBusData"."MB[985].7_AI11_1_LOW_VACUUM_PT5_R_F_SD_AL",
+	    //                       "FT Alarm Display" => "Data_ModBusData"."MB[991].7_AI11_1_LOW_VACUUM_PT5_R_F_FT_AL",
+	    //                       "Analog AL data" := "Data_Analog_Alarm"."AI11_1_LOW_VACUUM_PT5-R_F",
+	    //                       ACK_matrix := "Data_Zone_ACK".ACK[113]);
+	    // "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[967].8_AI11_2_HI_VENT_PRESS_PT5-R_F_HMI_TEST",
+	    //                       "SD Alarm Display" => "Data_ModBusData"."MB[986].8_AI11_2_HI_VENT_PRESS_PT5_R_F_SD_AL",
+	    //                       "FT Alarm Display" => "Data_ModBusData"."MB[992].8_AI11_2_HI_VENT_PRESS_PT5_R_F_FT_AL",
+	    //                       "Analog AL data" := "Data_Analog_Alarm"."AI11_2_HI_VENT_PRESS_PT5-R_F",
+	    //                       ACK_matrix := "Data_Zone_ACK".ACK[114]);
+	    // "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[967].9_AI11_3_V5_OPEN_PT5-R_F_HMI_TEST",
+	    //                       "SD Alarm Display" => "Data_ModBusData"."MB[986].9_AI11_3_V5_OPEN_PT5_R_F_SD_AL",
+	    //                       "FT Alarm Display" => "Data_ModBusData"."MB[992].9_AI11_3_V5_OPEN_PT5_R_F_FT_AL",
+	    //                       "Analog AL data" := "Data_Analog_Alarm"."AI11_3_V5_OPEN_PT5-R_F",
+	    //                       ACK_matrix := "Data_Zone_ACK".ACK[115]);
+	    // "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[967].10_AI12_1_LOW_PRESSURE_PT9_F_HMI_TEST",
+	    //                       "SD Alarm Display" => "Data_ModBusData"."MB[986].10_AI12_1_LOW_PRESSURE_PT9_F_SD_AL",
+	    //                       "FT Alarm Display" => "Data_ModBusData"."MB[992].10_AI12_1_LOW_PRESSURE_PT9_F_FT_AL",
+	    //                       "Analog AL data" := "Data_Analog_Alarm"."AI12_1_LOW_PRESSURE_PT9_F",
+	    //                       ACK_matrix := "Data_Zone_ACK".ACK[116]);
+	    // "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[967].11_AI12_2_HIGH_PRESSURE_PT9_F_HMI_TEST",
+	    //                       "SD Alarm Display" => "Data_ModBusData"."MB[986].11_AI12_2_HIGH_PRESSURE_PT9_F_SD_AL",
+	    //                       "FT Alarm Display" => "Data_ModBusData"."MB[992].11_AI12_2_HIGH_PRESSURE_PT9_F_FT_AL",
+	    //                       "Analog AL data" := "Data_Analog_Alarm"."AI12_2_HIGH_PRESSURE_PT9_F",
+	    //                       ACK_matrix := "Data_Zone_ACK".ACK[117]);
+	    // "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[967].12_AI12_3_VHIGH_PRESSURE_PT9_S_HMI_TEST",
+	    //                       "SD Alarm Display" => "Data_ModBusData"."MB[986].12_AI12_3_VHIGH_PRESSURE_PT9_S_SD_AL",
+	    //                       "FT Alarm Display" => "Data_ModBusData"."MB[992].12_AI12_3_VHIGH_PRESSURE_PT9_S_FT_AL",
+	    //                       "Analog AL data" := "Data_Analog_Alarm"."AI12_3_VHIGH_PRESSURE_PT9_S",
+	    //                       ACK_matrix := "Data_Zone_ACK".ACK[118]);
+	    // "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[967].13_AI15_1_LOW_PRESSURE_PT9-R_F_HMI_TEST",
+	    //                       "SD Alarm Display" => "Data_ModBusData"."MB[986].13_AI15_1_LOW_PRESSURE_PT9_R_F_SD_AL",
+	    //                       "FT Alarm Display" => "Data_ModBusData"."MB[992].13_AI15_1_LOW_PRESSURE_PT9_R_F_FT_AL",
+	    //                       "Analog AL data" := "Data_Analog_Alarm"."AI15_1_LOW_PRESSURE_PT9-R_F",
+	    //                       ACK_matrix := "Data_Zone_ACK".ACK[119]);
+	    // "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[967].14_AI15_2_HIGH_PRESSURE_PT9-R_F_HMI_TEST",
+	    //                       "SD Alarm Display" => "Data_ModBusData"."MB[986].14_AI15_2_HIGH_PRESSURE_PT9_R_F_SD_AL",
+	    //                       "FT Alarm Display" => "Data_ModBusData"."MB[992].14_AI15_2_HIGH_PRESSURE_PT9_R_F_FT_AL",
+	    //                       "Analog AL data" := "Data_Analog_Alarm"."AI15_2_HIGH_PRESSURE_PT9-R_F",
+	    //                       ACK_matrix := "Data_Zone_ACK".ACK[120]);
+	    // "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[967].15_AI15_3_VHIGH_PRESSURE_PT9-R_S_HMI_TEST",
+	    //                       "SD Alarm Display" => "Data_ModBusData"."MB[986].15_AI15_3_VHIGH_PRESSURE_PT9_R_S_SD_AL",
+	    //                       "FT Alarm Display" => "Data_ModBusData"."MB[992].15_AI15_3_VHIGH_PRESSURE_PT9_R_S_FT_AL",
+	    //                       "Analog AL data" := "Data_Analog_Alarm"."AI15_3_VHIGH_PRESSURE_PT9-R_S",
+	    //                       ACK_matrix := "Data_Zone_ACK".ACK[121]);
+	    
+	    
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[967].3_AI13_1_Hi_Pressure_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[987].4_AI13_1_Hi_Pressure_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[993].4_AI13_1_Hi_Pressure_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm".AI13_1_HIGH_PRESSURE_PT11L_F,
+	                          ACK_matrix := "Data_Zone_ACK".ACK[310]);
+	    
+	    
+	    "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[967].4_AI14_1_Hi_Pressure_HMI_TEST",
+	                          "SD Alarm Display" => "Data_ModBusData"."MB[987].5_AI14_1_Hi_Pressure_SD_AL",
+	                          "FT Alarm Display" => "Data_ModBusData"."MB[993].5_AI14_1_Hi_Pressure_FT_AL",
+	                          "Analog AL data" := "Data_Analog_Alarm".AI14_1_HIGH_PRESSURE_PT11R_F,
+	                          ACK_matrix := "Data_Zone_ACK".ACK[311]);
+	    
+	    
+	    // REGION PT10
+	    //     // Statement section REGION
+	    //     // 
+	        
+	    //     "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[995].2_AI20_1_HIGH_INTERSTAGE_PT10L_F_HMI_TEST",
+	    //                           "SD Alarm Display" => "Data_ModBusData"."MB[995].11_AI20_1_HIGH_INTERSTAGE_PT10L_F_SD_AL",
+	    //                           "FT Alarm Display" => "Data_ModBusData"."MB[995].10_AI20_1_HIGH_INTERSTAGE_PT10L_F_FT_AL",
+	    //                           "Analog AL data" := "Data_Analog_Alarm".AI20_1_HIGH_INTERSTAGE_PT10L_F,
+	    //                           ACK_matrix := "Data_Zone_ACK".ACK[318]);
+	        
+	        
+	    //     "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[995].3_AI20_2_V_HIGH_INTERSTAGE_PT10L_S_HMI_TEST",
+	    //                           "SD Alarm Display" => "Data_ModBusData"."MB[995].13_AI20_2_V_HIGH_INTERSTAGE_PT10L_S_SD_AL",
+	    //                           "FT Alarm Display" => "Data_ModBusData"."MB[995].12_AI20_2_V_HIGH_INTERSTAGE_PT10L_S_FT_AL",
+	    //                           "Analog AL data" := "Data_Analog_Alarm".AI20_2_V_HIGH_INTERSTAGE_PT10L_S,
+	    //                           ACK_matrix := "Data_Zone_ACK".ACK[319]);
+	        
+	        
+	    //     "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[995].4_AI21_1_HIGH_INTERSTAGE_PT10R_F_HMI_TEST",
+	    //                           "SD Alarm Display" => "Data_ModBusData"."MB[995].15_AI21_1_HIGH_INTERSTAGE_PT10R_F_SD_AL",
+	    //                           "FT Alarm Display" => "Data_ModBusData"."MB[995].14_AI21_1_HIGH_INTERSTAGE_PT10R_F_FT_AL",
+	    //                           "Analog AL data" := "Data_Analog_Alarm".AI21_1_HIGH_INTERSTAGE_PT10R_F,
+	    //                           ACK_matrix := "Data_Zone_ACK".ACK[320]);
+	        
+	        
+	    //     "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[995].5_AI21_2_V_HIGH_INTERSTAGE_PT10R_S_HMI_TEST",
+	    //                           "SD Alarm Display" => "Data_ModBusData"."MB[995].1_AI21_2_V_HIGH_INTERSTAGE_PT10R_S_SD_AL",
+	    //                           "FT Alarm Display" => "Data_ModBusData"."MB[995].0_AI21_2_V_HIGH_INTERSTAGE_PT10R_S_FT_AL",
+	    //                           "Analog AL data" := "Data_Analog_Alarm".AI21_2_V_HIGH_INTERSTAGE_PT10R_S,
+	    //                           ACK_matrix := "Data_Zone_ACK".ACK[321]);
+	        
+	        
+	    // END_REGION
+	    
+	    
+	    
+	    // REGION inlet Heater
+	    //     // Statement section REGION
+	        
+	    //     "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[967].1_AI53_3_HIGH_IntetHeater_F_HMI_TEST",
+	    //                           "SD Alarm Display" => "Data_ModBusData"."MB[987].2_AI53_3_HIGH_IntetHeater_F_SD_AL",
+	    //                           "FT Alarm Display" => "Data_ModBusData"."MB[993].2_AI53_3_HIGH_IntetHeater_F_FT_AL",
+	    //                           "Analog AL data" := "Data_Analog_Alarm".AI53_3_HIGH_IntetHeater_F,
+	    //                           ACK_matrix := "Data_Zone_ACK".ACK[303]);
+	        
+	        
+	    //     "Alarm_Output_AI_BOX"(Test_Button := "Data_ModBusData"."MB[967].2_AI53_4_V_HIGH_IntetHeater_F_HMI_TEST",
+	    //                           "SD Alarm Display" => "Data_ModBusData"."MB[987].3_AI53_4_V_HIGH_IntetHeater_F_SD_AL",
+	    //                           "FT Alarm Display" => "Data_ModBusData"."MB[993].3_AI53_4_V_HIGH_IntetHeater_F_FT_AL",
+	    //                           "Analog AL data" := "Data_Analog_Alarm".AI53_4_V_HIGH_IntetHeater_F,
+	    //                           ACK_matrix := "Data_Zone_ACK".ACK[304]);
+	        
+	        
+	    //     IF "Data_Analog_Alarm".AI53_4_V_HIGH_IntetHeater_F.SD_AL OR "Data_Analog_Alarm".AI53_4_V_HIGH_IntetHeater_F.FT_AL OR
+	    //         "Data_Internal_Flag_and_Alarm"."IAlarm[30]_InletHeater_Comm_Error".FT_AL OR "Data_Internal_Flag_and_Alarm"."IAlarm[30]_InletHeater_Comm_Error".SD_AL
+	    //     THEN
+	            
+	    //         "Data_RelayDefault".Inlet_Heater_On_Off.M_Status := FALSE;
+	            
+	            
+	    //     END_IF;
+	        
+	        
+	    // END_REGION
+	    
+	    
+	    
+	    
+	    
+	    
+	    
+	    REGION InterFlag Output   
+	        ///InterFlag/////////////////////
+	        //只做了#3,4,10,11,16,17,22,23,24,25 的警報進HMI
+	        
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[950].10_Flag[3]_VENT_UNAVAILABLE_L_HMI_TEST",
+	                               "SD Alarm Display" => "Data_ModBusData"."MB[994].8_Flag[3]_VENT_UNAVAILABLE_L_SD_AL",
+	                               "FT Alarm Display" => "Data_ModBusData"."MB[996].8_Flag[3]_VENT_UNAVAILABLE_L_FT_AL",
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[3]_VENT_UNAVAILABLE_L",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[203]);
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[950].11_Flag[4]_VENT_UNAVAILABLE_R_HMI_TEST",
+	                               "SD Alarm Display" => "Data_ModBusData"."MB[994].9_Flag[4]_VENT_UNAVAILABLE_R_SD_AL",
+	                               "FT Alarm Display" => "Data_ModBusData"."MB[996].9_Flag[4]_VENT_UNAVAILABLE_R_FT_AL",
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[4]_VENT_UNAVAILABLE_R",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[204]);
+	        
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[950].14_Flag[7]_ACTION_REQUIRED_HMI_TEST",
+	                               "SD Alarm Display" => "Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED".SD_AL,
+	                               "FT Alarm Display" => "Data_ModBusData"."MB[995].7_Flag[7]_ACTION_REQUIRED_FT_AL",
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[207]);
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[950].15_Flag[8]_UVIR1AlarmFlag_L_HMI_TEST",
+	                               "SD Alarm Display" => "Data_Internal_Flag_and_Alarm"."Flag[8]_UVIR1AlarmFlag_L".SD_AL,
+	                               "FT Alarm Display" => "Data_Internal_Flag_and_Alarm"."Flag[8]_UVIR1AlarmFlag_L".FT_AL,
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[8]_UVIR1AlarmFlag_L",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[208]);
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[950].0_Flag[9]_UVIR2AlarmFlag_R_HMI_TEST",
+	                               "SD Alarm Display" => "Data_Internal_Flag_and_Alarm"."Flag[9]_UVIR2AlarmFlag_R".SD_AL,
+	                               "FT Alarm Display" => "Data_Internal_Flag_and_Alarm"."Flag[9]_UVIR2AlarmFlag_R".FT_AL,
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[9]_UVIR2AlarmFlag_R",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[209]);
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[950].1_Flag[10]_UVIR_FLAME_VERFY_L_HMI_TEST",
+	                               "SD Alarm Display" => "Data_ModBusData"."MB[994].10_Flag[10]_UVIR_FLAME_VERFY_L_SD_AL",
+	                               "FT Alarm Display" => "Data_ModBusData"."MB[996].10_Flag[10]_UVIR_FLAME_VERFY_L_FT_AL",
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[10]_UVIR_FLAME_VERFY_L",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[210]);
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[950].2_Flag[11]_UVIR_FLAME_VERFY_R_HMI_TEST",
+	                               "SD Alarm Display" => "Data_ModBusData"."MB[994].11_Flag[11]_UVIR_FLAME_VERFY_R_SD_AL",
+	                               "FT Alarm Display" => "Data_ModBusData"."MB[996].11_Flag[11]_UVIR_FLAME_VERFY_R_FT_AL",
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[11]_UVIR_FLAME_VERFY_R",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[211]);
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[950].3_Flag[12]_B_UDisable_HMI_TEST",
+	                               "SD Alarm Display" => "Data_Internal_Flag_and_Alarm"."Flag[12]_B_UDisable".SD_AL,
+	                               "FT Alarm Display" => "Data_Internal_Flag_and_Alarm"."Flag[12]_B_UDisable".FT_AL,
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[12]_B_UDisable",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[212]);
+	        
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[950].7_Flag[16]_HIGH_TEMPERATURE_HMI_TEST",
+	                               "SD Alarm Display" => "Data_ModBusData"."MB[994].12_Flag[16]_HIGH_TEMPERATURE_SD_AL",
+	                               "FT Alarm Display" => "Data_ModBusData"."MB[996].12_Flag[16]_HIGH_TEMPERATURE_FT_AL",
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[16]_HIGH_TEMPERATURE",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[216]);
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[951].8_Flag[17]_HIGH_TEMPERATURE_R_HMI_TEST",
+	                               "SD Alarm Display" => "Data_ModBusData"."MB[994].13_Flag[17]_HIGH_TEMPERATURE_R_SD_AL",
+	                               "FT Alarm Display" => "Data_ModBusData"."MB[996].13_Flag[17]_HIGH_TEMPERATURE_R_FT_AL",
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[17]_HIGH_TEMPERATURE_R",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[217]);
+	        
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[951].13_Flag[22]_LOW_VACUUM_PT2_HMI_TEST",
+	                               "SD Alarm Display" => "Data_ModBusData"."MB[994].14_Flag[22]_LOW_VACUUM_PT2L_SD_AL",
+	                               "FT Alarm Display" => "Data_ModBusData"."MB[996].14_Flag[22]_LOW_VACUUM_PT2L_FT_AL",
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[22]_LOW_VACUUM_PT2_L",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[222]);
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[951].14_Flag[23]_LOW_PRG_PRESS_PT2_HMI_TEST",
+	                               "SD Alarm Display" => "Data_ModBusData"."MB[994].15_Flag[23]_LOW_PRG_PRESS_PT2L_SD_AL",
+	                               "FT Alarm Display" => "Data_ModBusData"."MB[996].15_Flag[23]_LOW_PRG_PRESS_PT2L_FT_AL",
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[23]_LOW_PRG_PRESS_PT2_L",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[223]);
+	        
+	        
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[951].15_Flag[24]_V3_NOT_ACTUATING_HMI_TEST",
+	                               "SD Alarm Display" => "Data_ModBusData"."MB[994].0_Flag[24]_V3_NOT_ACTUATING_L_SD_AL",
+	                               "FT Alarm Display" => "Data_ModBusData"."MB[996].0_Flag[24]_V3_NOT_ACTUATING_L_FT_AL",
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[24]_V3_NOT_ACTUATING_L",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[224]);
+	        
+	        
+	        
+	        
+	        
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[951].0_Flag[25]_LOW_VACUUM_PT1_HMI_TEST",
+	                               "SD Alarm Display" => "Data_ModBusData"."MB[994].1_Flag[25]_LOW_VACUUM_PT1L_SD_AL",
+	                               "FT Alarm Display" => "Data_ModBusData"."MB[996].1_Flag[25]_LOW_VACUUM_PT1L_FT_AL",
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[25]_LOW_VACUUM_PT1_L",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[225]);
+	        
+	        
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[953].13_Flag[54]_LOW_VAC_PT11_L_HMI_TEST",
+	                               "SD Alarm Display" => "Data_ModBusData"."MB[994].6_Flag[54]_LOW_VACUUM_PT11L_SD_AL",
+	                               "FT Alarm Display" => "Data_ModBusData"."MB[996].6_Flag[54]_LOW_VACUUM_PT11L_FT_AL",
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[54]_LOW_VAC_PT11_L",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[306]);
+	        
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[953].14_Flag[55]_LOW_VAC_PT11_R_HMI_TEST",
+	                               "SD Alarm Display" => "Data_ModBusData"."MB[994].7_Flag[55]_LOW_VACUUM_PT11R_SD_AL",
+	                               "FT Alarm Display" => "Data_ModBusData"."MB[996].7_Flag[55]_LOW_VACUUM_PT11R_FT_AL",
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[55]_LOW_VAC_PT11_R",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[307]);
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        // "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[953].7_Flag[65]_InletHeater_Hardwire_HMI_TEST",
+	        //                        "SD Alarm Display" => "Data_Internal_Flag_and_Alarm"."Flag[65]_InletHeater_Hardwire".SD_AL,
+	        //                        "FT Alarm Display" => "Data_Internal_Flag_and_Alarm"."Flag[65]_InletHeater_Hardwire".FT_AL,
+	        //                        "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[65]_InletHeater_Hardwire",
+	        //                        ACK_matrix := "Data_Zone_ACK".ACK[264]);
+	        
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[956].9_Flag[65]_LOW_VACUUM_PT2_R_HMI_TEST",
+	                               "SD Alarm Display" => "Data_ModBusData"."MB[994].2_Flag[65]_LOW_VACUUM_PT2_R_SD_AL",
+	                               "FT Alarm Display" => "Data_ModBusData"."MB[996].2_Flag[65]_LOW_VACUUM_PT2_R_FT_AL",
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[69]_LOW_VACUUM_PT2_R",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[298]);
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[956].10_Flag[66]_LOW_PRG_PRESS_PT2_R_HMI_TEST",
+	                               "SD Alarm Display" => "Data_ModBusData"."MB[994].3_Flag[66]_LOW_PRG_PRESS_PT2_R_SD_AL",
+	                               "FT Alarm Display" => "Data_ModBusData"."MB[996].3_Flag[66]_LOW_PRG_PRESS_PT2_R_FT_AL",
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[66]_LOW_PRG_PRESS_PT2_R",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[299]);
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[956].11_Flag[67]_V3_NOT_ACTUATING_R_HMI_TEST",
+	                               "SD Alarm Display" => "Data_ModBusData"."MB[994].4_Flag[67]_V3_NOT_ACTUATING_R_SD_AL",
+	                               "FT Alarm Display" => "Data_ModBusData"."MB[996].4_Flag[67]_V3_NOT_ACTUATING_R_FT_AL",
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[67]_V3_NOT_ACTUATING_R",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[300]);
+	        "Alarm_Output_IFg_BOX"(TEST_Button := "Data_ModBusData"."MB[956].12_Flag[68]_LOW_VACUUM_PT1_R_HMI_TEST",
+	                               "SD Alarm Display" => "Data_ModBusData"."MB[994].5_Flag[68]_LOW_VACUUM_PT1_R_SD_AL",
+	                               "FT Alarm Display" => "Data_ModBusData"."MB[996].5_Flag[68]_LOW_VACUUM_PT1_R_FT_AL",
+	                               "Digital AL data" := "Data_Internal_Flag_and_Alarm"."Flag[68]_LOW_VACUUM_PT1_R",
+	                               ACK_matrix := "Data_Zone_ACK".ACK[301]);
+	        
+	        
+	        
+	        
+	    END_REGION
+	    ///InterAlm/////////////////////
+	    REGION InterAlm
+	        // Statement section REGION
+	        "Alarm_Output_IAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[954].9_IAlarm[1]_POWER_UP_HMI_TEST",
+	                                "SD Alarm Display" => "Data_ModBusData"."MB[940].8_IAlarm[1]_POWER_UP_SD_AL",
+	                                "FT Alarm Display" => "Data_ModBusData"."MB[943].8_IAlarm[1]_POWER_UP_FT_AL",
+	                                "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[1]_POWER_UP",
+	                                ACK_matrix := "Data_Zone_ACK".ACK[266]);
+	        
+	        
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[1]_POWER_UP"."Alarm Type" := 1;
+	        
+	        
+	        
+	        "Alarm_Output_IAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[954].11_IAlarm[3]_OPERATOR_INPUT_TIME_OUT_HMI_TEST",
+	                                "SD Alarm Display" => "Data_ModBusData"."MB[940].10_IAlarm[3]_OPERATOR_INPUT_TIME_OUT_SD_AL",
+	                                "FT Alarm Display" => "Data_ModBusData"."MB[943].10_IAlarm[3]_OPERATOR_INPUT_TIME_OUT_FT_AL",
+	                                "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[3]_OPERATOR_INPUT_TIME_OUT_L",
+	                                ACK_matrix := "Data_Zone_ACK".ACK[268]);
+	        
+	        
+	        "Alarm_Output_IAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[954].12_IAlarm[4]_LEAK_CHECK_FAILURE_HMI_TEST",
+	                                "SD Alarm Display" => "Data_ModBusData"."MB[940].11_IAlarm[4]_LEAK_CHECK_FAILURE_SD_AL",
+	                                "FT Alarm Display" => "Data_ModBusData"."MB[943].11_IAlarm[4]_LEAK_CHECK_FAILURE_FT_AL",
+	                                "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[4]_LEAK_CHECK_FAILURE_L",
+	                                ACK_matrix := "Data_Zone_ACK".ACK[269]);
+	        
+	        //用IFG來對應alarm type
+	        "Alarm_Output_IFgAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[954].13_IAlarm[5]_I/O_ERROR_HMI_TEST",
+	                                  "SD Alarm Display" => "Data_ModBusData"."MB[940].12_IAlarm[5]_I/O_ERROR_SD_AL",
+	                                  "FT Alarm Display" => "Data_ModBusData"."MB[943].12_IAlarm[5]_I/O_ERROR_FT_AL",
+	                                  "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[5]_I/O_ERROR",
+	                                  ACK_matrix := "Data_Zone_ACK".ACK[270]);
+	        
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[5]_I/O_ERROR"."Delay Time" := 20;
+	        
+	        
+	        "Alarm_Output_IAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[954].14_IAlarm[6]_NETWORK_COMM_FAILURE_HMI_TEST",
+	                                "SD Alarm Display" => "Data_ModBusData"."MB[940].13_IAlarm[6]_NETWORK_COMM_FAILURE_SD_AL",
+	                                "FT Alarm Display" => "Data_ModBusData"."MB[943].13_IAlarm[6]_NETWORK_COMM_FAILURE_FT_AL",
+	                                "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[6]_NETWORK_COMM_FAILURE",
+	                                ACK_matrix := "Data_Zone_ACK".ACK[271]);
+	        
+	        
+	        
+	        
+	        
+	        
+	        "Alarm_Output_IAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[954].0_IAlarm[8]_INVALID_COMMAND_HMI_TEST",
+	                                "SD Alarm Display" => "Data_ModBusData"."MB[940].15_IAlarm[8]_INVALID_COMMAND_SD_AL",
+	                                "FT Alarm Display" => "Data_ModBusData"."MB[943].15_IAlarm[8]_INVALID_COMMAND_FT_AL",
+	                                "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[8]_INVALID_COMMAND",
+	                                ACK_matrix := "Data_Zone_ACK".ACK[273]);
+	        
+	        
+	        "Alarm_Output_IAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[954].1_IAlarm[9]_TEST_GLOBAL_SHUTDOWN_HMI_TEST",
+	                                "SD Alarm Display" => "Data_ModBusData"."MB[940].0_IAlarm[9]_TEST_GLOBAL_SHUTDOWN_SD_AL",
+	                                "FT Alarm Display" => "Data_ModBusData"."MB[943].0_IAlarm[9]_TEST_GLOBAL_SHUTDOWN_FT_AL",
+	                                "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[9]_TEST_GLOBAL_SHUTDOWN",
+	                                ACK_matrix := "Data_Zone_ACK".ACK[274]);
+	        
+	        
+	        
+	        "Alarm_Output_IAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[954].2_IAlarm[10]_TEST_GLOBAL_FAULT_HMI_TEST",
+	                                "SD Alarm Display" => "Data_ModBusData"."MB[940].1_IAlarm[10]_TEST_GLOBAL_FAULT_SD_AL",
+	                                "FT Alarm Display" => "Data_ModBusData"."MB[943].1_IAlarm[10]_TEST_GLOBAL_FAULT_FT_AL",
+	                                "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[10]_TEST_GLOBAL_FAULT",
+	                                ACK_matrix := "Data_Zone_ACK".ACK[275]);
+	        
+	        REGION Globle SD/FT ALM
+	            // Statement section REGION
+	            IF "Data_ModBusData"."MB[751].13_HMI_Test_GLOBAL_SHUTDOWN_Button"
+	            THEN
+	                "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1" := TRUE;
+	                "Data_ModBusData"."MB[751].0_HMI_Test_GLOBAL_SHUTDOWN_ALM" := TRUE;
+	                
+	            END_IF;
+	            
+	            
+	            IF "Data_ModBusData"."MB[751].14_HMI_Test_GLOBAL_FAULT_Button"
+	            THEN
+	                
+	                "Data_ModBusData"."MB[751].1_HMI_Test_GLOBAL_Fault_ALM" := TRUE;
+	                "Data_ModBusData"."MB[761].8_Total_Fault_Alarm_#1" := TRUE;
+	                
+	            END_IF;
+	            
+	            
+	        END_REGION
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        "Alarm_Output_IAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[955].10_IAlarm[18]_ARS_PLC_FAULT_HMI_TEST",
+	                                "SD Alarm Display" => "Data_ModBusData"."MB[941].9_IAlarm[18]_ARS_PLC_FAULT_SD_AL",
+	                                "FT Alarm Display" => "Data_ModBusData"."MB[944].9_IAlarm[18]_ARS_PLC_FAULT_FT_AL",
+	                                "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[18]_ARS_PLC_FAULT",
+	                                ACK_matrix := "Data_Zone_ACK".ACK[283]);
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        "Alarm_Output_IAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[955].12_IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_HMI_TEST",
+	                                "SD Alarm Display" => "Data_ModBusData"."MB[941].11_IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_SD_AL",
+	                                "FT Alarm Display" => "Data_ModBusData"."MB[944].11_IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_FT_AL",
+	                                "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L",
+	                                ACK_matrix := "Data_Zone_ACK".ACK[285]);
+	        
+	        
+	        
+	        
+	        
+	        
+	        "Alarm_Output_IAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[955].14_IAlarm[22]_Expiration date 1st notice Left source_HMI_TEST",
+	                                "SD Alarm Display" => "Data_ModBusData"."MB[941].13_IAlarm[22]_Expiration date 1st notice Left source_SD_AL",
+	                                "FT Alarm Display" => "Data_ModBusData"."MB[944].13_IAlarm[22]_Expiration date 1st notice Left source_FT_AL",
+	                                "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[22]_Expiration date 1st notice Left source",
+	                                ACK_matrix := "Data_Zone_ACK".ACK[287]);
+	        
+	        
+	        
+	        "Alarm_Output_IAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[955].15_IAlarm[23]_Expiration date 2st notice Left source_HMI_TEST",
+	                                "SD Alarm Display" => "Data_ModBusData"."MB[941].14_IAlarm[23]_Expiration date 2st notice Left source_SD_AL",
+	                                "FT Alarm Display" => "Data_ModBusData"."MB[944].14_IAlarm[23]_Expiration date 2st notice Left source_FT_AL",
+	                                "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[23]_Expiration date 2nd notice Left source",
+	                                ACK_matrix := "Data_Zone_ACK".ACK[288]);
+	        
+	        
+	        
+	        
+	        
+	        
+	        "Alarm_Output_IAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[955].1_IAlarm[25]_Expiration date 1st notice Right source_HMI_TEST",
+	                                "SD Alarm Display" => "Data_ModBusData"."MB[941].0_IAlarm[25]_Expiration date 1st notice Right source_SD_AL",
+	                                "FT Alarm Display" => "Data_ModBusData"."MB[944].0_IAlarm[25]_Expiration date 1st notice Right source_FT_AL",
+	                                "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[25]_Expiration date 1st notice Right source",
+	                                ACK_matrix := "Data_Zone_ACK".ACK[290]);
+	        
+	        
+	        
+	        "Alarm_Output_IAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[955].2_IAlarm[26]_Expiration date 2st notice Right source_HMI_TEST",
+	                                "SD Alarm Display" => "Data_ModBusData"."MB[941].1_IAlarm[26]_Expiration date 2st notice Right source_SD_AL",
+	                                "FT Alarm Display" => "Data_ModBusData"."MB[944].1_IAlarm[26]_Expiration date 2st notice Right source_FT_AL",
+	                                "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[26]_Expiration date 2nd notice Right source",
+	                                ACK_matrix := "Data_Zone_ACK".ACK[291]);
+	        
+	        
+	        
+	        "Alarm_Output_IAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[955].3_IAlarm[27]_OPERATOR_INPUT_TIME_OUT_R_HMI_TEST",
+	                                "SD Alarm Display" => "Data_ModBusData"."MB[941].2_IAlarm[27]_OPERATOR_INPUT_TIME_OUT_R_SD_AL",
+	                                "FT Alarm Display" => "Data_ModBusData"."MB[944].2_IAlarm[27]_OPERATOR_INPUT_TIME_OUT_R_FT_AL",
+	                                "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[27]_OPERATOR_INPUT_TIME_OUT_R",
+	                                ACK_matrix := "Data_Zone_ACK".ACK[292]);
+	        
+	        
+	        "Alarm_Output_IAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[955].4_IAlarm[28]_LEAK_CHECK_FAILURE_R_HMI_TEST",
+	                                "SD Alarm Display" => "Data_ModBusData"."MB[941].3_IAlarm[28]_LEAK_CHECK_FAILURE_R_SD_AL",
+	                                "FT Alarm Display" => "Data_ModBusData"."MB[944].3_IAlarm[28]_LEAK_CHECK_FAILURE_R_FT_AL",
+	                                "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[28]_LEAK_CHECK_FAILURE_R",
+	                                ACK_matrix := "Data_Zone_ACK".ACK[293]);
+	        
+	        "Alarm_Output_IAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[955].5_IAlarm[29]_WAIT_FOR_ALARM_TIME_OUT_R_HMI_TEST",
+	                                "SD Alarm Display" => "Data_ModBusData"."MB[941].4_IAlarm[29]_WAIT_FOR_ALARM_TIME_OUT_R_SD_AL",
+	                                "FT Alarm Display" => "Data_ModBusData"."MB[944].4_IAlarm[29]_WAIT_FOR_ALARM_TIME_OUT_R_FT_AL",
+	                                "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[29]_WAIT_FOR_ALARM_TIME_OUT_R",
+	                                ACK_matrix := "Data_Zone_ACK".ACK[294]);
+	        
+	        
+	        // "Alarm_Output_IAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[955].6_IAlarm[30]_Purge_Heater_Comm_Error_HMI_TEST",
+	        //                         "SD Alarm Display" => "Data_ModBusData"."MB[941].5_IAlarm[30]_Purge_Heater_Comm_Error_SD_AL",
+	        //                         "FT Alarm Display" => "Data_ModBusData"."MB[944].5_IAlarm[30]_Purge_Heater_Comm_Error_FT_AL",
+	        //                         "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[30]_InletHeater_Comm_Error",
+	        //                         ACK_matrix := "Data_Zone_ACK".ACK[305]);
+	        
+	        
+	        // "Alarm_Output_IAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[756].8_HEAT_TRACE_L_HMI_TEST",
+	        //                         "SD Alarm Display" => "Data_ModBusData"."MB[941].6_IAlarm[31]_Heat_Trace_L_Comm_Error_SD_AL",
+	        //                         "FT Alarm Display" => "Data_ModBusData"."MB[944].6_IAlarm[31]_Heat_Trace_L_Comm_Error_FT_AL",
+	        //                         "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[31]_HeatTrace_L_Comm_Error",
+	        //                         ACK_matrix := "Data_Zone_ACK".ACK[308]);
+	        
+	        
+	        // "Alarm_Output_IAlm_BOX"(TEST_Button := "Data_ModBusData"."MB[756].9_HEAT_TRACE_R_HMI_TEST",
+	        //                         "SD Alarm Display" => "Data_ModBusData"."MB[941].7_IAlarm[32]_Heat_Trace_R_Comm_Error_SD_AL",
+	        //                         "FT Alarm Display" => "Data_ModBusData"."MB[944].7_IAlarm[32]_Heat_Trace_L_Comm_Error_FT_AL",
+	        //                         "Digital AL data" := "Data_Internal_Flag_and_Alarm"."IAlarm[32]_HeatTrace_R_Comm_Error",
+	        //                         ACK_matrix := "Data_Zone_ACK".ACK[309]);
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	    END_REGION
+	    
+	    REGION UVIR & Flame Dect 全隔 & 非全隔 1/22 Power up Fix
+	        // Statement section REGION
+	        IF "Data_Option_Code"."OP[16]_DualEnclosure" = FALSE
+	        THEN
+	            IF "Data_Digital_Alarm".High_Temperature_L.SD_AL OR "Data_Digital_Alarm".Flame_Detect_L.SD_AL OR "Data_Digital_Alarm".SMOKE_Detect_L.SD_AL OR "Data_Digital_Alarm".Low_Exhaust_L.SD_AL
+	            THEN
+	                "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1" := TRUE;
+	                "Data_ModBusData"."MB[760].9_Total_Shutdown_Alarm_#2" := TRUE;
+	                "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3" := TRUE;
+	                "Data_ModBusData"."MB[760].11_Total_Shutdown_Alarm_#4" := TRUE;
+	            END_IF;
+	            
+	            IF "Data_Digital_Alarm".High_Temperature_L.FT_AL OR "Data_Digital_Alarm".Flame_Detect_L.FT_AL OR "Data_Digital_Alarm".SMOKE_Detect_L.FT_AL OR "Data_Digital_Alarm".Low_Exhaust_L.FT_AL
+	            THEN
+	                "Data_ModBusData"."MB[761].8_Total_Fault_Alarm_#1" := TRUE;
+	                "Data_ModBusData"."MB[761].9_Total_Fault_Alarm_#2" := TRUE;
+	                "Data_ModBusData"."MB[761].10_Total_Fault_Alarm_#3" := TRUE;
+	                "Data_ModBusData"."MB[761].11_Total_Fault_Alarm_#4" := TRUE;
+	            END_IF;
+	            
+	        END_IF;
+	        
+	        
+	        
+	    END_REGION
+	    
+	    
+	    IF "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1"
+	        OR "Data_ModBusData"."MB[760].9_Total_Shutdown_Alarm_#2"
+	        OR "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3"
+	        OR "Data_ModBusData"."MB[760].11_Total_Shutdown_Alarm_#4"
+	    THEN
+	        "Data_ModBusData"."MB[760].12_Total_SD_AL_HMI" := 1;
+	        "Data_RelayDefault".ShutDown_Alarm_Lamp.M_Status := TRUE;
+	        IF "Data_ModBusData"."MB[752].8_HMI_Alarm_Ack"
+	        THEN
+	            "Data_RelayDefault".Buzzer.M_Status := FALSE;
+	        ELSE
+	            "Data_RelayDefault".Buzzer.M_Status := TRUE;
+	        END_IF;
+	    END_IF;
+	    
+	    
+	    IF "Data_ModBusData"."MB[761].8_Total_Fault_Alarm_#1"
+	        OR "Data_ModBusData"."MB[761].9_Total_Fault_Alarm_#2"
+	        OR "Data_ModBusData"."MB[761].10_Total_Fault_Alarm_#3"
+	        OR "Data_ModBusData"."MB[761].11_Total_Fault_Alarm_#4"
+	    THEN
+	        "Data_ModBusData"."MB[761].12_Total_FT_AL_HMI" := 1;
+	        "Data_RelayDefault".Fault_Alarm_Lamp.M_Status := TRUE;
+	        
+	        IF "Data_ModBusData"."MB[752].8_HMI_Alarm_Ack"
+	        THEN
+	            "Data_RelayDefault".Buzzer.M_Status := FALSE;
+	        ELSE
+	            "Data_RelayDefault".Buzzer.M_Status := TRUE;
+	        END_IF;
+	    END_IF;
+	    
+	    REGION Total SD 關閉手動開閥訊號
+	        
+	        IF "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1"
+	            OR "Data_ModBusData"."MB[760].9_Total_Shutdown_Alarm_#2"
+	        THEN
+	            "Data_ModBusData"."MB[766].6_Manaul_HMI_Start_L" := FALSE;
+	            "Data_ModBusData"."MB[773].8_Common_Valve_L_HMI_Show" := FALSE;
+	            "Data_ModBusData"."MB[773].10_Common_Valve_M_HMI_Show" := FALSE;
+	            
+	            
+	            "Data_ModBusData"."MB[773].13_V1_L/V24_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[773].14_V2_L_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[773].15_V3_L_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[773].0_V4_L_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[773].1_V5_L_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[773].2_V6_L_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[773].3_V7_L_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[773].4_V0_L_SB_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[773].6_V10HP_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[773].7_V11_LP_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[774].8_V4_1_L_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[774].9_CyFlac_L_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[773].12_V12_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[800].9_V24_Manaul_On_L" := FALSE;
+	            
+	            //"V29"
+	            "Data_ModBusData".MB_Bool2[795].%X9 := 0;
+	            "Data_ModBusData".MB_Bool2[795].%X13 := 0;
+	            "Data_ModBusData".MB_Bool2[795].%X1 := 0;
+	            "Data_ModBusData".MB_Bool2[795].%X5 := 0;
+	            
+	        END_IF;
+	        
+	        IF "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3"
+	            OR "Data_ModBusData"."MB[760].11_Total_Shutdown_Alarm_#4"
+	        THEN
+	            "Data_ModBusData"."MB[767].6_Manaul_HMI_Start_R" := FALSE;
+	            "Data_ModBusData"."MB[773].9_Common_Valve_R_HMI_Show" := FALSE;
+	            "Data_ModBusData"."MB[773].10_Common_Valve_M_HMI_Show" := FALSE;
+	            
+	            "Data_ModBusData"."MB[774].1_V0_R_SB_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[774].10_V1_R_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[774].11_V2_R_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[774].12_V3_R_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[774].13_V4_R_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[774].14_V5_R_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[774].15_V6_R_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[774].0_V7_R_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[774].2_V4_1_R_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[784].13_V10HP_Manual_on_R" := FALSE;
+	            "Data_ModBusData"."MB[784].14_V11_LP_Manual_on_R" := FALSE;
+	            "Data_ModBusData"."MB[773].12_V12_Manaul_On" := FALSE;
+	            "Data_ModBusData"."MB[774].3_CyFlac_R_Manaul_On" := FALSE;
+	            
+	            "Data_ModBusData"."MB[800].12_V24_Manaul_On_R" := FALSE;
+	            "Data_ModBusData"."MB[787].4_V29_Manaul_On_R" := FALSE;
+	            "Data_ModBusData"."MB[787].5_V29-1_Manaul_On_R" := FALSE;
+	            "Data_ModBusData"."MB[787].6_V29-2_Manaul_On_R" := FALSE;
+	            "Data_ModBusData"."MB[787].7_V29-3_Manaul_On_R" := FALSE;
+	            
+	        END_IF;
+	        
+	    END_REGION
+	    
+	    
+	    
+	    
+	    
+	END_REGION
+	
+END_FUNCTION_BLOCK
+

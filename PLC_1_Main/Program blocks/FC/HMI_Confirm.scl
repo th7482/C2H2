@@ -1,0 +1,82 @@
+﻿FUNCTION "HMI_Confirm" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      INFO_NUM : Int;
+   END_VAR
+
+   VAR_OUTPUT 
+      Real_Out : Bool;
+   END_VAR
+
+   VAR_IN_OUT 
+      Common_show : Bool;
+      Comm_Confirm_bit : Bool;
+      Common_INFO : Int;
+      Common_show_off : Bool;
+      Comfirm_bit : Bool;
+   END_VAR
+
+   VAR_TEMP 
+      Rising : Struct
+         temp : Bool;
+         q : Bool;
+         Rising : Struct
+            temp : Bool;
+            q : Bool;
+         END_STRUCT;
+      END_STRUCT;
+      Rising1 : Struct
+         temp : Bool;
+         q : Bool;
+      END_STRUCT;
+      Rising2 : Struct
+         temp : Bool;
+         q : Bool;
+      END_STRUCT;
+   END_VAR
+
+
+BEGIN
+	"RisingEdgeDetection"(signal := #Comfirm_bit,
+	                      RisingDetection := #Rising.temp,
+	                      thirdVariable := #Rising.q);
+	
+	"RisingEdgeDetection"(signal := #Common_show_off,
+	                      RisingDetection := #Rising1.temp,
+	                      thirdVariable := #Rising1.q);
+	"RisingEdgeDetection"(signal := NOT #Real_Out,
+	                      RisingDetection := #Rising2.temp,
+	                      thirdVariable := #Rising2.q);
+	
+	IF #Rising.temp
+	THEN
+	    #Common_show := TRUE;
+	    #Common_INFO := #INFO_NUM;
+	    
+	END_IF;
+	
+	
+	
+	IF #Rising1.temp
+	THEN
+	    #Common_show := FALSE;
+	    
+	END_IF;
+	
+	
+	IF #Common_show AND #Comfirm_bit
+	THEN
+	    #Real_Out := #Comm_Confirm_bit;
+	  
+	END_IF;
+	
+	IF #Rising2.temp AND #Common_show = FALSE
+	THEN
+	    #Comfirm_bit := FALSE;
+	   
+	END_IF;
+	
+	    
+END_FUNCTION
+

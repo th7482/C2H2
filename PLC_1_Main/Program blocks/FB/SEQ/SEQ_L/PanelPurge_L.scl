@@ -1,0 +1,1260 @@
+﻿FUNCTION_BLOCK "PanelPurge_L"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR 
+      "wait 5" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 3" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 2-1" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 2" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 180min" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 60min" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 15min_1" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 15min" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 20" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 10-1" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 10" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      "wait 1" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+      wait_1s_On { S7_SetPoint := 'True'} : Bool;
+      wait_5s_On { S7_SetPoint := 'True'} : Bool;
+      wait_3s_On { S7_SetPoint := 'True'} : Bool;
+      wait_2s_On_1 { S7_SetPoint := 'True'} : Bool;
+      wait_2s_On { S7_SetPoint := 'True'} : Bool;
+      wait_60s_On { S7_SetPoint := 'True'} : Bool;
+      wait_20s_On { S7_SetPoint := 'True'} : Bool;
+      wait_10s_On_1 { S7_SetPoint := 'True'} : Bool;
+      wait_10s_On { S7_SetPoint := 'True'} : Bool;
+      wait_15m_On_1 : Bool;
+      wait_15m_On : Bool;
+      wait_180m_On : Bool;
+      wait_60m_On : Bool;
+   END_VAR
+
+   VAR_TEMP 
+      X : Int;
+      Y : Int;
+   END_VAR
+
+
+BEGIN
+	#"wait 5".TON(IN := #wait_5s_On,
+	              PT := "SEC_5S");
+	#"wait 3".TON(IN := #wait_3s_On,
+	              PT := "SEC_3S");
+	#"wait 2".TON(IN := #wait_2s_On,
+	              PT := "SEC_2S");
+	#"wait 2-1".TON(IN := #wait_2s_On_1,
+	                PT := "SEC_2S");
+	
+	#"wait 1".TON(IN := #wait_1s_On,
+	              PT := "SEC_1S");
+	
+	
+	#"wait 10".TON(IN := #wait_10s_On,
+	               PT := "SEC_10S");
+	#"wait 10-1".TON(IN := #wait_10s_On_1,
+	                 PT := "SEC_10S");
+	#"wait 20".TON(IN := #wait_20s_On,
+	               PT := "SEC_20S");
+	
+	
+	#"wait 15min".TON(IN := #wait_15m_On,
+	                  PT := T#900S);
+	#"wait 15min_1".TON(IN := #wait_15m_On_1,
+	                    PT := T#900S);
+	#"wait 60min".TON(IN := #wait_60m_On,
+	                  PT := T#3600S);
+	#"wait 180min".TON(IN := #wait_180m_On,
+	                   PT := T#10800S);
+	
+	//Leak Test FC
+	"Leak_Test"(InOUT := "Data_SEQ".CYL_Leak_Test_L);
+	//Leak Test FC
+	"Leak_Test"(InOUT := "Data_SEQ".V3_Leak_Test_L);
+	
+	
+	"RisingEdgeDetection"(signal := "Data_SEQ".Step_PanelPurge_L[0],
+	                      RisingDetection := "Data_SEQ".PanelPurge_L_Ons1.temp,
+	                      thirdVariable := "Data_SEQ".PanelPurge_L_Ons1.Q);
+	
+	IF "Data_SEQ".PanelPurge_L_Ons1.temp
+	THEN
+	    "Data_SEQ".Case_Panel_L := 1;
+	    
+	END_IF;
+	
+	
+	CASE "Data_SEQ".Case_Panel_L OF
+	    1:  // Statement section case 1
+	        
+	        #wait_1s_On := FALSE;
+	        #wait_5s_On := FALSE;
+	        #wait_3s_On := FALSE;
+	        #wait_2s_On := FALSE;
+	        
+	        #wait_20s_On := FALSE;
+	        #wait_10s_On := FALSE;
+	        #wait_15m_On := FALSE;
+	        #wait_15m_On_1 := FALSE;
+	        #wait_60m_On := FALSE;
+	        #wait_2s_On_1 := FALSE;
+	        
+	        "Data_SEQ".SubCycle_LP_Panel_L.END := FALSE;
+	        "Data_SEQ".Step_PanelPurge_L[0] := FALSE;
+	        "Data_MODBUS_PID"."Pre-Heater Time".Start := FALSE;
+	        "Data_SEQ".Decay_PT11L_Go.End := FALSE;
+	        "Data_SEQ".Decay_PT11L_Go.Start := FALSE;
+	        
+	        "Data_Analog_Alarm"."AI1_8_VALVE_4_LOCK-OUT_PT1-L_NL".Enable_1 := FALSE;
+	        
+	        "Data_Analog_Alarm".AI8_1_LOW_PURGE_DEL_PT8_F.Enable_3 := FALSE;
+	        "Data_Analog_Alarm".AI8_2_HIGH_PURGE_DEL_PT8_F.Enable_3 := FALSE;
+	        "Data_Analog_Alarm".AI8_3_HI_BACK_PRESS_PT8_F.Enable_3 := FALSE;
+	        "Data_Analog_Alarm".AI8_4_V_HI_BACK_PRES_PT8_F.Enable_3 := FALSE;
+	        "Data_Analog_Alarm".AI8_5_LOW_VACUUM_PT8_F.Enable_3 := FALSE;
+	        "Data_Analog_Alarm".AI8_6_LOW_HP_PURGE_PT8_F.Enable_3 := FALSE;
+	        
+	        "Data_Analog_Alarm".AI9_1_LOW_PURGE_CYL_PT3_F.Enable_3 := FALSE;
+	        "Data_Analog_Alarm".AI9_2_V_LOW_PURGE_CYL_PT3_F.Enable_3 := FALSE;
+	        "Data_Analog_Alarm".AI10_1_LOW_PURGE_DEL_PT4_F.Enable_3 := FALSE;
+	        "Data_Analog_Alarm".AI10_2_HIGH_PURGE_DEL_PT4_F.Enable_3 := FALSE;
+	        "Data_Analog_Alarm".AI10_3_HIGH_PRESSURE_PT4_F.Enable_3 := FALSE;
+	        "Data_Analog_Alarm".AI10_4_V_HIGH_PRESS_PT4_F.Enable_3 := FALSE;
+	        
+	        "Data_Internal_Flag_and_Alarm"."Flag[1]_PurgeComplete_L".Trigger := TRUE;
+	        "Data_Analog_Alarm".AI13_1_HIGH_PRESSURE_PT11L_F.Enable_1 := FALSE;
+	        
+	        
+	        IF "Data_Option_Code"."OP[24]_Manual Valve 9" AND "Data_Option_Code"."OP[36]_Man Valve 9 Config" = FALSE
+	        THEN
+	            "Data_SEQ".V3_Lock_Disable := TRUE;
+	        END_IF;
+	        
+	        
+	        IF "Data_Option_Code"."OP[43]_Node"
+	        THEN
+	            REGION Node Jamp
+	                // Statement section REGION
+	                IF "Data_ModBusData"."MB[1355]_Panel_L_Node" = 0
+	                THEN
+	                    
+	                    "Data_SEQ".Case_Panel_L := 10;  //Start
+	                    
+	                ELSIF "Data_ModBusData"."MB[1355]_Panel_L_Node" = 1
+	                THEN
+	                    
+	                    "Data_SEQ".Case_Panel_L := 111;  //After CYL Test > V4-1
+	                    
+	                ELSIF "Data_ModBusData"."MB[1355]_Panel_L_Node" = 2
+	                THEN
+	                    
+	                    "Data_SEQ".Case_Panel_L := 120;  //After CYL Test "No" V4-1 OR After PT11 Chk
+	                    
+	                ELSIF "Data_ModBusData"."MB[1355]_Panel_L_Node" = 3
+	                THEN
+	                    
+	                    "Data_SEQ".Case_Panel_L := 160;  //After V3 Leak Chk
+	                    
+	                ELSIF "Data_ModBusData"."MB[1355]_Panel_L_Node" = 4
+	                THEN
+	                    
+	                    "Data_SEQ".Case_Panel_L := 190;  //After LP Panel
+	                END_IF;
+	            END_REGION
+	        ELSE
+	            "Data_SEQ".Case_Panel_L := 10;  //Start
+	        END_IF;
+	        
+	    10: //"Flag[1]_PurgeComplete_L" On
+	        // OP AOP  :"PROMPT #84,83,0_DISCONNECT AUTOMATIC_CYLINDER ACTUATOR_L1"
+	        //OP NoAop :"PROMPT #2,3,5_CLOSE_LEFT PROCESS_CYLINDER VALVE"
+	        //
+	        
+	        
+	        "Data_Internal_Flag_and_Alarm"."Flag[1]_PurgeComplete_L".Trigger := TRUE;
+	        
+	        "Data_Analog_Alarm".AI13_1_HIGH_PRESSURE_PT11L_F.Enable_1 := FALSE;
+	        //沒有EV and Cylinder Heater 跳過 Label HeatOff/ HeatOn
+	        IF "Data_Option_Code"."OP[27]_AirOpCylinderValve"
+	        THEN
+	            "Data_Prompt"."PROMPT #84,83,0_DISCONNECT AUTOMATIC_CYLINDER ACTUATOR_L1".Trigger := TRUE;
+	            "FC_Prompt_L_Case"(Time_Done := #"wait 15min".Q,
+	                               Line := 1,
+	                               Case_Fail := 0,
+	                               Case_Pass := 20,
+	                               Time_ET := #"wait 15min".ET,
+	                               Time_Start := #wait_15m_On,
+	                               Case_Seq := "Data_SEQ".Case_Panel_L,
+	                               Info_Num := 30,
+	                               Prompt := "Data_Prompt"."PROMPT #84,83,0_DISCONNECT AUTOMATIC_CYLINDER ACTUATOR_L1");
+	            
+	        ELSE
+	            "Data_Prompt"."PROMPT #2,3,5_CLOSE_LEFT PROCESS_CYLINDER VALVE".Trigger := TRUE;
+	            "FC_Prompt_L_Case"(Time_Done := #"wait 15min".Q,
+	                               Line := 1,
+	                               Case_Fail := 0,
+	                               Case_Pass := 20,
+	                               Time_ET := #"wait 15min".ET,
+	                               Time_Start := #wait_15m_On,
+	                               Case_Seq := "Data_SEQ".Case_Panel_L,
+	                               Info_Num := 3,
+	                               Prompt := "Data_Prompt"."PROMPT #2,3,5_CLOSE_LEFT PROCESS_CYLINDER VALVE");
+	            
+	        END_IF;
+	        
+	    20: //"PROMPT #40,38,41_ENSURE_MV-22 LEFT IS OPEN"
+	        #wait_15m_On := FALSE;
+	        #wait_15m_On_1 := FALSE;
+	        IF "Data_Option_Code"."OP[20]_Manual Valve 22"
+	        THEN
+	            #wait_1s_On := TRUE;
+	            IF #"wait 1".Q
+	            THEN
+	                "Data_Prompt"."PROMPT #40,38,41_ENSURE_MV-22 LEFT IS OPEN".Trigger := TRUE;
+	                "FC_Prompt_L_Case"(Time_Done := #"wait 15min_1".Q,
+	                                   Line := 1,
+	                                   Case_Fail := 0,
+	                                   Case_Pass := 30,
+	                                   Time_ET := #"wait 15min_1".ET,
+	                                   Time_Start := #wait_15m_On_1,
+	                                   Case_Seq := "Data_SEQ".Case_Panel_L,
+	                                   Info_Num := 11,
+	                                   Prompt := "Data_Prompt"."PROMPT #40,38,41_ENSURE_MV-22 LEFT IS OPEN");
+	            END_IF;
+	        ELSE
+	            "Data_SEQ".Case_Panel_L := 30;
+	        END_IF;
+	        
+	        
+	    30: //Wait2S
+	        #wait_15m_On := FALSE;
+	        #wait_15m_On_1 := FALSE;
+	        #wait_1s_On := FALSE;
+	        IF "Data_Option_Code"."OP[20]_Manual Valve 22"
+	        THEN
+	            #wait_2s_On := TRUE;
+	            IF #"wait 2".Q
+	            THEN
+	                "Data_SEQ".Case_Panel_L := 40;
+	            END_IF;
+	        ELSE
+	            "Data_SEQ".Case_Panel_L := 40;
+	        END_IF;
+	        
+	    40://"PROMPT #1,53,0_OPEN_MV-9 LEFT"
+	        //"PROMPT #2,53,0_CLOSE_MV-9 LEFT"
+	        //
+	        #wait_2s_On := FALSE;
+	        #wait_2s_On_1 := TRUE;
+	        IF #"wait 2-1".Q
+	        THEN
+	            IF "Data_Option_Code"."OP[24]_Manual Valve 9"
+	            THEN
+	                
+	                IF "Data_Option_Code"."OP[36]_Man Valve 9 Config"  //true 為YES CODE: MV9 UPSTR
+	                THEN
+	                    "Data_Prompt"."PROMPT #1,53,0_OPEN_MV-9 LEFT".Trigger := TRUE;
+	                    "FC_Prompt_L_Case"(Time_Done := #"wait 15min".Q,
+	                                       Line := 1,
+	                                       Case_Fail := 0,
+	                                       Case_Pass := 50,
+	                                       Time_ET := #"wait 15min".ET,
+	                                       Time_Start := #wait_15m_On,
+	                                       Case_Seq := "Data_SEQ".Case_Panel_L,
+	                                       Info_Num := 10,
+	                                       Prompt := "Data_Prompt"."PROMPT #1,53,0_OPEN_MV-9 LEFT");
+	                    
+	                ELSE                                               //false 為NO CODE: MV9 DOWNSTR
+	                    "Data_Prompt"."PROMPT #2,53,0_CLOSE_MV-9 LEFT".Trigger := TRUE;
+	                    "FC_Prompt_L_Case"(Time_Done := #"wait 15min".Q,
+	                                       Line := 1,
+	                                       Case_Fail := 0,
+	                                       Case_Pass := 50,
+	                                       Time_ET := #"wait 15min".ET,
+	                                       Time_Start := #wait_15m_On,
+	                                       Case_Seq := "Data_SEQ".Case_Panel_L,
+	                                       Info_Num := 2,
+	                                       Prompt := "Data_Prompt"."PROMPT #2,53,0_CLOSE_MV-9 LEFT");
+	                END_IF;
+	                
+	            ELSE
+	                "Data_SEQ".Case_Panel_L := 50;
+	            END_IF;
+	        END_IF;
+	        
+	        
+	    50://"PROMPT #13,14,15_ENSURE PURIFIER_VALVES ARE_CONFIGURED CORRECTLY_L1"
+	       
+	        #wait_2s_On_1 := FALSE;
+	        #wait_15m_On := FALSE;
+	        IF "Data_Option_Code"."OP[1]_ProcessPurifier"
+	        THEN
+	            #wait_1s_On := TRUE;
+	            IF #"wait 1".Q
+	            THEN
+	                "Data_Prompt"."PROMPT #13,14,15_ENSURE PURIFIER_VALVES ARE_CONFIGURED CORRECTLY_L1".Trigger := TRUE;
+	                "FC_Prompt_L_Case"(Time_Done := #"wait 15min_1".Q,
+	                                   Line := 1,
+	                                   Case_Fail := 0,
+	                                   Case_Pass := 51,
+	                                   Time_ET := #"wait 15min_1".ET,
+	                                   Time_Start := #wait_15m_On_1,
+	                                   Case_Seq := "Data_SEQ".Case_Panel_L,
+	                                   Info_Num := 6,
+	                                   Prompt := "Data_Prompt"."PROMPT #13,14,15_ENSURE PURIFIER_VALVES ARE_CONFIGURED CORRECTLY_L1");
+	            END_IF;
+	        ELSE
+	            "Data_SEQ".Case_Panel_L := 51;
+	        END_IF;
+	        
+	        
+	        
+	    51: //C2H2 Op
+	        #wait_1s_On := FALSE;
+	        #wait_2s_On := TRUE;
+	        IF #"wait 2".Q
+	        THEN
+	            
+	            IF "Data_Option_Code"."OP[74]C2H2"
+	            THEN
+	                "Data_Prompt"."PROMPT # ENSURE _PCV2_PURGE REGURATOR_15 PSI_OR_LESS_L".Trigger := TRUE;
+	                "FC_Prompt_L_Case"(Time_Done := #"wait 15min".Q,
+	                                   Line := 1,
+	                                   Case_Fail := 0,
+	                                   Case_Pass := 52,
+	                                   Time_ET := #"wait 15min".ET,
+	                                   Time_Start := #wait_15m_On,
+	                                   Case_Seq := "Data_SEQ".Case_Panel_L,
+	                                   Info_Num := 41,
+	                                   Prompt := "Data_Prompt"."PROMPT # ENSURE _PCV2_PURGE REGURATOR_15 PSI_OR_LESS_L");
+	                
+	            ELSE
+	                "Data_SEQ".Case_Panel_L := 60;
+	            END_IF;
+	        END_IF;
+	        
+	        
+	    52:
+	        #wait_2s_On := FALSE;
+	        #wait_1s_On := TRUE;
+	        IF #"wait 1".Q
+	        THEN
+	            "Data_Prompt"."PROMPT #FULLY_OPEN_PCV1_L".Trigger := TRUE;
+	            "FC_Prompt_L_Case"(Time_Done := #"wait 15min_1".Q,
+	                               Line := 1,
+	                               Case_Fail := 0,
+	                               Case_Pass := 53,
+	                               Time_ET := #"wait 15min_1".ET,
+	                               Time_Start := #wait_15m_On_1,
+	                               Case_Seq := "Data_SEQ".Case_Panel_L,
+	                               Info_Num := 42,
+	                               Prompt := "Data_Prompt"."PROMPT #FULLY_OPEN_PCV1_L");
+	            
+	        END_IF;
+	    53:
+	        #wait_1s_On := FALSE;
+	        #wait_2s_On_1 := TRUE;
+	        IF #"wait 2-1".Q
+	        THEN
+	            IF "Data_Option_Code"."OP[59]PT10"
+	            THEN
+	                "Data_Prompt"."PROMPT #FULLY_OPEN_PCV10_L".Trigger := TRUE;
+	                "FC_Prompt_L_Case"(Time_Done := #"wait 15min".Q,
+	                                   Line := 1,
+	                                   Case_Fail := 0,
+	                                   Case_Pass := 70,
+	                                   Time_ET := #"wait 15min".ET,
+	                                   Time_Start := #wait_15m_On,
+	                                   Case_Seq := "Data_SEQ".Case_Panel_L,
+	                                   Info_Num := 43,
+	                                   Prompt := "Data_Prompt"."PROMPT #FULLY_OPEN_PCV10_L");
+	            ELSE
+	                "Data_SEQ".Case_Panel_L := 70;
+	            END_IF;
+	        END_IF;
+	        
+	        
+	        
+	    60://"PROMPT #36,58,0_OPEN_PROCESS_REGULATOR"
+	        #wait_15m_On := FALSE;
+	        #wait_2s_On_1 := FALSE;
+	        #wait_1s_On := FALSE;
+	        IF "Data_Option_Code"."OP[25]_Process Regulator" AND "Data_Option_Code"."OP[47]_Active Control" = FALSE
+	        THEN
+	            #wait_2s_On := TRUE;
+	            IF #"wait 2".Q
+	            THEN
+	                "Data_Prompt"."PROMPT #36,58,0_OPEN_PROCESS_REGULATOR_L1".Trigger := TRUE;
+	                "FC_Prompt_L_Case"(Time_Done := #"wait 15min".Q,
+	                                   Line := 1,
+	                                   Case_Fail := 0,
+	                                   Case_Pass := 70,
+	                                   Time_ET := #"wait 15min".ET,
+	                                   Time_Start := #wait_15m_On,
+	                                   Case_Seq := "Data_SEQ".Case_Panel_L,
+	                                   Info_Num := 25,
+	                                   Prompt := "Data_Prompt"."PROMPT #36,58,0_OPEN_PROCESS_REGULATOR_L1");
+	            END_IF;
+	            
+	        ELSE
+	            "Data_SEQ".Case_Panel_L := 70;
+	        END_IF;
+	        
+	    70: //"PROMPT #24,25,26 REPLACE PURGE CYLINDER IF LESS THEN 200 PSI_L1"
+	        #wait_15m_On := FALSE;
+	        #wait_15m_On_1 := FALSE;
+	        
+	        IF "Data_Option_Code"."OP[25]_Process Regulator"
+	        THEN
+	            #wait_1s_On := TRUE;
+	            IF #"wait 1".Q
+	            THEN
+	                "Data_Prompt"."PROMPT #24,25,26 REPLACE PURGE CYLINDER IF LESS THEN 200 PSI_L1".Trigger := TRUE;
+	                "FC_Prompt_L_Case"(Time_Done := #"wait 60min".Q,
+	                                   Line := 1,
+	                                   Case_Fail := 0,
+	                                   Case_Pass := 80,
+	                                   Time_ET := #"wait 60min".ET,
+	                                   Time_Start := #wait_60m_On,
+	                                   Case_Seq := "Data_SEQ".Case_Panel_L,
+	                                   Info_Num := 19,
+	                                   Prompt := "Data_Prompt"."PROMPT #24,25,26 REPLACE PURGE CYLINDER IF LESS THEN 200 PSI_L1");
+	            END_IF;
+	        ELSE
+	            "Data_SEQ".Case_Panel_L := 80;
+	        END_IF;
+	        
+	        
+	    80: //Open V7 > Wait10S > PT5 LowVac Chk
+	        #wait_1s_On := FALSE;
+	        
+	        "Data_Valve_Out".V7_L.Auto.Prem_1 := TRUE;
+	        
+	        IF "Data_Option_Code"."OP[69]V24"
+	        THEN
+	            "Data_Valve_Out".V24.Auto.Prem_1 := TRUE;
+	        END_IF;
+	        
+	        #wait_10s_On := TRUE;
+	        IF #"wait 10".Q
+	        THEN
+	            IF "Data_Option_Code"."OP[34]_PT5"
+	            THEN
+	                "Data_Analog_Alarm".AI4_1_LOW_VACUUM_PT5_L_F.Enable_1 := TRUE;
+	                #wait_2s_On := TRUE;
+	                IF #"wait 2".Q
+	                THEN
+	                    "Data_Analog_Alarm".AI4_1_LOW_VACUUM_PT5_L_F.Enable_1 := FALSE;
+	                    "Data_SEQ".Case_Panel_L := 90;
+	                END_IF;
+	            ELSE
+	                "Data_SEQ".Case_Panel_L := 90;
+	            END_IF;
+	        END_IF;
+	        
+	        
+	    90: // Open V6  > Wait20S > PT2 LowVac Chk
+	        // Open V1 V2 V3(MV9 MV9DwnStr)  >  PT1 LowVac Chk
+	        #wait_2s_On := FALSE;
+	        #wait_2s_On_1 := FALSE;
+	        #wait_10s_On := FALSE;
+	        
+	        "Data_Valve_Out".V6_L.Auto.Prem_1 := TRUE;
+	        #wait_20s_On := TRUE;
+	        IF #"wait 20".Q
+	        THEN
+	            //提早設定ALARM秒數
+	            "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L"."Delay Time" := 900;
+	            "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".Enable_1 := TRUE;
+	            #wait_2s_On_1 := TRUE;
+	            IF #"wait 2-1".Q
+	            THEN
+	                IF "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".SD_AL = FALSE
+	                THEN
+	                    "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".Enable_1 := FALSE;
+	                END_IF;
+	                "Data_Valve_Out".V2_L.Auto.Prem_1 := TRUE;
+	                
+	                IF "Data_Option_Code"."OP[10]_Valve1"
+	                THEN
+	                    "Data_Valve_Out".V1_L.Auto.Prem_1 := TRUE;
+	                END_IF;
+	                
+	                
+	                
+	                
+	                IF "Data_Option_Code"."OP[24]_Manual Valve 9" AND "Data_Option_Code"."OP[36]_Man Valve 9 Config" = FALSE
+	                THEN
+	                    "Data_Valve_Out".V3_L.Auto.Prem_1 := TRUE;
+	                END_IF;
+	                
+	                IF "Data_Option_Code"."OP[39]_PT1_Delay_Det"
+	                THEN
+	                    "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Enable_1 := TRUE;
+	                    "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Trigger := TRUE;
+	                    "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := TRUE;
+	                    IF "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".NL_AL
+	                    THEN
+	                        "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Enable_1 := FALSE;
+	                        "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Trigger := FALSE;
+	                        "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := FALSE;
+	                        "Data_SEQ".Case_Panel_L := 100;
+	                    END_IF;
+	                ELSE
+	                    "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := TRUE;
+	                    #wait_3s_On := TRUE;
+	                    IF #"wait 3".Q
+	                    THEN
+	                        "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := FALSE;
+	                        "Data_SEQ".Case_Panel_L := 100;
+	                    END_IF;
+	                END_IF;
+	            END_IF;
+	        END_IF;
+	        
+	    100: //Open V5 > Wait10S > Close V1 V2 V3(MV9 MV9DwnStr) V5 V6
+	        //Wait2S  > Close V7 > PT1 LowVac Chk
+	        #wait_3s_On := FALSE;
+	        #wait_2s_On_1 := FALSE;
+	        #wait_2s_On := FALSE;
+	        #wait_20s_On := FALSE;
+	        
+	        "Data_Valve_Out".V5_L.Auto.Prem_1 := TRUE;
+	        #wait_10s_On := TRUE;
+	        IF #"wait 10".Q
+	        THEN
+	            IF "Data_Option_Code"."OP[10]_Valve1"
+	            THEN
+	                "Data_Valve_Out".V1_L.Auto.Prem_1 := FALSE;
+	            END_IF;
+	            
+	            
+	            "Data_Valve_Out".V2_L.Auto.Prem_1 := FALSE;
+	            
+	            IF "Data_Option_Code"."OP[24]_Manual Valve 9" AND "Data_Option_Code"."OP[36]_Man Valve 9 Config" = FALSE
+	            THEN
+	                "Data_Valve_Out".V3_L.Auto.Prem_1 := FALSE;
+	            END_IF;
+	            
+	            "Data_Valve_Out".V5_L.Auto.Prem_1 := FALSE;
+	            "Data_Valve_Out".V6_L.Auto.Prem_1 := FALSE;
+	            
+	            #wait_2s_On := TRUE;
+	            IF #"wait 2".Q
+	            THEN
+	                
+	                
+	                IF "Data_Option_Code"."OP[69]V24"
+	                THEN
+	                    "Data_Valve_Out".V24.Auto.Prem_1 := FALSE;
+	                    #wait_3s_On := TRUE;
+	                    IF #"wait 3".Q
+	                    THEN
+	                        "Data_Valve_Out".V7_L.Auto.Prem_1 := FALSE;
+	                        "Data_SEQ".Case_Panel_L := 101;
+	                    END_IF;
+	                ELSE
+	                    "Data_Valve_Out".V7_L.Auto.Prem_1 := FALSE;
+	                    "Data_SEQ".Case_Panel_L := 101;
+	                END_IF;
+	                
+	                
+	                
+	            END_IF;
+	        END_IF;
+	        
+	        
+	    101:
+	        #wait_3s_On := FALSE;
+	        IF "Data_Option_Code"."OP[39]_PT1_Delay_Det"
+	        THEN
+	            "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Enable_1 := TRUE;
+	            "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Trigger := TRUE;
+	            "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := TRUE;
+	            IF "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".NL_AL
+	            THEN
+	                "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Enable_1 := FALSE;
+	                "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Trigger := FALSE;
+	                "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := FALSE;
+	                "Data_SEQ".Case_Panel_L := 110;
+	            END_IF;
+	        ELSE
+	            "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := TRUE;
+	            #wait_5s_On := TRUE;
+	            IF #"wait 5".Q
+	            THEN
+	                "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := FALSE;
+	                "Data_SEQ".Case_Panel_L := 110;
+	            END_IF;
+	            
+	        END_IF;
+	        
+	        
+	        
+	    110:  //CYL Leak Test > PT1-L
+	        #wait_5s_On := FALSE;
+	        #wait_2s_On := FALSE;
+	        #wait_10s_On := FALSE;
+	        #wait_10s_On_1 := FALSE;
+	        
+	        
+	        "Data_SEQ".CYL_Leak_Test_L.AI_Leak := "Data_Analog_Data".AI1_PT1_L.Display;
+	        "Data_SEQ".CYL_Leak_Test_L.Go_Leak_Test := TRUE;
+	        
+	        IF "Data_SEQ".CYL_Leak_Test_L.Timer.Q AND "Data_SEQ".CYL_Leak_Test_L.Leak_Test_Fail = FALSE
+	        THEN
+	            IF "Data_Option_Code"."OP[42]_V4_1"
+	            THEN
+	                "Data_SEQ".Case_Panel_L := 111;
+	            ELSE
+	                "Data_SEQ".Case_Panel_L := 120;
+	            END_IF;
+	            "Data_SEQ".CYL_Leak_Test_L.Go_Leak_Test := FALSE;
+	            // "Data_Internal_Flag_and_Alarm"."IAlarm[4]_LEAK_CHECK_FAILURE".Enable_1 := FALSE;
+	        ELSIF "Data_SEQ".CYL_Leak_Test_L.Timer.Q = false AND "Data_SEQ".CYL_Leak_Test_L.Leak_Test_Fail
+	        THEN
+	            "Data_Internal_Flag_and_Alarm"."IAlarm[4]_LEAK_CHECK_FAILURE_L".Enable_1 := TRUE;
+	            // "Data_Internal_Flag_and_Alarm"."IAlarm[4]_LEAK_CHECK_FAILURE".Trigger := TRUE;
+	            "Data_SEQ".Case_Panel_L := 0;
+	        END_IF;
+	        
+	        
+	    111: // for V4-1 Decay PT11 > Open V11 > wait 2S
+	        
+	        IF "Data_Option_Code"."OP[43]_Node"
+	        THEN
+	            "Data_ModBusData"."MB[1355]_Panel_L_Node" := 1;
+	        END_IF;
+	        IF "Data_Option_Code"."OP[13]_Valve11"
+	        THEN
+	            "Data_Valve_Out".V11_LP.Auto.Prem_1 := TRUE;
+	        END_IF;
+	        
+	        #wait_2s_On := TRUE;
+	        IF #"wait 2".Q
+	        THEN
+	            "Data_SEQ".Case_Panel_L := 112;
+	        END_IF;
+	        
+	    112: //V4-1 Decay PT11 > Close V11 > Wait1s
+	        
+	        
+	        #wait_2s_On := FALSE;
+	        
+	        "Data_SEQ".Decay_PT11L_Go.Start := TRUE;
+	        
+	        IF "Data_SEQ".Decay_PT11L_Go.End
+	        THEN
+	            
+	            IF "Data_Option_Code"."OP[13]_Valve11"
+	            THEN
+	                "Data_Valve_Out".V11_LP.Auto.Prem_1 := FALSE;
+	            END_IF;
+	            
+	            #wait_1s_On := TRUE;
+	            IF #"wait 1".Q
+	            THEN
+	                "Data_SEQ".Case_Panel_L := 120;
+	            END_IF;
+	        END_IF;
+	        
+	        
+	    120: //Open V7 > Wait10S > PT5 LowVac Chk
+	        IF "Data_Option_Code"."OP[43]_Node"
+	        THEN
+	            "Data_ModBusData"."MB[1355]_Panel_L_Node" := 2;
+	        END_IF;
+	        "Data_Valve_Out".V7_L.Auto.Prem_1 := TRUE;
+	        IF "Data_Option_Code"."OP[69]V24"
+	        THEN
+	            "Data_Valve_Out".V24.Auto.Prem_1 := TRUE;
+	        END_IF;
+	        
+	        
+	        #wait_2s_On := FALSE;
+	        #wait_10s_On_1 := TRUE;
+	        IF #"wait 10-1".Q
+	        THEN
+	            IF "Data_Option_Code"."OP[34]_PT5"
+	            THEN
+	                "Data_Analog_Alarm".AI4_1_LOW_VACUUM_PT5_L_F.Enable_1 := TRUE;
+	                #wait_2s_On := TRUE;
+	                IF #"wait 2".Q
+	                THEN
+	                    "Data_Analog_Alarm".AI4_1_LOW_VACUUM_PT5_L_F.Enable_1 := FALSE;
+	                    "Data_SEQ".Case_Panel_L := 130;
+	                END_IF;
+	            ELSE
+	                "Data_SEQ".Case_Panel_L := 130;
+	            END_IF;
+	        END_IF;
+	        
+	        
+	    130: //Open V6 > Wait20S > PT2 LowVac Chk
+	        //Open V1 V2 V3(MV9 MV9DwnStr)  > PT1 LowVac Chk
+	        #wait_2s_On_1 := FALSE;
+	        #wait_2s_On := FALSE;
+	        #wait_10s_On := FALSE;
+	        #wait_10s_On_1 := FALSE;
+	        
+	        "Data_Valve_Out".V6_L.Auto.Prem_1 := TRUE;
+	        #wait_20s_On := TRUE;
+	        IF #"wait 20".Q
+	        THEN
+	            "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".Enable_1 := TRUE;
+	            #wait_2s_On_1 := TRUE;
+	            IF #"wait 2-1".Q
+	            THEN
+	                IF "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".SD_AL = FALSE
+	                THEN
+	                    "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".Enable_1 := FALSE;
+	                END_IF;
+	                
+	                IF "Data_Option_Code"."OP[10]_Valve1"
+	                THEN
+	                    "Data_Valve_Out".V1_L.Auto.Prem_1 := TRUE;
+	                END_IF;
+	                
+	                
+	                "Data_Valve_Out".V2_L.Auto.Prem_1 := TRUE;
+	                
+	                IF "Data_Option_Code"."OP[24]_Manual Valve 9" AND "Data_Option_Code"."OP[36]_Man Valve 9 Config" = FALSE
+	                THEN
+	                    "Data_Valve_Out".V3_L.Auto.Prem_1 := TRUE;
+	                END_IF;
+	                
+	                IF "Data_Option_Code"."OP[39]_PT1_Delay_Det"
+	                THEN
+	                    "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Enable_1 := TRUE;
+	                    "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Trigger := TRUE;
+	                    "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := TRUE;
+	                    IF "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".NL_AL
+	                    THEN
+	                        "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Enable_1 := FALSE;
+	                        "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Trigger := FALSE;
+	                        "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := FALSE;
+	                        "Data_SEQ".Case_Panel_L := 140;
+	                    END_IF;
+	                ELSE
+	                    "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := TRUE;
+	                    #wait_3s_On := TRUE;
+	                    IF #"wait 3".Q
+	                    THEN
+	                        "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := FALSE;
+	                        "Data_SEQ".Case_Panel_L := 140;
+	                    END_IF;
+	                END_IF;
+	            END_IF;
+	        END_IF;
+	        
+	        
+	    140: //Open V5 > Wait10S > Close V1 V5 V6
+	        //Wait2S  > Close V7 > PT1 LowVac Chk
+	        #wait_2s_On_1 := FALSE;
+	        #wait_20s_On := FALSE;
+	        
+	        "Data_Valve_Out".V5_L.Auto.Prem_1 := TRUE;
+	        #wait_10s_On := TRUE;
+	        IF #"wait 10".Q
+	        THEN
+	            #wait_3s_On := FALSE;
+	            IF "Data_Option_Code"."OP[10]_Valve1"
+	            THEN
+	                "Data_Valve_Out".V1_L.Auto.Prem_1 := FALSE;
+	            END_IF;
+	            
+	            
+	            "Data_Valve_Out".V5_L.Auto.Prem_1 := FALSE;
+	            "Data_Valve_Out".V6_L.Auto.Prem_1 := FALSE;
+	            #wait_2s_On := TRUE;
+	            IF #"wait 2".Q
+	            THEN
+	                
+	                IF "Data_Option_Code"."OP[69]V24"
+	                THEN
+	                    "Data_Valve_Out".V24.Auto.Prem_1 := false;
+	                    #wait_3s_On := TRUE;
+	                    IF #"wait 3".Q
+	                    THEN
+	                        "Data_Valve_Out".V7_L.Auto.Prem_1 := FALSE;
+	                        "Data_SEQ".Case_Panel_L := 141;
+	                    END_IF;
+	                ELSE
+	                    "Data_Valve_Out".V7_L.Auto.Prem_1 := FALSE;
+	                    "Data_SEQ".Case_Panel_L := 141;
+	                END_IF;
+	                
+	                
+	                
+	            END_IF;
+	        END_IF;
+	        
+	    141:
+	        
+	        #wait_3s_On := FALSE;
+	        IF "Data_Option_Code"."OP[39]_PT1_Delay_Det"
+	        THEN
+	            "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Enable_1 := TRUE;
+	            // "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT".Trigger := TRUE;
+	            "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := TRUE;
+	            IF "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".NL_AL
+	            THEN
+	                "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Enable_1 := FALSE;
+	                // "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT".Trigger := FALSE;
+	                "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := FALSE;
+	                "Data_SEQ".Case_Panel_L := 150;
+	            END_IF;
+	        ELSE
+	            "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := TRUE;
+	            #wait_5s_On := TRUE;
+	            IF #"wait 5".Q
+	            THEN
+	                "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := FALSE;
+	                "Data_SEQ".Case_Panel_L := 150;
+	            END_IF;
+	        END_IF;
+	        
+	        
+	        
+	    150: //V3 Leak Test > PT2-L
+	        #wait_2s_On := FALSE;
+	        #wait_10s_On := FALSE;
+	        
+	        "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".Enable_1 := TRUE;
+	        
+	        //V3 Leak Test > PT2-L
+	        "Data_SEQ".V3_Leak_Test_L.AI_Leak := "Data_Analog_Data".AI2_PT2_L.Display;
+	        "Data_SEQ".V3_Leak_Test_L.Go_Leak_Test := TRUE;
+	        
+	        IF "Data_SEQ".V3_Leak_Test_L.Timer.Q AND "Data_SEQ".V3_Leak_Test_L.Leak_Test_Fail = FALSE
+	        THEN
+	            "Data_SEQ".Case_Panel_L := 160;
+	            "Data_SEQ".V3_Leak_Test_L.Go_Leak_Test := FALSE;
+	            // "Data_Internal_Flag_and_Alarm"."IAlarm[4]_LEAK_CHECK_FAILURE".Enable_1 := FALSE;
+	        ELSIF "Data_SEQ".V3_Leak_Test_L.Timer.Q = false AND "Data_SEQ".V3_Leak_Test_L.Leak_Test_Fail
+	        THEN
+	            "Data_Internal_Flag_and_Alarm"."IAlarm[4]_LEAK_CHECK_FAILURE_L".Enable_1 := TRUE;
+	            // "Data_Internal_Flag_and_Alarm"."IAlarm[4]_LEAK_CHECK_FAILURE".Trigger := TRUE;
+	            "Data_SEQ".Case_Panel_L := 0;
+	        END_IF;
+	        
+	    160: //Close V2 V3(MV9 MV9DwnStr) > Wait1S
+	        //Open V11
+	        //
+	        IF "Data_Option_Code"."OP[43]_Node"
+	        THEN
+	            "Data_ModBusData"."MB[1355]_Panel_L_Node" := 3;
+	        END_IF;
+	        #wait_5s_On := FALSE;
+	        
+	        IF "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".SD_AL = FALSE
+	        THEN
+	            "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".Enable_1 := FALSE;
+	        END_IF;
+	        "Data_Valve_Out".V2_L.Auto.Prem_1 := FALSE;
+	        IF "Data_Option_Code"."OP[24]_Manual Valve 9" AND "Data_Option_Code"."OP[36]_Man Valve 9 Config" = FALSE
+	        THEN
+	            "Data_Valve_Out".V3_L.Auto.Prem_1 := FALSE;
+	        END_IF;
+	        IF "Data_Option_Code"."OP[13]_Valve11"
+	        THEN
+	            #wait_1s_On := TRUE;
+	            IF #"wait 1".Q
+	            THEN
+	                "Data_Valve_Out".V11_LP.Auto.Prem_1 := TRUE;
+	                "Data_SEQ".Case_Panel_L := 170;
+	            END_IF;
+	        ELSE
+	            "Data_SEQ".Case_Panel_L := 170;
+	        END_IF;
+	        
+	        
+	    170: //Open V44 V4-1
+	        #wait_1s_On := FALSE;
+	        IF "Data_Option_Code"."OP[11]_Valve44"
+	        THEN
+	            "Data_Valve_Out".V44.Auto.Prem_1 := TRUE;
+	        END_IF;
+	        IF "Data_Option_Code"."OP[42]_V4_1"
+	        THEN
+	            "Data_Valve_Out".V4_1_L.Auto.Prem_1 := TRUE;
+	        END_IF;
+	        
+	        IF "Data_Option_Code"."OP[48]_InletHeater"
+	        THEN
+	            "Data_SEQ".Case_Panel_L := 171;
+	        ELSE
+	            "Data_SEQ".Case_Panel_L := 180;
+	        END_IF;
+	        
+	    171:  //"Purge Heater Pre-Purge SEQ"
+	        
+	        IF "Data_SEQ".SubCycle_LP_Panel_L.Cycles_Set > 0
+	        THEN
+	            IF "Data_Option_Code"."OP[48]_InletHeater"
+	            THEN
+	            
+	                "Data_MODBUS_PID"."Pre-Heater Time".Start := TRUE;
+	                
+	                IF "Data_MODBUS_PID"."Pre-Heater Time".Timer.Q
+	                THEN
+	                    "Data_MODBUS_PID"."Pre-Heater Time".Start := FALSE;
+	            
+	                    "Data_SEQ".Case_Panel_L := 180;
+	                END_IF;
+	            END_IF;
+	        ELSE
+	            "Data_SEQ".Case_Panel_L := 190;
+	        END_IF;
+	        
+	        
+	        
+	    180:  // 判斷是否進入LP Panel SIDE L 程序
+	        "Data_SEQ".SubCycle_LP_Panel_L.GO := TRUE;
+	        
+	        IF "Data_SEQ".SubCycle_LP_Panel_L.END
+	        THEN
+	            "Data_SEQ".Case_Panel_L := 190;
+	        END_IF;
+	        
+	        
+	    190: //Close V11 V4-1
+	        IF "Data_Option_Code"."OP[43]_Node"
+	        THEN
+	            "Data_ModBusData"."MB[1355]_Panel_L_Node" := 4;
+	        END_IF;
+	        IF "Data_Option_Code"."OP[13]_Valve11"
+	        THEN
+	            #wait_1s_On := TRUE;
+	            IF #"wait 1".Q
+	            THEN
+	                "Data_Valve_Out".V11_LP.Auto.Prem_1 := FALSE;
+	                
+	                IF "Data_Option_Code"."OP[42]_V4_1"
+	                THEN
+	                    "Data_Valve_Out".V4_1_L.Auto.Prem_1 := FALSE;
+	                END_IF;
+	                "Data_SEQ".Case_Panel_L := 200;
+	            END_IF;
+	        ELSE
+	            IF "Data_Option_Code"."OP[42]_V4_1"
+	            THEN
+	                "Data_Valve_Out".V4_1_L.Auto.Prem_1 := FALSE;
+	            END_IF;
+	            "Data_SEQ".Case_Panel_L := 200;
+	        END_IF;
+	        
+	    200: //Close V44 > Open V7 > Wait10S > PT5 LowVac Chk
+	        #wait_1s_On := FALSE;
+	        IF "Data_Option_Code"."OP[11]_Valve44"
+	        THEN
+	            "Data_Valve_Out".V44.Auto.Prem_1 := FALSE;
+	        END_IF;
+	        "Data_Valve_Out".V7_L.Auto.Prem_1 := TRUE;
+	        
+	        IF "Data_Option_Code"."OP[69]V24"
+	        THEN
+	            "Data_Valve_Out".V24.Auto.Prem_1 := TRUE;
+	        END_IF;
+	        
+	        #wait_10s_On := TRUE;
+	        IF #"wait 10".Q
+	        THEN
+	            IF "Data_Option_Code"."OP[34]_PT5"
+	            THEN
+	                "Data_Analog_Alarm".AI4_1_LOW_VACUUM_PT5_L_F.Enable_1 := TRUE;
+	                #wait_2s_On := TRUE;
+	                IF #"wait 2".Q
+	                THEN
+	                    "Data_Analog_Alarm".AI4_1_LOW_VACUUM_PT5_L_F.Enable_1 := FALSE;
+	                    "Data_SEQ".Case_Panel_L := 210;
+	                END_IF;
+	            ELSE
+	                "Data_SEQ".Case_Panel_L := 210;
+	            END_IF;
+	        END_IF;
+	        
+	        
+	    210: // Open V6 > Wait20S > PT2 LowVac Chk
+	        // Open V1 V2 V3(MV9 MV9DwnStr) > PT1 LowVac Chk
+	        #wait_2s_On := FALSE;
+	        #wait_10s_On := FALSE;
+	        
+	        "Data_Valve_Out".V6_L.Auto.Prem_1 := TRUE;
+	        #wait_20s_On := TRUE;
+	        IF #"wait 20".Q
+	        THEN
+	            "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".Enable_1 := TRUE;
+	            #wait_2s_On_1 := TRUE;
+	            IF #"wait 2-1".Q
+	            THEN
+	                "Data_Analog_Alarm"."AI2_3_LOW_VACUUM_PT2-L_S".Enable_1 := FALSE;
+	                "Data_Valve_Out".V2_L.Auto.Prem_1 := TRUE;
+	                
+	                IF "Data_Option_Code"."OP[10]_Valve1"
+	                THEN
+	                    "Data_Valve_Out".V1_L.Auto.Prem_1 := TRUE;
+	                END_IF;
+	                
+	                
+	                IF "Data_Option_Code"."OP[24]_Manual Valve 9" AND "Data_Option_Code"."OP[36]_Man Valve 9 Config" = FALSE
+	                THEN
+	                    "Data_Valve_Out".V3_L.Auto.Prem_1 := TRUE;
+	                END_IF;
+	                
+	                IF "Data_Option_Code"."OP[39]_PT1_Delay_Det"
+	                THEN
+	                    "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Enable_1 := TRUE;
+	                    "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Trigger := TRUE;
+	                    "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := TRUE;
+	                    IF "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".NL_AL
+	                    THEN
+	                        "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Enable_1 := FALSE;
+	                        "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Trigger := FALSE;
+	                        "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := FALSE;
+	                        "Data_SEQ".Case_Panel_L := 211;
+	                    END_IF;
+	                ELSE
+	                    "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := TRUE;
+	                    #wait_3s_On := TRUE;
+	                    IF #"wait 3".Q
+	                    THEN
+	                        "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := FALSE;
+	                        "Data_SEQ".Case_Panel_L := 211;
+	                    END_IF;
+	                END_IF;
+	            END_IF;
+	        END_IF;
+	        
+	    211: //Open V4-1 > PT11 LowVacChk  
+	        
+	        IF "Data_Option_Code"."OP[42]_V4_1"
+	        THEN
+	            "Data_Valve_Out".V4_L.Auto.Prem_1 := TRUE;
+	            
+	            "Data_Internal_Flag_and_Alarm"."Flag[54]_LOW_VAC_PT11_L".Enable_1 := TRUE;
+	            "Data_Analog_Alarm".AI13_2_LOW_VACUUM_PT11L_NL.Enable_1 := TRUE;
+	            
+	            IF "Data_Analog_Alarm".AI13_2_LOW_VACUUM_PT11L_NL.NL_AL
+	            THEN
+	                "Data_Internal_Flag_and_Alarm"."Flag[54]_LOW_VAC_PT11_L".Enable_1 := FALSE;
+	                "Data_Analog_Alarm".AI13_2_LOW_VACUUM_PT11L_NL.Enable_1 := FALSE;
+	                
+	                "Data_SEQ".Case_Panel_L := 220;
+	            END_IF;
+	            
+	        ELSE
+	            "Data_SEQ".Case_Panel_L := 220;
+	        END_IF;
+	        
+	        
+	        
+	    220: //Open V5 > Wait10S > Close V1 V2 V3(MV9 MV9DwnStr)
+	        //Close V5 V6 > Wait2S
+	        //Close V7 > PT1 LowVac Chk
+	        //
+	        #wait_2s_On_1 := FALSE;
+	        #wait_20s_On := FALSE;
+	        
+	        "Data_Valve_Out".V5_L.Auto.Prem_1 := TRUE;
+	        
+	        #wait_10s_On := TRUE;
+	        IF #"wait 10".Q
+	        THEN
+	            #wait_3s_On := FALSE;
+	            IF "Data_Option_Code"."OP[10]_Valve1"
+	            THEN
+	                "Data_Valve_Out".V1_L.Auto.Prem_1 := FALSE;
+	            END_IF;
+	            
+	            
+	            
+	            "Data_Valve_Out".V2_L.Auto.Prem_1 := FALSE;
+	            IF "Data_Option_Code"."OP[24]_Manual Valve 9" AND "Data_Option_Code"."OP[36]_Man Valve 9 Config" = FALSE
+	            THEN
+	                "Data_Valve_Out".V3_L.Auto.Prem_1 := FALSE;
+	            END_IF;
+	            "Data_Valve_Out".V5_L.Auto.Prem_1 := FALSE;
+	            "Data_Valve_Out".V6_L.Auto.Prem_1 := FALSE;
+	            IF "Data_Option_Code"."OP[42]_V4_1"
+	            THEN
+	                "Data_Valve_Out".V4_L.Auto.Prem_1 := FALSE;
+	            END_IF;
+	            
+	            #wait_2s_On := TRUE;
+	            IF #"wait 2".Q
+	            THEN
+	                IF "Data_Option_Code"."OP[69]V24"
+	                THEN
+	                    "Data_Valve_Out".V24.Auto.Prem_1 := false;
+	                    #wait_3s_On := TRUE;
+	                    IF #"wait 3".Q
+	                    THEN
+	                        "Data_Valve_Out".V7_L.Auto.Prem_1 := FALSE;
+	                        "Data_SEQ".Case_Panel_L := 221;
+	                    END_IF;
+	                ELSE
+	                    "Data_Valve_Out".V7_L.Auto.Prem_1 := FALSE;
+	                    "Data_SEQ".Case_Panel_L := 221;
+	                END_IF;
+	            END_IF;
+	        END_IF;
+	        
+	    221:
+	        #wait_3s_On := FALSE;
+	        IF "Data_Option_Code"."OP[39]_PT1_Delay_Det"
+	        THEN
+	            "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Enable_1 := TRUE;
+	            "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Trigger := TRUE;
+	            "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := TRUE;
+	            IF "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".NL_AL
+	            THEN
+	                "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Enable_1 := FALSE;
+	                "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L".Trigger := FALSE;
+	                "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := FALSE;
+	                
+	                "Data_SEQ".Case_Panel_L := 230;
+	            END_IF;
+	        ELSE
+	            "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := TRUE;
+	            #wait_5s_On := TRUE;
+	            IF #"wait 5".Q
+	            THEN
+	                "Data_Analog_Alarm"."AI1_3_LOW_VACUUM_PT1-L_NL".Enable_1 := FALSE;
+	                "Data_SEQ".Case_Panel_L := 230;
+	            END_IF;
+	        END_IF;
+	        
+	    230: //"PROMPT #2,53,0_CLOSE_MV-9 LEFT"
+	        
+	        
+	        #wait_10s_On := FALSE;
+	        IF "Data_Option_Code"."OP[24]_Manual Valve 9" AND "Data_Option_Code"."OP[36]_Man Valve 9 Config"
+	        THEN
+	            "Data_Prompt"."PROMPT #2,53,0_CLOSE_MV-9 LEFT".Trigger := TRUE;
+	            
+	            IF "Data_Option_Code"."OP[38]_MV9 Prompt in Proc"
+	            THEN
+	                "Data_Internal_Flag_and_Alarm"."Variable[160]_MV9_LEFT" := TRUE;
+	            END_IF;
+	            
+	            "FC_Prompt_L_Case"(Time_Done := #"wait 180min".Q,
+	                               Line := 1,
+	                               Case_Fail := 0,
+	                               Case_Pass := 240,
+	                               Time_ET := #"wait 180min".ET,
+	                               Time_Start := #wait_180m_On,
+	                               Case_Seq := "Data_SEQ".Case_Panel_L,
+	                               Info_Num := 2,
+	                               Prompt := "Data_Prompt"."PROMPT #2,53,0_CLOSE_MV-9 LEFT");
+	        ELSE
+	            "Data_SEQ".Case_Panel_L := 240;
+	        END_IF;
+	        
+	        
+	    240: //"PROMPT #59,60,62_BACK_OUT_&_FULLY_CLOSE_LEFT_PROCESS_REGULATOR"
+	        #wait_2s_On := FALSE;
+	        #wait_5s_On := FALSE;
+	        
+	        #wait_1s_On := TRUE;
+	        IF #"wait 1".Q
+	        THEN
+	            IF "Data_Option_Code"."OP[25]_Process Regulator" AND "Data_Option_Code"."OP[47]_Active Control" = FALSE
+	            THEN
+	                "Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED".Enable_1 := TRUE;
+	                "Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED".Trigger := TRUE;
+	                
+	                IF "Data_Option_Code"."OP[74]C2H2" = FALSE
+	                THEN
+	                    "Data_Prompt"."PROMPT #59,60,62_BACK_OUT_&_FULLY_CLOSE_LEFT_PROCESS_REGULATOR".Trigger := TRUE;
+	                    "FC_Prompt_L_Case"(Time_Done := #"wait 15min".Q,
+	                                       Line := 1,
+	                                       Case_Fail := 0,
+	                                       Case_Pass := 250,
+	                                       Time_ET := #"wait 15min".ET,
+	                                       Time_Start := #wait_15m_On,
+	                                       Case_Seq := "Data_SEQ".Case_Panel_L,
+	                                       Info_Num := 18,
+	                                       Prompt := "Data_Prompt"."PROMPT #59,60,62_BACK_OUT_&_FULLY_CLOSE_LEFT_PROCESS_REGULATOR");
+	                    
+	                ELSE
+	                    "Data_Prompt"."PROMPT #BACK_OUT_&_FULLY_CLOSE_LEFT_PROCESS_REGULATOR_PCV1".Trigger := TRUE;
+	                    "FC_Prompt_L_Case"(Time_Done := #"wait 15min".Q,
+	                                       Line := 1,
+	                                       Case_Fail := 0,
+	                                       Case_Pass := 241,
+	                                       Time_ET := #"wait 15min".ET,
+	                                       Time_Start := #wait_15m_On,
+	                                       Case_Seq := "Data_SEQ".Case_Panel_L,
+	                                       Info_Num := 45,
+	                                       Prompt := "Data_Prompt"."PROMPT #BACK_OUT_&_FULLY_CLOSE_LEFT_PROCESS_REGULATOR_PCV1");
+	                END_IF;
+	                
+	            ELSE
+	                "Data_SEQ".Case_Panel_L := 250;
+	            END_IF;
+	        END_IF;
+	        
+	    241:
+	        
+	        #wait_2s_On := TRUE;
+	        IF #"wait 2".Q
+	        THEN
+	            
+	            IF "Data_Option_Code"."OP[59]PT10"
+	            THEN
+	                "Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED".Enable_1 := TRUE;
+	                "Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED".Trigger := TRUE;
+	                
+	                "Data_Prompt"."PROMPT #BACK_OUT_&_FULLY_CLOSE_LEFT_PROCESS_REGULATOR_PCV10".Trigger := TRUE;
+	                "FC_Prompt_L_Case"(Time_Done := #"wait 15min_1".Q,
+	                                   Line := 1,
+	                                   Case_Fail := 0,
+	                                   Case_Pass := 250,
+	                                   Time_ET := #"wait 15min_1".ET,
+	                                   Time_Start := #wait_15m_On_1,
+	                                   Case_Seq := "Data_SEQ".Case_Panel_L,
+	                                   Info_Num := 46,
+	                                   Prompt := "Data_Prompt"."PROMPT #BACK_OUT_&_FULLY_CLOSE_LEFT_PROCESS_REGULATOR_PCV10");
+	            ELSE
+	                "Data_SEQ".Case_Panel_L := 250;
+	            END_IF;
+	        END_IF;
+	        
+	    250:
+	        //Purge Heater OFF SEQ
+	        //
+	        
+	        "Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED".Trigger := FALSE;
+	        IF "Data_Option_Code"."OP[48]_InletHeater"
+	        THEN
+	            "Data_MODBUS_PID"."Pre-Heater Time".Start := FALSE;
+	     
+	        END_IF;
+	        "Data_SEQ".Step_PanelPurge_L[26] := TRUE;
+	        
+	        "Data_ModBusData"."MB[1355]_Panel_L_Node" := 0;
+	        "Data_SEQ".Case_Panel_L := 260;
+	        
+	        
+	    260: //Complete
+	        "Data_SEQ".Case_Panel_L := 0;
+	        
+	END_CASE;
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+END_FUNCTION_BLOCK
+

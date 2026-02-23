@@ -1,0 +1,1053 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V18" />
+  <SW.Blocks.GlobalDB ID="0">
+    <AttributeList>
+      <AutoNumber>true</AutoNumber>
+      <DBAccessibleFromOPCUA>false</DBAccessibleFromOPCUA>
+      <HeaderAuthor />
+      <HeaderFamily />
+      <HeaderName />
+      <HeaderVersion>0.1</HeaderVersion>
+      <Interface><Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+  <Section Name="Static">
+    <Member Name="Emergency_Stop" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="VENT_UNAVAILABLE" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Remote_Shutdown" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Remote_Shutdown_R" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Z_Purge" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Low_Pneumatics" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Excess_Flow_L" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Excess_Flow_R" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Low_Exhaust_L" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Uvir_Fault_L" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="High_Temperature_L" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Flame_Detect_L" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="ARS_Clock_IN" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Life_Safety_L" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Uvir_Fault_R" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="High_Temperature_R" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Low_Exhaust_R" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Flame_Detect_R" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Hardwire_Shutdown" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Life_Safety_R" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="POWER_SUPPLY_1" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="SMOKE_Detect_L" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="SMOKE_Detect_R" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Supervisory_Open_L" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Supervisory_Open_R" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Door_Open_L" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="Door_Open_R" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="REMOTE_V29" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="REMOTE_V29_1" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="REMOTE_V29_2" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+    <Member Name="REMOTE_V29_3" Datatype="&quot;Digital Alarm Data type&quot;" Remanence="NonRetain" Accessibility="Public">
+      <AttributeList>
+        <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+        <BooleanAttribute Name="SetPoint" SystemDefined="true">true</BooleanAttribute>
+      </AttributeList>
+      <Sections>
+        <Section Name="None">
+          <Member Name="Alarm Condition" Datatype="Int" />
+          <Member Name="Alarm Type" Datatype="Int" />
+          <Member Name="Delay Time" Datatype="Int" />
+          <Member Name="Enable_1" Datatype="Bool" />
+          <Member Name="Enable_2" Datatype="Bool" />
+          <Member Name="Enable_3" Datatype="Bool" />
+          <Member Name="Enable_4" Datatype="Bool" />
+          <Member Name="SD_AL" Datatype="Bool" />
+          <Member Name="FT_AL" Datatype="Bool" />
+          <Member Name="NL_AL" Datatype="Bool" />
+          <Member Name="Timer" Datatype="IEC_TIMER" Version="1.0">
+            <Sections>
+              <Section Name="None">
+                <Member Name="PT" Datatype="Time" />
+                <Member Name="ET" Datatype="Time" />
+                <Member Name="IN" Datatype="Bool" />
+                <Member Name="Q" Datatype="Bool" />
+              </Section>
+            </Sections>
+          </Member>
+        </Section>
+      </Sections>
+    </Member>
+  </Section>
+</Sections></Interface>
+      <IsOnlyStoredInLoadMemory>false</IsOnlyStoredInLoadMemory>
+      <IsRetainMemResEnabled>false</IsRetainMemResEnabled>
+      <IsWriteProtectedInAS>false</IsWriteProtectedInAS>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <MemoryReserve>0</MemoryReserve>
+      <Name>Data_Digital_Alarm</Name>
+      <Namespace />
+      <Number>1</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="4" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="5" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+          <MultilingualTextItem ID="6" CompositionName="Items">
+            <AttributeList>
+              <Culture>zh-CN</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.GlobalDB>
+</Document>

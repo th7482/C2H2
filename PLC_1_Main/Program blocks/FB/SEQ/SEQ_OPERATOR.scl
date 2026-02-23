@@ -1,0 +1,910 @@
+﻿FUNCTION_BLOCK "SEQ_OPERATOR"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR 
+      "wait 2" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      wait_2s_On { S7_SetPoint := 'True'} : Bool;
+      Wait_Crossover_L {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      Wait_Crossover_R {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+   END_VAR
+
+
+BEGIN
+	REGION L OP
+	    //////////***** L sequence operation*****//////////
+	    ////"Data_MODE".LEFT.MODE
+	    //0=Idle, 1=ProcessGas, 2=Pruge, 3=Manual
+	    ///////////////////////////////////////////////////////////////////////////
+	    ////"Data_MODE".LEFT.MODE.STATUS  AND "Data_MODE".LEFT.MODE.STATUS_DISPLAY
+	    //0=PowerUp, 
+	    // 1=Proc Gas, 2=Proc Gas Stopped, 3=Proc Gas Failed,
+	    // 4=Pre Purge, 5=Pre Purge Stopped, 6=Pre Purge Failed, 7=Pre Purge Completed,
+	    // 8=Change Cyl, 9=Change Cyl Stopped, 10=Change Cyl Failed, 11=Change Cyl Completed,
+	    // 12=Post Purge, 13=Post Purge Stopped, 14=Post Purge Failed, 15=Post Purge Completed,
+	    // 16=Rough Line, 17=Rough Line Stopped, 18=Rough Line Failed, 19=Rough Line Completed,
+	    // 20=Panel Purge, 21=Panel Purge Stopped, 22=Panel Purge Failed, 23=Panel Purge Completed,
+	    // 24=Manual, 25=AC Standby
+	    ///////////////////////////////////////////////////////////////////////////
+	    
+	    
+	    #"wait 2".TON(IN := #wait_2s_On,
+	    PT := T#2S);
+	    
+	    "RisingEdgeDetection"(signal := "Data_ModBusData"."MB[769].10_POWERUP_MODE_START",
+	                          RisingDetection := "Data_SEQ".Powerup_Mode_Ons1.temp,
+	                          thirdVariable := "Data_SEQ".Powerup_Mode_Ons1.Q);
+	    
+	    
+	    REGION Power UP MODE
+	        // Statement section REGION
+	        IF "Data_ModBusData"."MB[769].10_POWERUP_MODE_START"
+	        THEN
+	            "Data_MODE".LEFT.MODE.STATUS := 0;
+	            "Data_MODE".RIGHT.MODE.STATUS := 0;
+	            "Data_MODE".LEFT.MODE.TEMP := 0;
+	            "Data_MODE".RIGHT.MODE.TEMP := 0;
+	            #wait_2s_On := TRUE;
+	            
+	        END_IF;
+	        
+	      
+	        IF #"wait 2".Q
+	        THEN
+	            "Data_ModBusData"."MB[769].10_POWERUP_MODE_START" := FALSE;
+	            #wait_2s_On := FALSE;
+	        END_IF;
+	    END_REGION
+	    
+	  
+	    
+	    
+	    
+	    IF "Data_MODE".LEFT.MODE.STATUS = 1   //Proc Gas running
+	        OR "Data_MODE".LEFT.MODE.STATUS = 25   //AC Standby
+	    THEN
+	        "Data_MODE".LEFT.MODE.SET := 1; //MODE:Proc Gas 
+	    ELSIF
+	        "Data_MODE".LEFT.MODE.STATUS = 4 //Pre Purge
+	        OR "Data_MODE".LEFT.MODE.STATUS = 8 //Change Cyl
+	        OR "Data_MODE".LEFT.MODE.STATUS = 12 //Post Purge
+	        OR "Data_MODE".LEFT.MODE.STATUS = 16 //Rough Line
+	        OR "Data_MODE".LEFT.MODE.STATUS = 20 //Panel Purge
+	    THEN
+	        "Data_MODE".LEFT.MODE.SET := 2; //MODE:Purge 
+	        
+	    ELSIF "Data_MODE".LEFT.MODE.STATUS = 24 //Manual
+	    THEN
+	        "Data_MODE".LEFT.MODE.SET := 3; //MODE:Manual
+	    ELSE
+	        "Data_MODE".LEFT.MODE.SET := 0; //MODE:IDEL
+	    END_IF;
+	    
+	    
+	    
+	    REGION IDEL L
+	        // Statement section REGION
+	        IF (("Data_MODE".LEFT.MODE.STATUS <> 1   //Proc Gas running
+	            AND "Data_MODE".LEFT.MODE.STATUS <> 4
+	            AND "Data_MODE".LEFT.MODE.STATUS <> 8
+	            AND "Data_MODE".LEFT.MODE.STATUS <> 12
+	            AND "Data_MODE".LEFT.MODE.STATUS <> 16
+	            AND "Data_MODE".LEFT.MODE.STATUS <> 20
+	            AND "Data_MODE".LEFT.MODE.STATUS <> 25
+	            )
+	            OR "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1")
+	             AND "IEC_Timer_PW ON_Alarm delay".Q
+	        THEN
+	            "Data_SEQ".Step_IDLE_L[0] := TRUE;
+	        ELSE
+	            "Data_SEQ".Step_IDLE_L[0] := FALSE;
+	        END_IF;
+	    END_REGION
+	    
+	    // AND 
+	    
+	    REGION Pre_purge_L
+	        
+	        
+	        "RisingEdgeDetection"(signal := "Data_SEQ".Step_PrePurge_L[20],
+	                              RisingDetection := "Data_SEQ".Pre_purge_L_Ons2.temp,
+	                              thirdVariable := "Data_SEQ".Pre_purge_L_Ons2.Q);
+	        "RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[766].1_PrePurge_Start_L",
+	                              RisingDetection := "Data_SEQ".Pre_purge_L_Ons3.temp,
+	                              thirdVariable := "Data_SEQ".Pre_purge_L_Ons3.Q);
+	        
+	        
+	        
+	        IF "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1" = FALSE
+	        THEN
+	            IF "Data_ModBusData"."MB[766].1_PrePurge_Start_L"
+	            THEN
+	                
+	                "Data_SEQ".Step_PrePurge_L[0] := TRUE;  //啟動pre_purge
+	                
+	                "Data_MODE".LEFT.MODE.STATUS := 4; //Pre Purge
+	                "Data_MODE".LEFT.MODE.TEMP := 4;
+	                IF "Data_SEQ".Pre_purge_L_Ons2.temp
+	                THEN
+	                    "Data_MODE".LEFT.MODE.STATUS := 7; //Pre Purge Complete
+	                    "Data_MODE".LEFT.MODE.TEMP := 7;
+	                    "Data_ModBusData"."MB[766].1_PrePurge_Start_L" := FALSE;
+	                END_IF;
+	            END_IF;
+	            IF "Data_SEQ".Pre_purge_L_Ons3.temp
+	            THEN
+	                IF "Data_MODE".LEFT.MODE.STATUS <> 7
+	                THEN
+	                    "Data_SEQ".Step_PrePurge_L[21] := TRUE;  //停止pre_purge
+	                    "Data_MODE".LEFT.MODE.STATUS := 5; //Pre Purge stop
+	                    "Data_MODE".LEFT.MODE.TEMP := 5;
+	                END_IF;
+	            END_IF;
+	        ELSE
+	            IF "Data_ModBusData"."MB[766].1_PrePurge_Start_L"
+	            THEN
+	                "Data_SEQ".Step_PrePurge_L[21] := TRUE;
+	                "Data_MODE".LEFT.MODE.STATUS := 6; //Pre Purge failed
+	                "Data_MODE".LEFT.MODE.TEMP := 6;
+	                "Data_ModBusData"."MB[766].1_PrePurge_Start_L" := FALSE;
+	            END_IF;
+	        END_IF;
+	        
+	        //停止讓程序變清除
+	        IF "Data_ModBusData"."MB[766].1_PrePurge_Start_L" = FALSE
+	        THEN
+	            "Data_SEQ".Case_Prepurge_L := 0;
+	        END_IF;
+	        
+	    END_REGION
+	    
+	    
+	    REGION Proc_Gas_L
+	        
+	        "RisingEdgeDetection"(signal := (NOT "Data_ModBusData"."MB[766].0_Proc_Start_L") ,
+	                              RisingDetection := "Data_SEQ".Proc_Gas_L_Ons2.temp,
+	                              thirdVariable := "Data_SEQ".Proc_Gas_L_Ons2.Q);
+	        
+	        REGION PT2 HH ALM & EFS SD 不做切邊功能
+	            "RisingEdgeDetection"(signal := ("Data_Analog_Alarm"."AI6_7_V_HIGH_PROCESS_DEL_PT2-R_S".SD_AL OR "Data_Digital_Alarm".Excess_Flow_R.SD_AL),
+	                                  RisingDetection := "Data_SEQ".Proc_Gas_L_Ons5.temp,
+	                                  thirdVariable := "Data_SEQ".Proc_Gas_L_Ons5.Q);
+	            
+	            "RisingEdgeDetection"(signal := ("Data_SEQ".Step_Proc_Gas_R[1] OR "Data_SEQ".Step_Proc_Gas_R[38]),
+	                                  RisingDetection := "Data_SEQ".Proc_Gas_L_Ons6.temp,
+	                                  thirdVariable := "Data_SEQ".Proc_Gas_L_Ons6.Q);
+	            
+	            
+	            IF "Data_SEQ".Proc_Gas_L_Ons5.temp
+	            THEN
+	                "Data_SEQ".SD_NotCrossover_L_Bit := true;
+	                
+	            END_IF;
+	            
+	            ////add restart Proc R ("Data_SEQ".Proc_Gas_R_Ons1.temp) to Reset "SD_NotCrossover_L_Bit"
+	            IF "Data_SEQ".Proc_Gas_L_Ons2.temp OR "Data_SEQ".Proc_Gas_R_Ons1.temp OR "AUTOCROSSOVER_R" OR "Data_SEQ".Proc_Gas_L_Ons6.temp
+	            THEN
+	                "Data_SEQ".SD_NotCrossover_L_Bit := false;
+	            END_IF;
+	        END_REGION
+	
+	       
+	       
+	        IF "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1" = FALSE AND "Data_SEQ".Crossover_Logic_L = FALSE
+	        THEN
+	            IF "Data_Option_Code"."OP[5]_AXO System"
+	            THEN
+	                IF "Data_ModBusData"."MB[766].0_Proc_Start_L" AND "Data_MODE".RIGHT.MODE.STATUS <> 1
+	                THEN
+	                    "Data_SEQ".Step_Proc_Gas_L[0] := TRUE;  //啟動Proc_Gas
+	                    "Data_MODE".LEFT.MODE.STATUS := 1; //Proc_Gas
+	                    "Data_MODE".LEFT.MODE.TEMP := 1;
+	                END_IF;
+	                IF "Data_ModBusData"."MB[766].0_Proc_Start_L" AND ("Data_MODE".RIGHT.MODE.STATUS = 1 OR  "Data_SEQ".SD_NotCrossover_L_Bit)
+	                THEN
+	                    "Data_SEQ".Step_Proc_Gas_L[0] := TRUE;  //啟動Proc_Gas
+	                    "Data_MODE".LEFT.MODE.STATUS := 25; //AC STANDBY
+	                    "Data_MODE".LEFT.MODE.TEMP := 25;
+	                    
+	                END_IF;
+	            ELSE
+	                IF "Data_ModBusData"."MB[766].0_Proc_Start_L" 
+	                THEN
+	                    "Data_SEQ".Step_Proc_Gas_L[0] := TRUE;  //啟動Proc_Gas
+	                    "Data_MODE".LEFT.MODE.STATUS := 1; //Proc_Gas
+	                    "Data_MODE".LEFT.MODE.TEMP := 1;
+	                END_IF;
+	                
+	                
+	            END_IF;
+	            
+	            
+	            
+	            IF "Data_SEQ".Proc_Gas_L_Ons2.temp
+	            THEN
+	                "Data_MODE".LEFT.MODE.STATUS := 2; //Proc_Gas Stopped
+	                "Data_MODE".LEFT.MODE.TEMP := 2;
+	                "Data_ModBusData"."MB[766].0_Proc_Start_L" := FALSE;
+	            END_IF;
+	        ELSE
+	            IF "Data_ModBusData"."MB[766].0_Proc_Start_L"
+	            THEN
+	                "Data_MODE".LEFT.MODE.STATUS := 3; //Proc_Gas failed
+	                "Data_MODE".LEFT.MODE.TEMP := 3;
+	                
+	               
+	                "Data_ModBusData"."MB[766].0_Proc_Start_L" := FALSE;
+	                
+	            END_IF;
+	        END_IF;
+	        
+	        
+	        //停止讓程序變清除
+	        IF "Data_ModBusData"."MB[766].0_Proc_Start_L" =false
+	        THEN
+	            "Data_SEQ".Case_Proc_L := 0;
+	        END_IF;
+	        
+	        
+	   
+	    END_REGION
+	    
+	    
+	    
+	    
+	    
+	    
+	    
+	    
+	    REGION Change CYL L
+	        // Statement section REGION
+	        "RisingEdgeDetection"(signal := "Data_SEQ".Step_Change_Cyl_L[35],
+	                              RisingDetection := "Data_SEQ".Change_CYL_L_Ons2.temp,
+	                              thirdVariable := "Data_SEQ".Change_CYL_L_Ons2.Q);
+	        "RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[766].2_Change_Cyl_Start_L",
+	                              RisingDetection := "Data_SEQ".Change_CYL_L_Ons3.temp,
+	                              thirdVariable := "Data_SEQ".Change_CYL_L_Ons3.Q);
+	        
+	        IF "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1" = FALSE
+	        THEN
+	            IF "Data_ModBusData"."MB[766].2_Change_Cyl_Start_L"
+	            THEN
+	                "Data_SEQ".Step_Change_Cyl_L[0] := TRUE;  //啟動Change_Cyl
+	                "Data_MODE".LEFT.MODE.STATUS := 8; //Change_Cyl
+	                "Data_MODE".LEFT.MODE.TEMP := 8;
+	                IF "Data_SEQ".Change_CYL_L_Ons2.temp
+	                THEN
+	                    "Data_MODE".LEFT.MODE.STATUS := 11; //Change_Cyl Complete
+	                    "Data_MODE".LEFT.MODE.TEMP := 11;
+	                    "Data_ModBusData"."MB[766].2_Change_Cyl_Start_L" := FALSE;
+	                END_IF;
+	            END_IF;
+	            IF "Data_SEQ".Change_CYL_L_Ons3.temp
+	            THEN
+	                IF "Data_MODE".LEFT.MODE.STATUS <> 11
+	                THEN
+	                    "Data_MODE".LEFT.MODE.STATUS := 9; //Change_Cyl Stopped
+	                    "Data_MODE".LEFT.MODE.TEMP := 9;
+	                    "Data_ModBusData"."MB[766].2_Change_Cyl_Start_L" := FALSE;
+	                END_IF;
+	            END_IF;
+	        ELSE
+	            IF "Data_ModBusData"."MB[766].2_Change_Cyl_Start_L"
+	            THEN
+	                "Data_MODE".LEFT.MODE.STATUS := 10; //Change_Cyl failed
+	                "Data_MODE".LEFT.MODE.TEMP := 10;
+	                "Data_ModBusData"."MB[766].2_Change_Cyl_Start_L" := FALSE;
+	            END_IF;
+	        END_IF;
+	        
+	        REGION CYL Change Counter
+	            // Statement section REGION
+	            // 
+	            "Data_Barcode".CYL_Counter_Rest.L1.Counter.CTU(CU := "Data_SEQ".Step_Change_Cyl_L[35],
+	                                                           R := "Data_ModBusData"."MB[777].6_CYL_Counter_Reset_L",
+	                                                           PV := 30000,
+	                                                           CV =>"Data_ModBusData"."MB[1266]_CYL_Counter_L"  );
+	            
+	            "Data_Barcode".CYL_Counter_Rest.R1.Counter.CTU(CU := "Data_SEQ".Step_Change_Cyl_R[35],
+	                                                           R := "Data_ModBusData"."MB[777].7_CYL_Counter_Reset_R",
+	                                                           PV := 30000,
+	                                                           CV => "Data_ModBusData"."MB[1267]_CYL_Counter_R");
+	            
+	        END_REGION
+	        
+	        IF "Data_ModBusData"."MB[766].2_Change_Cyl_Start_L" = false
+	        THEN
+	            "Data_SEQ".Case_ChangeCYL_L := 0;
+	        END_IF;
+	    
+	        
+	        
+	        
+	    END_REGION
+	    REGION Post purge L
+	        // Statement section REGION
+	        "RisingEdgeDetection"(signal := "Data_SEQ".Step_Post_Purge_L[17],
+	                              RisingDetection := "Data_SEQ".Post_purge_L_Ons2.temp,
+	                              thirdVariable := "Data_SEQ".Post_purge_L_Ons2.Q);
+	        "RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[766].3_POST_PURGE_Start_L",
+	                              RisingDetection := "Data_SEQ".Post_purge_L_Ons3.temp,
+	                              thirdVariable := "Data_SEQ".Post_purge_L_Ons3.Q);
+	        
+	        IF "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1" = FALSE
+	        THEN
+	            IF "Data_ModBusData"."MB[766].3_POST_PURGE_Start_L"
+	            THEN
+	                "Data_SEQ".Step_Post_Purge_L[0] := TRUE;  //啟動POST_PURGE
+	                "Data_MODE".LEFT.MODE.STATUS := 12; //POST_PURGE
+	                "Data_MODE".LEFT.MODE.TEMP := 12;
+	                IF "Data_SEQ".Post_purge_L_Ons2.temp
+	                THEN
+	                    "Data_MODE".LEFT.MODE.STATUS := 15; //POST_PURGE Complete
+	                    "Data_MODE".LEFT.MODE.TEMP := 15;
+	                    "Data_ModBusData"."MB[766].3_POST_PURGE_Start_L" := FALSE;
+	                END_IF;
+	            END_IF;
+	            IF "Data_SEQ".Post_purge_L_Ons3.temp
+	            THEN
+	                IF "Data_MODE".LEFT.MODE.STATUS <> 15
+	                THEN
+	                    "Data_MODE".LEFT.MODE.STATUS := 13; //POST_PURGE Stopped
+	                    "Data_MODE".LEFT.MODE.TEMP := 13;
+	                    "Data_ModBusData"."MB[766].3_POST_PURGE_Start_L" := FALSE;
+	                END_IF;
+	            END_IF;
+	        ELSE
+	            IF "Data_ModBusData"."MB[766].3_POST_PURGE_Start_L"
+	            THEN
+	                "Data_MODE".LEFT.MODE.STATUS := 14; //POST_PURGE failed
+	                "Data_MODE".LEFT.MODE.TEMP := 14;
+	                "Data_ModBusData"."MB[766].3_POST_PURGE_Start_L" := FALSE;
+	            END_IF;
+	        END_IF;
+	        
+	        IF "Data_ModBusData"."MB[766].3_POST_PURGE_Start_L" = FALSE
+	        THEN
+	            "Data_SEQ".Case_Post_L := 0;
+	        END_IF;
+	        
+	        
+	        
+	    END_REGION
+	    REGION Rough Line L
+	        // Statement section REGION
+	        // Statement section REGION
+	        "RisingEdgeDetection"(signal := "Data_SEQ".Step_Rough_Line_L[27],
+	                              RisingDetection := "Data_SEQ".Rough_Line_L_Ons2.temp,
+	                              thirdVariable := "Data_SEQ".Rough_Line_L_Ons2.Q);
+	        "RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[766].4_ROUGH_LINE_Start_L",
+	                              RisingDetection := "Data_SEQ".Rough_Line_L_Ons3.temp,
+	                              thirdVariable := "Data_SEQ".Rough_Line_L_Ons3.Q);
+	        
+	        IF "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1" = FALSE
+	        THEN
+	            IF "Data_ModBusData"."MB[766].4_ROUGH_LINE_Start_L"
+	            THEN
+	                "Data_SEQ".Step_Rough_Line_L[0] := TRUE;  //啟動ROUGH_LINE
+	                "Data_MODE".LEFT.MODE.STATUS := 16; //ROUGH_LINE L
+	                "Data_MODE".LEFT.MODE.TEMP := 16;
+	                IF "Data_SEQ".Rough_Line_L_Ons2.temp
+	                THEN
+	                    "Data_MODE".LEFT.MODE.STATUS := 19; //ROUGH_LINE L Complete
+	                    "Data_MODE".LEFT.MODE.TEMP := 19;
+	                    "Data_ModBusData"."MB[766].4_ROUGH_LINE_Start_L" := FALSE;
+	                END_IF;
+	            END_IF;
+	            IF "Data_SEQ".Rough_Line_L_Ons3.temp
+	            THEN
+	                IF "Data_MODE".LEFT.MODE.STATUS <> 19
+	                THEN
+	                    "Data_MODE".LEFT.MODE.STATUS := 17; //ROUGH_LINE L Stopped
+	                    "Data_MODE".LEFT.MODE.TEMP := 17;
+	                    "Data_ModBusData"."MB[766].4_ROUGH_LINE_Start_L" := FALSE;
+	                END_IF;
+	            END_IF;
+	        ELSE
+	            IF "Data_ModBusData"."MB[766].4_ROUGH_LINE_Start_L"
+	            THEN
+	                "Data_MODE".LEFT.MODE.STATUS := 18; //ROUGH_LINE L failed
+	                "Data_MODE".LEFT.MODE.TEMP := 18;
+	                "Data_ModBusData"."MB[766].4_ROUGH_LINE_Start_L" := FALSE;
+	            END_IF;
+	        END_IF;
+	        
+	        IF "Data_ModBusData"."MB[766].4_ROUGH_LINE_Start_L" = FALSE
+	        THEN
+	            "Data_SEQ".Case_RoughLine_L := 0;
+	        END_IF;
+	        
+	        
+	    END_REGION
+	    REGION Panel Purge L
+	        // Statement section REGION
+	        // Statement section REGION
+	        "RisingEdgeDetection"(signal := "Data_SEQ".Step_PanelPurge_L[26],
+	                              RisingDetection := "Data_SEQ".PanelPurge_L_Ons2.temp,
+	                              thirdVariable := "Data_SEQ".PanelPurge_L_Ons2.Q);
+	        "RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[766].5_PANEL_PURGE_Start_L",
+	                              RisingDetection := "Data_SEQ".PanelPurge_L_Ons3.temp,
+	                              thirdVariable := "Data_SEQ".PanelPurge_L_Ons3.Q);
+	        
+	        IF "Data_ModBusData"."MB[760].8_Total_Shutdown_Alarm_#1" = FALSE
+	        THEN
+	            IF "Data_ModBusData"."MB[766].5_PANEL_PURGE_Start_L"
+	            THEN
+	                "Data_SEQ".Step_PanelPurge_L[0] := TRUE;  //啟動ROUGH_LINE
+	                "Data_MODE".LEFT.MODE.STATUS := 20; //PANEL_PURGE L
+	                "Data_MODE".LEFT.MODE.TEMP := 20;
+	                IF "Data_SEQ".PanelPurge_L_Ons2.temp
+	                THEN
+	                    "Data_MODE".LEFT.MODE.STATUS := 23; //PANEL_PURGE L Complete
+	                    "Data_MODE".LEFT.MODE.TEMP := 23;
+	                    "Data_ModBusData"."MB[766].5_PANEL_PURGE_Start_L" := FALSE;
+	                END_IF;
+	            END_IF;
+	            IF "Data_SEQ".PanelPurge_L_Ons3.temp
+	            THEN
+	                IF "Data_MODE".LEFT.MODE.STATUS <> 23
+	                THEN
+	                    "Data_MODE".LEFT.MODE.STATUS := 21; //PANEL_PURGE L Stopped
+	                    "Data_MODE".LEFT.MODE.TEMP := 21;
+	                    "Data_ModBusData"."MB[766].5_PANEL_PURGE_Start_L" := FALSE;
+	                END_IF;
+	            END_IF;
+	        ELSE
+	            IF "Data_ModBusData"."MB[766].5_PANEL_PURGE_Start_L"
+	            THEN
+	                "Data_MODE".LEFT.MODE.STATUS := 22; //PANEL_PURGE L failed
+	                "Data_MODE".LEFT.MODE.TEMP := 22;
+	                "Data_ModBusData"."MB[766].5_PANEL_PURGE_Start_L" := FALSE;
+	            END_IF;
+	        END_IF;
+	        
+	        IF "Data_ModBusData"."MB[766].5_PANEL_PURGE_Start_L" = FALSE
+	        THEN
+	            "Data_SEQ".Case_Panel_L := 0;
+	        END_IF;
+	        
+	    END_REGION
+	    
+	    
+	END_REGION
+	
+	
+	
+	
+	REGION R OP
+	        // Statement section REGION
+	        //////////***** L sequence operation*****//////////
+	        ////"Data_MODE".RIGHT.MODE
+	        //0=Idle, 1=ProcessGas, 2=Pruge, 3=Manual
+	        ///////////////////////////////////////////////////////////////////////////
+	        ////"Data_MODE".RIGHT.MODE.STATUS  AND "Data_MODE".RIGHT.MODE.STATUS_DISPLAY
+	        //0=PowerUp, 
+	        // 1=Proc Gas, 2=Proc Gas Stopped, 3=Proc Gas Failed,
+	        // 4=Pre Purge, 5=Pre Purge Stopped, 6=Pre Purge Failed, 7=Pre Purge Completed,
+	        // 8=Change Cyl, 9=Change Cyl Stopped, 10=Change Cyl Failed, 11=Change Cyl Completed,
+	        // 12=Post Purge, 13=Post Purge Stopped, 14=Post Purge Failed, 15=Post Purge Completed,
+	        // 16=Rough Line, 17=Rough Line Stopped, 18=Rough Line Failed, 19=Rough Line Completed,
+	        // 20=Panel Purge, 21=Panel Purge Stopped, 22=Panel Purge Failed, 23=Panel Purge Completed,
+	        // 24=Manual, 25=AC Standby
+	        ///////////////////////////////////////////////////////////////////////////
+	        
+	        
+	 
+	        
+	        
+	        
+	    IF "Data_MODE".RIGHT.MODE.STATUS = 1 //Proc Gas running
+	        OR "Data_MODE".RIGHT.MODE.STATUS = 25   //AC Standby
+	        THEN
+	            "Data_MODE".RIGHT.MODE.SET := 1; //MODE:Proc Gas 
+	        ELSIF
+	            "Data_MODE".RIGHT.MODE.STATUS = 4 //Pre Purge
+	            OR "Data_MODE".RIGHT.MODE.STATUS = 8 //Change Cyl
+	            OR "Data_MODE".RIGHT.MODE.STATUS = 12 //Post Purge
+	            OR "Data_MODE".RIGHT.MODE.STATUS = 16 //Rough Line
+	            OR "Data_MODE".RIGHT.MODE.STATUS = 20 //Panel Purge
+	        THEN
+	            "Data_MODE".RIGHT.MODE.SET := 2; //MODE:Purge 
+	            
+	        ELSIF "Data_MODE".RIGHT.MODE.STATUS = 24 //Manual
+	        THEN
+	            "Data_MODE".RIGHT.MODE.SET := 3; //MODE:Manual
+	        ELSE
+	            "Data_MODE".RIGHT.MODE.SET := 0; //MODE:IDEL
+	        END_IF;
+	        
+	        
+	        
+	        REGION IDEL R
+	            // Statement section REGION
+	            IF (("Data_MODE".RIGHT.MODE.STATUS <> 1   //Proc Gas running
+	                AND "Data_MODE".RIGHT.MODE.STATUS <> 4
+	                AND "Data_MODE".RIGHT.MODE.STATUS <> 8
+	                AND "Data_MODE".RIGHT.MODE.STATUS <> 12
+	                AND "Data_MODE".RIGHT.MODE.STATUS <> 16
+	                AND "Data_MODE".RIGHT.MODE.STATUS <> 20
+	                AND "Data_MODE".RIGHT.MODE.STATUS <> 25
+	              )
+	                OR "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3")
+	                AND "IEC_Timer_PW ON_Alarm delay".Q
+	            THEN
+	                "Data_SEQ".Step_IDLE_R[0] := TRUE;
+	            ELSE
+	                "Data_SEQ".Step_IDLE_R[0] := FALSE;
+	            END_IF;
+	        END_REGION
+	        
+	        
+	        
+	        REGION Pre_purge_R
+	            
+	            
+	            "RisingEdgeDetection"(signal := "Data_SEQ".Step_PrePurge_R[20],
+	                                  RisingDetection := "Data_SEQ".Pre_purge_R_Ons2.temp,
+	                                  thirdVariable := "Data_SEQ".Pre_purge_R_Ons2.Q);
+	            "RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[767].1_PrePurge_Start_R",
+	                                  RisingDetection := "Data_SEQ".Pre_purge_R_Ons3.temp,
+	                                  thirdVariable := "Data_SEQ".Pre_purge_R_Ons3.Q);
+	            
+	            
+	            
+	            IF "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3" = FALSE
+	            THEN
+	                IF "Data_ModBusData"."MB[767].1_PrePurge_Start_R"
+	                THEN
+	                    
+	                    "Data_SEQ".Step_PrePurge_R[0] := TRUE;  //啟動pre_purge
+	                    
+	                    "Data_MODE".RIGHT.MODE.STATUS := 4; //Pre Purge
+	                    "Data_MODE".RIGHT.MODE.TEMP := 4;
+	                    IF "Data_SEQ".Pre_purge_R_Ons2.temp
+	                    THEN
+	                        "Data_MODE".RIGHT.MODE.STATUS := 7; //Pre Purge Complete
+	                        "Data_MODE".RIGHT.MODE.TEMP := 7;
+	                        "Data_ModBusData"."MB[767].1_PrePurge_Start_R" := FALSE;
+	                    END_IF;
+	                END_IF;
+	                IF "Data_SEQ".Pre_purge_R_Ons3.temp
+	                THEN
+	                    IF "Data_MODE".RIGHT.MODE.STATUS <> 7
+	                    THEN
+	                        "Data_SEQ".Step_PrePurge_R[21] := TRUE;  //停止pre_purge
+	                        "Data_MODE".RIGHT.MODE.STATUS := 5; //Pre Purge stop
+	                        "Data_MODE".RIGHT.MODE.TEMP := 5;
+	                    END_IF;
+	                END_IF;
+	            ELSE
+	                IF "Data_ModBusData"."MB[767].1_PrePurge_Start_R"
+	                THEN
+	                    "Data_SEQ".Step_PrePurge_R[21] := TRUE;
+	                    "Data_MODE".RIGHT.MODE.STATUS := 6; //Pre Purge failed
+	                    "Data_MODE".RIGHT.MODE.TEMP := 6;
+	                    "Data_ModBusData"."MB[767].1_PrePurge_Start_R" := FALSE;
+	                END_IF;
+	            END_IF;
+	            
+	            
+	            IF "Data_ModBusData"."MB[767].1_PrePurge_Start_R" = FALSE
+	            THEN
+	                "Data_SEQ".Case_Prepurge_R := 0;
+	            END_IF;
+	            
+	        END_REGION
+	        
+	        
+	        REGION Proc_Gas_R
+	            
+	       
+	            
+	            
+	            // IF "Data_SEQ".Crossover_delay_R.Q
+	            // THEN
+	            //     IF "Data_Option_Code"."OP[29]_LL Flt Alarm" = FALSE
+	            //     THEN
+	            //         "Data_ModBusData"."MB[403]_AI5_2_Type" := 0;
+	            //         "Data_ModBusData"."MB[455]_AI6_5_Type" := 0;
+	            //     END_IF;
+	            // END_IF;
+	            
+	            
+	            
+	            "RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[767].0_Proc_Start_R",
+	                                  RisingDetection := "Data_SEQ".Proc_Gas_R_Ons2.temp,
+	                                  thirdVariable := "Data_SEQ".Proc_Gas_R_Ons2.Q);
+	            
+	            REGION PT2 HH ALM AND EFS SD 不做切邊功能
+	                "RisingEdgeDetection"(signal := "Data_Analog_Alarm"."AI2_7_V_HIGH_PROCESS_DEL_PT2-L_S".SD_AL OR "Data_Digital_Alarm".Excess_Flow_L.SD_AL,
+	                                      RisingDetection := "Data_SEQ".Proc_Gas_R_Ons4.temp,
+	                                      thirdVariable := "Data_SEQ".Proc_Gas_R_Ons4.Q);
+	                
+	                "RisingEdgeDetection"(signal := "Data_SEQ".Step_Proc_Gas_L[38] OR "Data_SEQ".Step_Proc_Gas_L[1],
+	                                      RisingDetection := "Data_SEQ".Proc_Gas_R_Ons6.temp,
+	                                      thirdVariable := "Data_SEQ".Proc_Gas_R_Ons6.Q);
+	                
+	                
+	                IF "Data_SEQ".Proc_Gas_R_Ons4.temp
+	                THEN
+	                    "Data_SEQ".SD_NotCrossover_R_Bit := true;
+	                END_IF;
+	                
+	                //add restart Proc L ("Data_SEQ".Proc_Gas_L_Ons1.temp) to Reset "SD_NotCrossover_R_Bit"
+	                IF "Data_SEQ".Proc_Gas_R_Ons2.temp OR "Data_SEQ".Proc_Gas_L_Ons1.temp OR "AUTOCROSSOVER_L" OR "Data_SEQ".Proc_Gas_R_Ons6.temp
+	                THEN
+	                    "Data_SEQ".SD_NotCrossover_R_Bit := FALSE;
+	                END_IF;
+	                
+	                // OR "Data_SEQ".Step_Proc_Gas_L[38] OR "Data_SEQ".Step_Proc_Gas_L[1]
+	            END_REGION
+	
+	      
+	         
+	            
+	            
+	            
+	            IF "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3" = FALSE AND "Data_SEQ".Crossover_Logic_R = FALSE
+	            THEN
+	                IF "Data_Option_Code"."OP[5]_AXO System"
+	                THEN
+	                    IF "Data_ModBusData"."MB[767].0_Proc_Start_R" AND "Data_MODE".LEFT.MODE.STATUS <> 1
+	                    THEN
+	                        
+	                        "Data_SEQ".Step_Proc_Gas_R[0] := TRUE;  //啟動Proc_Gas
+	                        "Data_MODE".RIGHT.MODE.STATUS := 1; //Proc_Gas
+	                        "Data_MODE".RIGHT.MODE.TEMP := 1;
+	                    END_IF;
+	                    
+	                    IF "Data_ModBusData"."MB[767].0_Proc_Start_R" AND ("Data_MODE".LEFT.MODE.STATUS = 1 OR "Data_SEQ".SD_NotCrossover_R_Bit)
+	                    THEN
+	                        "Data_SEQ".Step_Proc_Gas_R[0] := TRUE;  //啟動Proc_Gas
+	                        "Data_MODE".RIGHT.MODE.STATUS := 25; //AC STANDBY
+	                        "Data_MODE".RIGHT.MODE.TEMP := 25;
+	                    END_IF;
+	                ELSE
+	                    IF "Data_ModBusData"."MB[767].0_Proc_Start_R"
+	                    THEN
+	                        "Data_SEQ".Step_Proc_Gas_R[0] := TRUE;  //啟動Proc_Gas
+	                        "Data_MODE".RIGHT.MODE.STATUS := 1; //Proc_Gas
+	                        "Data_MODE".RIGHT.MODE.TEMP := 1;
+	                    END_IF;
+	                    
+	                END_IF;
+	                IF "Data_SEQ".Proc_Gas_R_Ons2.temp
+	                THEN
+	                    "Data_MODE".RIGHT.MODE.STATUS := 2; //Proc_Gas Stopped
+	                    "Data_MODE".RIGHT.MODE.TEMP := 2;
+	                    "Data_ModBusData"."MB[767].0_Proc_Start_R" := FALSE;
+	                END_IF;
+	            ELSE
+	                IF "Data_ModBusData"."MB[767].0_Proc_Start_R" 
+	                THEN
+	                    "Data_MODE".RIGHT.MODE.STATUS := 3; //Proc_Gas failed
+	                    "Data_MODE".RIGHT.MODE.TEMP := 3;
+	                    "Data_ModBusData"."MB[767].0_Proc_Start_R" := FALSE;
+	                
+	                END_IF;
+	            END_IF;
+	            
+	            IF "Data_ModBusData"."MB[767].0_Proc_Start_R" = FALSE
+	            THEN
+	                "Data_SEQ".Case_Proc_R := 0;
+	            END_IF;
+	            
+	            
+	     
+	        END_REGION
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        
+	        REGION Change CYL R
+	            // Statement section REGION
+	            "RisingEdgeDetection"(signal := "Data_SEQ".Step_Change_Cyl_R[35],
+	                                  RisingDetection := "Data_SEQ".Change_CYL_R_Ons2.temp,
+	                                  thirdVariable := "Data_SEQ".Change_CYL_R_Ons2.Q);
+	            "RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[767].2_Change_Cyl_Start_R",
+	                                  RisingDetection := "Data_SEQ".Change_CYL_R_Ons3.temp,
+	                                  thirdVariable := "Data_SEQ".Change_CYL_R_Ons3.Q);
+	            
+	            IF "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3" = FALSE
+	            THEN
+	                IF "Data_ModBusData"."MB[767].2_Change_Cyl_Start_R"
+	                THEN
+	                    "Data_SEQ".Step_Change_Cyl_R[0] := TRUE;  //啟動Change_Cyl
+	                    "Data_MODE".RIGHT.MODE.STATUS := 8; //Change_Cyl
+	                    "Data_MODE".RIGHT.MODE.TEMP := 8;
+	                    IF "Data_SEQ".Change_CYL_R_Ons2.temp
+	                    THEN
+	                        "Data_MODE".RIGHT.MODE.STATUS := 11; //Change_Cyl Complete
+	                        "Data_MODE".RIGHT.MODE.TEMP := 11;
+	                        "Data_ModBusData"."MB[767].2_Change_Cyl_Start_R" := FALSE;
+	                    END_IF;
+	                END_IF;
+	                IF "Data_SEQ".Change_CYL_R_Ons3.temp
+	                THEN
+	                    IF "Data_MODE".RIGHT.MODE.STATUS <> 11
+	                    THEN
+	                        "Data_MODE".RIGHT.MODE.STATUS := 9; //Change_Cyl Stopped
+	                        "Data_MODE".RIGHT.MODE.TEMP := 9;
+	                        "Data_ModBusData"."MB[767].2_Change_Cyl_Start_R" := FALSE;
+	                    END_IF;
+	                END_IF;
+	            ELSE
+	                IF "Data_ModBusData"."MB[767].2_Change_Cyl_Start_R"
+	                THEN
+	                    "Data_MODE".RIGHT.MODE.STATUS := 10; //Change_Cyl failed
+	                    "Data_MODE".RIGHT.MODE.TEMP := 10;
+	                    "Data_ModBusData"."MB[767].2_Change_Cyl_Start_R" := FALSE;
+	                END_IF;
+	            END_IF;
+	            
+	            IF "Data_ModBusData"."MB[767].2_Change_Cyl_Start_R" = FALSE
+	            THEN
+	                "Data_SEQ".Case_ChangeCYL_R := 0;
+	            END_IF;
+	            
+	        END_REGION
+	        REGION Post purge R
+	            // Statement section REGION
+	            "RisingEdgeDetection"(signal := "Data_SEQ".Step_Post_Purge_R[17],
+	                                  RisingDetection := "Data_SEQ".Post_purge_R_Ons2.temp,
+	                                  thirdVariable := "Data_SEQ".Post_purge_R_Ons2.Q);
+	            "RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[767].3_POST_PURGE_Start_R",
+	                                  RisingDetection := "Data_SEQ".Post_purge_R_Ons3.temp,
+	                                  thirdVariable := "Data_SEQ".Post_purge_R_Ons3.Q);
+	            
+	            IF "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3" = FALSE
+	            THEN
+	                IF "Data_ModBusData"."MB[767].3_POST_PURGE_Start_R"
+	                THEN
+	                    "Data_SEQ".Step_Post_Purge_R[0] := TRUE;  //啟動POST_PURGE
+	                    "Data_MODE".RIGHT.MODE.STATUS := 12; //POST_PURGE
+	                    "Data_MODE".RIGHT.MODE.TEMP := 12;
+	                    IF "Data_SEQ".Post_purge_R_Ons2.temp
+	                    THEN
+	                        "Data_MODE".RIGHT.MODE.STATUS := 15; //POST_PURGE Complete
+	                        "Data_MODE".RIGHT.MODE.TEMP := 15;
+	                        "Data_ModBusData"."MB[767].3_POST_PURGE_Start_R" := FALSE;
+	                    END_IF;
+	                END_IF;
+	                IF "Data_SEQ".Post_purge_R_Ons3.temp
+	                THEN
+	                    IF "Data_MODE".RIGHT.MODE.STATUS <> 15
+	                    THEN
+	                        "Data_MODE".RIGHT.MODE.STATUS := 13; //POST_PURGE Stopped
+	                        "Data_MODE".RIGHT.MODE.TEMP := 13;
+	                        "Data_ModBusData"."MB[767].3_POST_PURGE_Start_R" := FALSE;
+	                    END_IF;
+	                END_IF;
+	            ELSE
+	                IF "Data_ModBusData"."MB[767].3_POST_PURGE_Start_R"
+	                THEN
+	                    "Data_MODE".RIGHT.MODE.STATUS := 14; //POST_PURGE failed
+	                    "Data_MODE".RIGHT.MODE.TEMP := 14;
+	                    "Data_ModBusData"."MB[767].3_POST_PURGE_Start_R" := FALSE;
+	                END_IF;
+	            END_IF;
+	            
+	            IF "Data_ModBusData"."MB[767].3_POST_PURGE_Start_R" = FALSE
+	            THEN
+	                "Data_SEQ".Case_Post_R := 0;
+	            END_IF;
+	          
+	            
+	        END_REGION
+	        REGION Rough Line R
+	            // Statement section REGION
+	            // Statement section REGION
+	            "RisingEdgeDetection"(signal := "Data_SEQ".Step_Rough_Line_R[27],
+	                                  RisingDetection := "Data_SEQ".Rough_Line_R_Ons2.temp,
+	                                  thirdVariable := "Data_SEQ".Rough_Line_R_Ons2.Q);
+	            "RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[767].4_ROUGH_LINE_Start_R",
+	                                  RisingDetection := "Data_SEQ".Rough_Line_R_Ons3.temp,
+	                                  thirdVariable := "Data_SEQ".Rough_Line_R_Ons3.Q);
+	            
+	            IF "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3" = FALSE
+	            THEN
+	                IF "Data_ModBusData"."MB[767].4_ROUGH_LINE_Start_R"
+	                THEN
+	                    "Data_SEQ".Step_Rough_Line_R[0] := TRUE;  //啟動ROUGH_LINE
+	                    "Data_MODE".RIGHT.MODE.STATUS := 16; //ROUGH_LINE
+	                    "Data_MODE".RIGHT.MODE.TEMP := 16;
+	                    IF "Data_SEQ".Rough_Line_R_Ons2.temp
+	                    THEN
+	                        "Data_MODE".RIGHT.MODE.STATUS := 19; //ROUGH_LINE Complete
+	                        "Data_MODE".RIGHT.MODE.TEMP := 19;
+	                        "Data_ModBusData"."MB[767].4_ROUGH_LINE_Start_R" := FALSE;
+	                    END_IF;
+	                END_IF;
+	                IF "Data_SEQ".Rough_Line_R_Ons3.temp
+	                THEN
+	                    IF "Data_MODE".RIGHT.MODE.STATUS <> 19
+	                    THEN
+	                        "Data_MODE".RIGHT.MODE.STATUS := 17; //ROUGH_LINE Stopped
+	                        "Data_MODE".RIGHT.MODE.TEMP := 17;
+	                        "Data_ModBusData"."MB[767].4_ROUGH_LINE_Start_R" := FALSE;
+	                    END_IF;
+	                END_IF;
+	            ELSE
+	                IF "Data_ModBusData"."MB[767].4_ROUGH_LINE_Start_R"
+	                THEN
+	                    "Data_MODE".RIGHT.MODE.STATUS := 18; //ROUGH_LINE L failed
+	                    "Data_MODE".RIGHT.MODE.TEMP := 18;
+	                    "Data_ModBusData"."MB[767].4_ROUGH_LINE_Start_R" := FALSE;
+	                END_IF;
+	            END_IF;
+	            
+	            IF "Data_ModBusData"."MB[767].4_ROUGH_LINE_Start_R" = FALSE
+	            THEN
+	                "Data_SEQ".Case_RoughLine_R := 0;
+	            END_IF;
+	            
+	        END_REGION
+	        REGION Panel Purge R
+	            // Statement section REGION
+	            // Statement section REGION
+	            "RisingEdgeDetection"(signal := "Data_SEQ".Step_PanelPurge_R[26],
+	                                  RisingDetection := "Data_SEQ".PanelPurge_R_Ons2.temp,
+	                                  thirdVariable := "Data_SEQ".PanelPurge_R_Ons2.Q);
+	            "RisingEdgeDetection"(signal := NOT "Data_ModBusData"."MB[767].5_PANEL_PURGE_Start_R",
+	                                  RisingDetection := "Data_SEQ".PanelPurge_R_Ons3.temp,
+	                                  thirdVariable := "Data_SEQ".PanelPurge_R_Ons3.Q);
+	            
+	            IF "Data_ModBusData"."MB[760].10_Total_Shutdown_Alarm_#3" = FALSE
+	            THEN
+	                IF "Data_ModBusData"."MB[767].5_PANEL_PURGE_Start_R"
+	                THEN
+	                    "Data_SEQ".Step_PanelPurge_R[0] := TRUE;  //啟動ROUGH_LINE
+	                    "Data_MODE".RIGHT.MODE.STATUS := 20; //PANEL_PURGE L
+	                    "Data_MODE".RIGHT.MODE.TEMP := 20;
+	                    IF "Data_SEQ".PanelPurge_R_Ons2.temp
+	                    THEN
+	                        "Data_MODE".RIGHT.MODE.STATUS := 23; //PANEL_PURGE L Complete
+	                        "Data_MODE".RIGHT.MODE.TEMP := 23;
+	                        "Data_ModBusData"."MB[767].5_PANEL_PURGE_Start_R" := FALSE;
+	                    END_IF;
+	                END_IF;
+	                IF "Data_SEQ".PanelPurge_R_Ons3.temp
+	                THEN
+	                    IF "Data_MODE".RIGHT.MODE.STATUS <> 23
+	                    THEN
+	                        "Data_MODE".RIGHT.MODE.STATUS := 21; //PANEL_PURGE L Stopped
+	                        "Data_MODE".RIGHT.MODE.TEMP := 21;
+	                        "Data_ModBusData"."MB[767].5_PANEL_PURGE_Start_R" := FALSE;
+	                    END_IF;
+	                END_IF;
+	            ELSE
+	                IF "Data_ModBusData"."MB[767].5_PANEL_PURGE_Start_R"
+	                THEN
+	                    "Data_MODE".RIGHT.MODE.STATUS := 22; //PANEL_PURGE L failed
+	                    "Data_MODE".RIGHT.MODE.TEMP := 22;
+	                    "Data_ModBusData"."MB[767].5_PANEL_PURGE_Start_R" := FALSE;
+	                END_IF;
+	            END_IF;
+	            
+	            IF "Data_ModBusData"."MB[767].5_PANEL_PURGE_Start_R" = FALSE
+	            THEN
+	                "Data_SEQ".Case_Panel_R := 0;
+	            END_IF;
+	            
+	          
+	            
+	        END_REGION
+	        
+	    END_REGION
+	    
+	    
+	    
+	    
+	    
+	    
+	    
+	    
+	    
+END_FUNCTION_BLOCK
+

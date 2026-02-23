@@ -1,0 +1,729 @@
+﻿FUNCTION_BLOCK "To_ARS_Sign"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR 
+      "wait 5_1" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 5_2" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      "wait 2" {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'; S7_SetPoint := 'False'} : IEC_TIMER;
+      ARS_Return_Alm {InstructionName := 'IEC_TIMER'; LibVersion := '1.0'} : IEC_TIMER;
+   END_VAR
+
+   VAR_TEMP 
+      main_PLC_Return_Reset : Bool;
+   END_VAR
+
+
+BEGIN
+	
+	IF "Data_Password".LV4.Perm
+	THEN
+	    "Data_ModBusData"."MB[787].11_ARS_Test_Prem" := TRUE;
+	ELSE
+	    "Data_ModBusData"."MB[787].11_ARS_Test_Prem" := FALSE;
+	END_IF;
+	
+	IF "HMI_Test_DO" = false
+	THEN
+	    "ARS_STOP_L" := "Clock_2Hz";
+	ELSE
+	    "ARS_STOP_L" := "Data_ModBusData"."MB[757].12_ARS_STOP_TEST_HMI_TEST";
+	END_IF;
+	
+	
+	"Data_ModBusData"."MB[1354]_ARS_Version" := "Data_ARS_Receive".ARS_Version;
+	
+	
+	REGION ARS watch Dog
+	    // Statement section REGION
+	    #"wait 5_1".TON(IN := "Data_ARS_Receive".Receive[6],
+	                    PT := T#5S);
+	    #"wait 5_2".TON(IN := NOT "Data_ARS_Receive".Receive[6],
+	                    PT := T#5S);
+	    
+	    #ARS_Return_Alm.TON(IN := "Data_ARS_Transfer".Transfer[4],
+	                        PT := T#5S);
+	    
+	    
+	    IF #ARS_Return_Alm.Q
+	    THEN
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[18]_ARS_PLC_FAULT".FT_AL := TRUE;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[1]_POWER_UP".FT_AL := TRUE;
+	        "Data_ModBusData"."MB[787].12_ARS_ERROR_Page" := TRUE;
+	        "Data_ARS_Transfer".Transfer[4] := FALSE;
+	    END_IF;
+	    
+	IF #"wait 5_1".Q OR #"wait 5_2".Q
+	    THEN
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[18]_ARS_PLC_FAULT".Trigger := TRUE;
+	    ELSE
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[18]_ARS_PLC_FAULT".Trigger := FALSE;
+	    END_IF;
+	    
+	END_REGION
+	
+	
+	
+	
+	"Data_ARS_Transfer".Transfer[7] := "Clock_2Hz";
+	
+	"Data_ARS_Transfer".Transfer_Time := "Data_ModBusData"."MB[1389]_ARS_TIME_SET";
+	
+	IF "Data_MODE".LEFT.MODE.STATUS = 25
+	THEN
+	    "Data_Internal_Flag_and_Alarm".L1_Standby_Flag := TRUE;
+	END_IF;
+	IF "Data_MODE".RIGHT.MODE.STATUS = 25
+	THEN
+	    "Data_Internal_Flag_and_Alarm".R1_Standby_Flag := TRUE;
+	END_IF;
+	
+	"Data_ARS_Transfer".Transfer[5] := "Data_ModBusData"."MB[787].9_ARS_Test";
+	
+	
+	    
+	
+	REGION Prco Status TO ARS
+	    "Data_ARS_Transfer".Transfer[0] := "Data_Internal_Flag_and_Alarm".L1_Proc_Flag;
+	    "Data_ARS_Transfer".Transfer[1] := "Data_Internal_Flag_and_Alarm".R1_Proc_Flag;
+	    "Data_ARS_Transfer".Transfer[2] := "Data_Internal_Flag_and_Alarm".L1_Standby_Flag;
+	    "Data_ARS_Transfer".Transfer[3] := "Data_Internal_Flag_and_Alarm".R1_Standby_Flag;
+	    
+	    "Data_ARS_Transfer".Transfer_STEP.STEP1 := "Data_SEQ".Case_Proc_L;
+	    "Data_ARS_Transfer".Transfer_STEP.STEP2 := "Data_SEQ".Case_Proc_R;
+	    
+	END_REGION
+	
+	REGION Valve Status TO ARS
+	    // Statement section REGION
+	    
+	    "Data_ARS_Transfer".Transfer[32] := "V1_L_V24_V04";
+	    "Data_ARS_Transfer".Transfer[33] := "V2_L";
+	    "Data_ARS_Transfer".Transfer[34] := "V3_L";
+	    "Data_ARS_Transfer".Transfer[35] := "V0_L_SB";
+	    
+	    "Data_ARS_Transfer".Transfer[36] := "V1_R_V04";
+	    "Data_ARS_Transfer".Transfer[37] := "V2_R";
+	    "Data_ARS_Transfer".Transfer[38] := "V3_R";
+	    "Data_ARS_Transfer".Transfer[39] := "V0_R_SB";
+	    
+	    "Data_ARS_Transfer".Transfer[40] := "Master_Valve";
+	    
+	
+	    "Data_ARS_Transfer".Transfer[41] := "V29";
+	    "Data_ARS_Transfer".Transfer[42] := "V29-1";
+	    "Data_ARS_Transfer".Transfer[43] := "V29-2";
+	    "Data_ARS_Transfer".Transfer[44] := "V29-3";
+	    
+	    
+	END_REGION
+	
+	
+	"RisingEdgeDetection"(signal := #"wait 2".Q,
+	                       RisingDetection := "Data_SEQ".Main_Reset_When_Return.temp,
+	                       thirdVariable := "Data_SEQ".Main_Reset_When_Return.Q);
+	 
+	 
+	 #"wait 2".TON(IN := "PLC_Return_Reset",
+	               PT := T#0.5S);
+	 
+	 IF "Data_SEQ".Main_Reset_When_Return.temp
+	 THEN
+	     "Data_ModBusData"."MB[752].9_HMI_Alarm_Reset" := TRUE;
+	 END_IF;
+	 
+	
+	REGION ARS PLC正在工作，Main PLC斷電恢復後回覆狀態
+	    // Statement section REGION
+	    // 
+	    
+	    
+	    
+	    IF "Data_ARS_Receive".Receive[8]
+	    THEN
+	        // "PLC_Return_Reset" := TRUE;
+	        "Data_Internal_Flag_and_Alarm"."IAlarm[6]_NETWORK_COMM_FAILURE".Enable_1 := TRUE;
+	        REGION Valve 恢復
+	            "PLC_Return_Reset" := TRUE;
+	            "Data_Valve_Out".V1_L.Auto.Prem_1 := "Data_ARS_Receive".Receive[32];
+	            "Data_Valve_Out".V2_L.Auto.Prem_1 := "Data_ARS_Receive".Receive[33];
+	            "Data_Valve_Out".V3_L.Auto.Prem_1 := "Data_ARS_Receive".Receive[34];
+	            "Data_Valve_Out".V0_L_SB.Auto.Prem_1 := "Data_ARS_Receive".Receive[35];
+	            
+	            "Data_Valve_Out".V1_R.Auto.Prem_1 := "Data_ARS_Receive".Receive[36];
+	            "Data_Valve_Out".V2_R.Auto.Prem_1 := "Data_ARS_Receive".Receive[37];
+	            "Data_Valve_Out".V3_R.Auto.Prem_1 := "Data_ARS_Receive".Receive[38];
+	            "Data_Valve_Out".V0_R_SB.Auto.Prem_1 := "Data_ARS_Receive".Receive[39];
+	            
+	            "Data_RelayDefault".Master_Valve.M_Status := "Data_ARS_Receive".Receive[40];
+	            
+	            
+	            
+	            
+	            IF "Data_ARS_Receive".Receive[0]
+	            THEN
+	                "Data_Valve_Out".V29.Auto.Prem_1 := "Data_ARS_Receive".Receive[41];
+	                "Data_Valve_Out"."V29-1".Auto.Prem_1 := "Data_ARS_Receive".Receive[42];
+	                "Data_Valve_Out"."V29-2".Auto.Prem_1 := "Data_ARS_Receive".Receive[43];
+	                "Data_Valve_Out"."V29-3".Auto.Prem_1 := "Data_ARS_Receive".Receive[44];
+	            END_IF;
+	            IF "Data_ARS_Receive".Receive[1]
+	            THEN
+	                "Data_Valve_Out".V29.Auto.Prem_2 := "Data_ARS_Receive".Receive[41];
+	                "Data_Valve_Out"."V29-1".Auto.Prem_2 := "Data_ARS_Receive".Receive[42];
+	                "Data_Valve_Out"."V29-2".Auto.Prem_2 := "Data_ARS_Receive".Receive[43];
+	                "Data_Valve_Out"."V29-3".Auto.Prem_2 := "Data_ARS_Receive".Receive[44];
+	            END_IF;
+	            
+	                    
+	            
+	            
+	        END_REGION
+	        
+	        REGION Proc & Standby 狀態恢復 
+	            // Statement section REGION
+	            IF "Data_ARS_Receive".Receive[0]
+	            THEN
+	                "Data_ModBusData"."MB[766].0_Proc_Start_L" := TRUE;
+	                "Data_SEQ".Case_Proc_L := "Data_ARS_Receive".Receive_STEP.STEP1;
+	                "Data_MODE".LEFT.MODE.STATUS := 1;
+	                "Data_Internal_Flag_and_Alarm".L1_Proc_Flag := true;
+	            END_IF;
+	            
+	            IF "Data_ARS_Receive".Receive[1]
+	            THEN
+	                "Data_ModBusData"."MB[767].0_Proc_Start_R" := TRUE;
+	                "Data_SEQ".Case_Proc_R := "Data_ARS_Receive".Receive_STEP.STEP2;
+	                "Data_MODE".RIGHT.MODE.STATUS := 1;
+	                "Data_Internal_Flag_and_Alarm".R1_Proc_Flag := true;
+	            END_IF;
+	            
+	            IF "Data_ARS_Receive".Receive[2]
+	            THEN
+	                "Data_ModBusData"."MB[766].0_Proc_Start_L" := TRUE;
+	                "Data_SEQ".Case_Proc_L := "Data_ARS_Receive".Receive_STEP.STEP1;
+	                "Data_MODE".LEFT.MODE.STATUS := 25;
+	                "Data_Internal_Flag_and_Alarm".L1_Standby_Flag := true;
+	                
+	            END_IF;
+	            
+	            IF "Data_ARS_Receive".Receive[3]
+	            THEN
+	                "Data_ModBusData"."MB[767].0_Proc_Start_R" := TRUE;
+	                "Data_SEQ".Case_Proc_R := "Data_ARS_Receive".Receive_STEP.STEP2;
+	                "Data_MODE".RIGHT.MODE.STATUS := 25;
+	                "Data_Internal_Flag_and_Alarm".R1_Standby_Flag := true;
+	            END_IF;
+	        END_REGION
+	        
+	        REGION 比對Valve狀態,關閉ARS  
+	            // 當機之前ARS暫存與目前狀態如果一致則讓ARS解除工作
+	            // 
+	            IF "V1_L_V24_V04" = "Data_ARS_Receive".Receive[32] AND "V2_L" = "Data_ARS_Receive".Receive[33]
+	                AND "V3_L" = "Data_ARS_Receive".Receive[34] AND "V0_L_SB" = "Data_ARS_Receive".Receive[35]
+	                AND "V1_R_V04" = "Data_ARS_Receive".Receive[36] AND "V2_R" = "Data_ARS_Receive".Receive[37]
+	                AND "V3_R" = "Data_ARS_Receive".Receive[38] AND "V0_R_SB" = "Data_ARS_Receive".Receive[39]
+	                AND "Master_Valve" = "Data_ARS_Receive".Receive[40]
+	                AND "V29" = "Data_ARS_Receive".Receive[41] AND "V29-1" = "Data_ARS_Receive".Receive[42]
+	                AND "V29-2" = "Data_ARS_Receive".Receive[43] AND "V29-3" = "Data_ARS_Receive".Receive[44]
+	            THEN
+	                "Data_ARS_Transfer".Transfer[4] := TRUE;
+	                "Data_ModBusData"."MB[787].9_ARS_Test" := FALSE;
+	                #main_PLC_Return_Reset := FALSE;
+	                "PLC_Return_Reset" := FALSE;
+	                
+	            ELSE
+	                "Data_ARS_Transfer".Transfer[4] := FALSE;
+	            END_IF;
+	            
+	        END_REGION
+	        
+	      
+	        
+	        
+	        
+	        
+	        
+	    END_IF;
+	        
+	     
+	    REGION 恢復 Alarm 狀態
+	        
+	        "RisingEdgeDetection"(signal := "Data_ARS_Transfer".Transfer[4],
+	                              RisingDetection := "Data_SEQ".ARS_Alarm_Enable.temp,
+	                              thirdVariable := "Data_SEQ".ARS_Alarm_Enable.Q);
+	        
+	        IF "Data_SEQ".ARS_Alarm_Enable.temp
+	        THEN
+	          
+	            
+	            "After ARS_Enable Alarms" := TRUE;
+	            "Data_ModBusData"."MB[787].9_ARS_Test" := FALSE;
+	        END_IF;
+	        
+	        IF "After ARS_Enable Alarms"
+	        THEN
+	            
+	            IF "IEC_Timer_PW ON_Alarm delay".Q
+	            THEN
+	                REGION L Alarm Enable
+	                    
+	             
+	                    "Data_Digital_Alarm".Emergency_Stop.Enable_1 := TRUE;
+	                    "Data_Digital_Alarm".VENT_UNAVAILABLE.Enable_1 := true;
+	                    "Data_Digital_Alarm".Remote_Shutdown.Enable_1 := true;
+	                    "Data_Digital_Alarm".Z_Purge.Enable_1 := true;
+	                    "Data_Digital_Alarm".Low_Pneumatics.Enable_1 := true;
+	                    
+	                    "Data_Analog_Alarm"."AI1_9_Valve 5_Lock-Out _PT1-L_NL".Enable_1 := TRUE;
+	                    
+	                    
+	                    "Data_Digital_Alarm".Low_Exhaust_L.Enable_1 := true;
+	                    
+	                    
+	                    IF "Data_Option_Code"."OP[18]_UVIR"
+	                    THEN
+	                        "Data_Digital_Alarm".Uvir_Fault_L.Enable_1 := true;
+	                        "Data_Digital_Alarm".Flame_Detect_L.Enable_1 := true;
+	                    END_IF;
+	                    
+	                    IF ("Data_Option_Code"."OP[5]_AXO System" OR "Data_Option_Code"."OP[16]_DualEnclosure")
+	                        AND "Data_Option_Code"."OP[18]_UVIR"
+	                    THEN
+	                        "Data_Digital_Alarm".Uvir_Fault_R.Enable_1 := true;
+	                        "Data_Digital_Alarm".Flame_Detect_R.Enable_1 := true;
+	                    END_IF;
+	                    
+	                    IF "Data_Option_Code"."OP[19]_TemperatureSwitch"
+	                    THEN
+	                        "Data_Digital_Alarm".High_Temperature_L.Enable_1 := true;
+	                        "Data_Digital_Alarm".High_Temperature_R.Enable_1 := true;
+	                    END_IF;
+	                    
+	                    IF "Data_Option_Code"."OP[51]_ARS"
+	                    THEN
+	                        "Data_Digital_Alarm".ARS_Clock_IN.Enable_1 := true;
+	                    END_IF;
+	                    
+	                    "Data_Digital_Alarm".Life_Safety_L.Enable_1 := true;
+	                    "Data_Digital_Alarm".Life_Safety_R.Enable_1 := true;
+	                    "Data_Digital_Alarm".Hardwire_Shutdown.Enable_1 := true;
+	              
+	                    
+	                    IF "Data_Option_Code"."OP[41]_Redundant PS"
+	                    THEN
+	                        "Data_Digital_Alarm".POWER_SUPPLY_1.Enable_1 := true;
+	                    END_IF;
+	                    
+	                    "Data_Digital_Alarm".SMOKE_Detect_L.Enable_1 := true;
+	                    
+	                    //IntFlag
+	                    IF "Data_Option_Code"."OP[50]_SHI4"
+	                    THEN
+	                        "Data_Internal_Flag_and_Alarm"."Flag[3]_VENT_UNAVAILABLE_L".Enable_1 := TRUE;
+	                    END_IF;
+	                    "Data_Internal_Flag_and_Alarm"."Flag[20]_V5Lock_L".Enable_1 := TRUE;
+	                    IF "Data_Option_Code"."OP[18]_UVIR"
+	                    THEN
+	                        "Data_Internal_Flag_and_Alarm"."Flag[8]_UVIR1AlarmFlag_L".Enable_1 := TRUE;
+	                        "Data_Internal_Flag_and_Alarm"."Flag[10]_UVIR_FLAME_VERFY_L".Enable_1 := TRUE;
+	                    END_IF;
+	                    
+	                    "Data_Internal_Flag_and_Alarm"."Flag[12]_B_UDisable".Enable_1 := TRUE;
+	                    
+	                    IF "Data_Option_Code"."OP[19]_TemperatureSwitch"
+	                    THEN
+	                        "Data_Internal_Flag_and_Alarm"."Flag[16]_HIGH_TEMPERATURE".Enable_1 := TRUE;
+	                    END_IF;
+	                    
+	                    "Data_Internal_Flag_and_Alarm"."Flag[18]_V4Lock_L".Enable_1 := TRUE;
+	                    
+	                    IF "Data_Option_Code"."OP[28]_V5Lock"
+	                    THEN
+	                        "Data_Internal_Flag_and_Alarm"."Flag[20]_V5Lock_L".Enable_1 := TRUE;
+	                    END_IF;
+	                    
+	                    IF "Data_Option_Code"."OP[47]_Active Control"
+	                    THEN
+	                        "Data_Internal_Flag_and_Alarm"."Flag[60]_CrossoverInitiated".Enable_1 := TRUE;
+	                        
+	                    END_IF;
+	                    
+	                    "Data_Analog_Alarm"."AI1_8_VALVE_4_LOCK-OUT_PT1-L_NL".Enable_1 := TRUE;
+	                    
+	                    IF "Data_Option_Code"."OP[34]_PT5"
+	                    THEN
+	                        "Data_Analog_Alarm".AI4_2_HI_VENT_PRESS_PT5_L_F.Enable_1 := TRUE;
+	                    END_IF;
+	                    
+	                    IF "Data_Option_Code"."OP[23]_PT-8"
+	                    THEN
+	                        "Data_Analog_Alarm".AI8_1_LOW_PURGE_DEL_PT8_F.Enable_1 := TRUE;
+	                        "Data_Analog_Alarm".AI8_2_HIGH_PURGE_DEL_PT8_F.Enable_1 := TRUE;
+	                        "Data_Analog_Alarm".AI8_3_HI_BACK_PRESS_PT8_F.Enable_1 := TRUE;
+	                        "Data_Analog_Alarm".AI8_4_V_HI_BACK_PRES_PT8_F.Enable_1 := TRUE;
+	                    END_IF;
+	                    
+	                    IF "Data_Option_Code"."OP[21]_PT-3"
+	                    THEN
+	                        "Data_Analog_Alarm".AI9_1_LOW_PURGE_CYL_PT3_F.Enable_1 := TRUE;
+	                        "Data_Analog_Alarm".AI9_2_V_LOW_PURGE_CYL_PT3_F.Enable_1 := TRUE;
+	                    END_IF;
+	                    
+	                    IF "Data_Option_Code"."OP[35]_PT-4"
+	                    THEN
+	                        "Data_Analog_Alarm".AI10_1_LOW_PURGE_DEL_PT4_F.Enable_1 := TRUE;
+	                        "Data_Analog_Alarm".AI10_2_HIGH_PURGE_DEL_PT4_F.Enable_1 := TRUE;
+	                        "Data_Analog_Alarm".AI10_3_HIGH_PRESSURE_PT4_F.Enable_1 := TRUE;
+	                        "Data_Analog_Alarm".AI10_4_V_HIGH_PRESS_PT4_F.Enable_1 := TRUE;
+	                    END_IF;
+	                    
+	                    
+	                    IF "Data_Option_Code"."OP[44]_PT-9"
+	                    THEN
+	                        "Data_Analog_Alarm".AI12_2_HIGH_PRESSURE_PT9_F.Enable_1 := TRUE;
+	                        "Data_Analog_Alarm".AI12_3_VHIGH_PRESSURE_PT9_S.Enable_1 := TRUE;
+	                    END_IF;
+	                    
+	                    
+	                
+	                    
+	                    
+	                    "Data_Internal_Flag_and_Alarm"."IAlarm[5]_I/O_ERROR".Enable_1 := TRUE;
+	                    
+	                    REGION Proc alarm
+	                        
+	                        IF "Data_ARS_Receive".Receive[0] OR "Data_ARS_Receive".Receive[2]
+	                        THEN
+	                         
+	                            
+	                            "Data_Internal_Flag_and_Alarm"."Flag[26]_PrcBckgrndL".Enable_1 := TRUE;
+	                            "Data_Internal_Flag_and_Alarm"."Flag[27]_PrcBckgrndL1".Enable_1 := TRUE;
+	                            "Data_Internal_Flag_and_Alarm"."Flag[26]_PrcBckgrndL".Trigger := TRUE;
+	                            "Data_Internal_Flag_and_Alarm"."Flag[27]_PrcBckgrndL1".Trigger := TRUE;
+	                            
+	                            "Data_Analog_Alarm"."AI1_2_V_LOW_PROCESS_CYL_PT1-L_F".Enable_1 := TRUE;
+	                            "Data_Analog_Alarm"."AI2_5_V_LOW_PROCESS_DEL_PT2-L_F".Enable_1 := TRUE;
+	                            
+	                            
+	                            "Data_Analog_Alarm"."AI1_1_LOW_PROCESS_CYL_PT1-L_F".Enable_1 := TRUE;
+	                            "Data_Analog_Alarm"."AI2_1_HIGH_PROCESS_DEL_PT2-L_F".Enable_1 := TRUE;
+	                            "Data_Analog_Alarm"."AI2_2_LOW_PROCESS_DEL_PT2-L_F".Enable_1 := TRUE;
+	                            "Data_Analog_Alarm"."AI2_7_V_HIGH_PROCESS_DEL_PT2-L_S".Enable_1 := TRUE;
+	                            "Data_Analog_Alarm"."AI2_11_V_HI_PROC_DEL_USER_PT2-L_S".Enable_1 := TRUE;
+	                            
+	                            IF "Data_Option_Code"."OP[7]_Left Scale"
+	                            THEN
+	                                "Data_Analog_Alarm"."AI3_1_LOW_CYL_WEIGHT_SCALE-L_F".Enable_1 := TRUE;
+	                                "Data_Analog_Alarm"."AI3_2_V_LOW_CYL_WEIGHT_SCALE-L_F".Enable_1 := TRUE;
+	                            END_IF;
+	                            
+	                            IF "Data_Option_Code"."OP[37]_Gas Unav. Relay"
+	                            THEN
+	                                "Data_RelayDefault".Gas_Unavail_L.M_Status := TRUE;
+	                            END_IF;
+	                            
+	                            REGION "V29_Unav"
+	                                IF "Data_Option_Code"."OP[70]V29"
+	                                THEN
+	                                    IF "V29"
+	                                    THEN
+	                                        "Data_RelayDefault".V29_Unavail.M_Status := TRUE;
+	                                    ELSE
+	                                        "Data_RelayDefault".V29_Unavail.M_Status := FALSE;
+	                                    END_IF;
+	                                END_IF;
+	                                
+	                                IF "Data_Option_Code"."OP[71]V29-1"
+	                                THEN
+	                                    IF "V29-1"
+	                                    THEN
+	                                        "Data_RelayDefault".V29_1_Unavail.M_Status := TRUE;
+	                                    ELSE
+	                                        "Data_RelayDefault".V29_1_Unavail.M_Status := FALSE;
+	                                    END_IF;
+	                                    
+	                                END_IF;
+	                                IF "Data_Option_Code"."OP[72]V29-2"
+	                                THEN
+	                                    IF "V29-2"
+	                                    THEN
+	                                        "Data_RelayDefault".V29_2_Unavail.M_Status := TRUE;
+	                                    ELSE
+	                                        "Data_RelayDefault".V29_2_Unavail.M_Status := FALSE;
+	                                    END_IF;
+	                                    
+	                                END_IF;
+	                                IF "Data_Option_Code"."OP[73]V29-3"
+	                                THEN
+	                                    IF "V29-3"
+	                                    THEN
+	                                        "Data_RelayDefault".V29_3_Unavail.M_Status := TRUE;
+	                                    ELSE
+	                                        "Data_RelayDefault".V29_3_Unavail.M_Status := FALSE;
+	                                    END_IF;
+	                                    
+	                                END_IF;
+	                            END_REGION
+	                            
+	                            IF "Data_Option_Code"."OP[44]_PT-9"
+	                            THEN
+	                                "Data_Analog_Alarm".AI12_1_LOW_PRESSURE_PT9_F.Enable_1 := TRUE;
+	                            END_IF;
+	                            
+	                        END_IF;
+	                        
+	                    END_REGION
+	                    
+	                    
+	                END_REGION
+	                
+	                REGION R Alarm Enable
+	                    // Statement section REGION
+	                    // 
+	             
+	                    "Data_Digital_Alarm".Emergency_Stop.Enable_3 := TRUE;
+	                    "Data_Digital_Alarm".VENT_UNAVAILABLE.Enable_3 := true;
+	                    "Data_Digital_Alarm".Remote_Shutdown.Enable_3 := true;
+	                    "Data_Digital_Alarm".Z_Purge.Enable_3 := true;
+	                    "Data_Digital_Alarm".Low_Pneumatics.Enable_3 := true;
+	                    
+	                    "Data_Analog_Alarm"."AI5_9_Valve_5_LockOut _PT1-R_NL".Enable_3 := TRUE;
+	                    
+	                    
+	                    "Data_Digital_Alarm".Low_Exhaust_R.Enable_3 := true;
+	                    
+	                    
+	                    
+	                    IF "Data_Option_Code"."OP[18]_UVIR"
+	                    THEN
+	                        "Data_Digital_Alarm".Uvir_Fault_R.Enable_3 := true;
+	                        "Data_Digital_Alarm".Flame_Detect_R.Enable_3 := true;
+	                    END_IF;
+	                    
+	                    IF ("Data_Option_Code"."OP[5]_AXO System" OR "Data_Option_Code"."OP[16]_DualEnclosure")
+	                        AND "Data_Option_Code"."OP[18]_UVIR"
+	                    THEN
+	                        "Data_Digital_Alarm".Uvir_Fault_R.Enable_3 := true;
+	                        "Data_Digital_Alarm".Flame_Detect_R.Enable_3 := true;
+	                    END_IF;
+	                    
+	                    IF "Data_Option_Code"."OP[19]_TemperatureSwitch"
+	                    THEN
+	                        "Data_Digital_Alarm".High_Temperature_R.Enable_3 := true;
+	                        "Data_Digital_Alarm".High_Temperature_R.Enable_3 := true;
+	                    END_IF;
+	                    
+	                    IF "Data_Option_Code"."OP[51]_ARS"
+	                    THEN
+	                        "Data_Digital_Alarm".ARS_Clock_IN.Enable_3 := true;
+	                    END_IF;
+	                    
+	                    "Data_Digital_Alarm".Life_Safety_R.Enable_3 := true;
+	                    "Data_Digital_Alarm".Life_Safety_R.Enable_3 := true;
+	                    "Data_Digital_Alarm".Hardwire_Shutdown.Enable_3 := true;
+	                    
+	                
+	                    
+	                    IF "Data_Option_Code"."OP[41]_Redundant PS"
+	                    THEN
+	                        "Data_Digital_Alarm".POWER_SUPPLY_1.Enable_3 := true;
+	                    END_IF;
+	                    
+	                    "Data_Digital_Alarm".SMOKE_Detect_R.Enable_3 := true;
+	                    
+	                    //IntFlag
+	                    IF "Data_Option_Code"."OP[15]_Vent Switch"
+	                    THEN
+	                        "Data_Internal_Flag_and_Alarm"."Flag[4]_VENT_UNAVAILABLE_R".Enable_3 := TRUE;
+	                    END_IF;
+	                    "Data_Internal_Flag_and_Alarm"."Flag[21]_V5Lock_R".Enable_3 := TRUE;
+	                    IF "Data_Option_Code"."OP[18]_UVIR"
+	                    THEN
+	                        "Data_Internal_Flag_and_Alarm"."Flag[9]_UVIR2AlarmFlag_R".Enable_3 := TRUE;
+	                        "Data_Internal_Flag_and_Alarm"."Flag[11]_UVIR_FLAME_VERFY_R".Enable_3 := TRUE;
+	                    END_IF;
+	                    
+	                    "Data_Internal_Flag_and_Alarm"."Flag[12]_B_UDisable".Enable_3 := TRUE;
+	                    
+	                    IF "Data_Option_Code"."OP[19]_TemperatureSwitch"
+	                    THEN
+	                        "Data_Internal_Flag_and_Alarm"."Flag[17]_HIGH_TEMPERATURE_R".Enable_3 := TRUE;
+	                    END_IF;
+	                    
+	                    "Data_Internal_Flag_and_Alarm"."Flag[19]_V4Lock_R".Enable_3 := TRUE;
+	                    
+	                    IF "Data_Option_Code"."OP[28]_V5Lock"
+	                    THEN
+	                        "Data_Internal_Flag_and_Alarm"."Flag[21]_V5Lock_R".Enable_3 := TRUE;
+	                    END_IF;
+	                    
+	                    IF "Data_Option_Code"."OP[47]_Active Control"
+	                    THEN
+	                        "Data_Internal_Flag_and_Alarm"."Flag[60]_CrossoverInitiated".Enable_3 := TRUE;
+	                        
+	                    END_IF;
+	                    
+	                    "Data_Analog_Alarm"."AI5_8_VALVE_4/5_LOCK-OUT_PT1-R_NL".Enable_3 := TRUE;
+	                    
+	                    IF "Data_Option_Code"."OP[17]_DualVenturi"
+	                    THEN
+	                        "Data_Analog_Alarm"."AI11_2_HI_VENT_PRESS_PT5-R_F".Enable_3 := TRUE;
+	                    END_IF;
+	                    
+	                    IF "Data_Option_Code"."OP[23]_PT-8"
+	                    THEN
+	                        "Data_Analog_Alarm".AI8_1_LOW_PURGE_DEL_PT8_F.Enable_3 := TRUE;
+	                        "Data_Analog_Alarm".AI8_2_HIGH_PURGE_DEL_PT8_F.Enable_3 := TRUE;
+	                        "Data_Analog_Alarm".AI8_3_HI_BACK_PRESS_PT8_F.Enable_3 := TRUE;
+	                        "Data_Analog_Alarm".AI8_4_V_HI_BACK_PRES_PT8_F.Enable_3 := TRUE;
+	                    END_IF;
+	                    
+	                    IF "Data_Option_Code"."OP[21]_PT-3"
+	                    THEN
+	                        "Data_Analog_Alarm".AI9_1_LOW_PURGE_CYL_PT3_F.Enable_3 := TRUE;
+	                        "Data_Analog_Alarm".AI9_2_V_LOW_PURGE_CYL_PT3_F.Enable_3 := TRUE;
+	                    END_IF;
+	                    
+	                    IF "Data_Option_Code"."OP[35]_PT-4"
+	                    THEN
+	                        "Data_Analog_Alarm".AI10_1_LOW_PURGE_DEL_PT4_F.Enable_3 := TRUE;
+	                        "Data_Analog_Alarm".AI10_2_HIGH_PURGE_DEL_PT4_F.Enable_3 := TRUE;
+	                        "Data_Analog_Alarm".AI10_3_HIGH_PRESSURE_PT4_F.Enable_3 := TRUE;
+	                        "Data_Analog_Alarm".AI10_4_V_HIGH_PRESS_PT4_F.Enable_3 := TRUE;
+	                    END_IF;
+	                    
+	                    
+	                    IF "Data_Option_Code"."OP[44]_PT-9"
+	                    THEN
+	                        IF "Data_Option_Code"."OP[5]_AXO System"
+	                        THEN
+	                            "Data_Analog_Alarm".AI12_2_HIGH_PRESSURE_PT9_F.Enable_3 := TRUE;
+	                            "Data_Analog_Alarm".AI12_3_VHIGH_PRESSURE_PT9_S.Enable_3 := TRUE;
+	                        ELSE
+	                            "Data_Analog_Alarm"."AI15_2_HIGH_PRESSURE_PT9-R_F".Enable_3 := TRUE;
+	                            "Data_Analog_Alarm"."AI15_3_VHIGH_PRESSURE_PT9-R_S".Enable_3 := TRUE;
+	                        END_IF;
+	                    END_IF;
+	                    
+	             
+	                    
+	                    
+	                    "Data_Internal_Flag_and_Alarm"."IAlarm[5]_I/O_ERROR".Enable_3 := TRUE;
+	                    
+	                    REGION Proc alarm
+	                        // Statement section REGION
+	                        
+	                        IF "Data_ARS_Receive".Receive[1] OR "Data_ARS_Receive".Receive[3]
+	                        THEN
+	                       
+	                            
+	                            "Data_Internal_Flag_and_Alarm"."Flag[28]_PrcBckgrndR".Enable_3 := TRUE;
+	                            "Data_Internal_Flag_and_Alarm"."Flag[29]_PrcBckgrndR1".Enable_3 := TRUE;
+	                            "Data_Internal_Flag_and_Alarm"."Flag[28]_PrcBckgrndR".Trigger := TRUE;
+	                            "Data_Internal_Flag_and_Alarm"."Flag[29]_PrcBckgrndR1".Trigger := TRUE;
+	                            
+	                            "Data_Analog_Alarm"."AI5_2_V_LOW_PROCESS_CYL_PT1-R_F".Enable_3 := TRUE;
+	                            "Data_Analog_Alarm"."AI6_5_V_LOW_PROCESS_DEL_PT2-R_F".Enable_3 := TRUE;
+	                            "Data_Analog_Alarm"."AI5_1_LOW_PROCESS_CYL_PT1-R_F".Enable_3 := TRUE;
+	                            "Data_Analog_Alarm"."AI6_1_HIGH_PROCESS_DEL_PT2-R_F".Enable_3 := TRUE;
+	                            "Data_Analog_Alarm"."AI6_2_LOW_PROCESS_DEL_PT2-R_F".Enable_3 := TRUE;
+	                            "Data_Analog_Alarm"."AI6_7_V_HIGH_PROCESS_DEL_PT2-R_S".Enable_3 := TRUE;
+	                            "Data_Analog_Alarm"."AI6_11_V_HI_PROC_DEL_USER_PT2-R_S".Enable_3 := TRUE;
+	                            
+	                            IF "Data_Option_Code"."OP[8]_Right Scale"
+	                            THEN
+	                                "Data_Analog_Alarm"."AI7_1_LOW_CYL_WEIGHT_SCALE-R_F".Enable_3 := TRUE;
+	                                "Data_Analog_Alarm"."AI7_2_V_LOW_CYL_WEIGHT_SCALE-R_F".Enable_3 := TRUE;
+	                            END_IF;
+	                            
+	                            IF "Data_Option_Code"."OP[37]_Gas Unav. Relay"
+	                            THEN
+	                                "Data_RelayDefault".Gas_Unavail_R.M_Status := TRUE;
+	                            END_IF;
+	                            
+	                            REGION "V29_Unav"
+	                                IF "Data_Option_Code"."OP[70]V29"
+	                                THEN
+	                                    IF "V29"
+	                                    THEN
+	                                        "Data_RelayDefault".V29_Unavail.M_Status := TRUE;
+	                                    ELSE
+	                                        "Data_RelayDefault".V29_Unavail.M_Status := FALSE;
+	                                    END_IF;
+	                                END_IF;
+	                                
+	                                IF "Data_Option_Code"."OP[71]V29-1"
+	                                THEN
+	                                    IF "V29-1"
+	                                    THEN
+	                                        "Data_RelayDefault".V29_1_Unavail.M_Status := TRUE;
+	                                    ELSE
+	                                        "Data_RelayDefault".V29_1_Unavail.M_Status := FALSE;
+	                                    END_IF;
+	                                    
+	                                END_IF;
+	                                IF "Data_Option_Code"."OP[72]V29-2"
+	                                THEN
+	                                    IF "V29-2"
+	                                    THEN
+	                                        "Data_RelayDefault".V29_2_Unavail.M_Status := TRUE;
+	                                    ELSE
+	                                        "Data_RelayDefault".V29_2_Unavail.M_Status := FALSE;
+	                                    END_IF;
+	                                    
+	                                END_IF;
+	                                IF "Data_Option_Code"."OP[73]V29-3"
+	                                THEN
+	                                    IF "V29-3"
+	                                    THEN
+	                                        "Data_RelayDefault".V29_3_Unavail.M_Status := TRUE;
+	                                    ELSE
+	                                        "Data_RelayDefault".V29_3_Unavail.M_Status := FALSE;
+	                                    END_IF;
+	                                    
+	                                END_IF;
+	                            END_REGION
+	                            
+	                            IF "Data_Option_Code"."OP[44]_PT-9"
+	                            THEN
+	                                "Data_Analog_Alarm".AI12_1_LOW_PRESSURE_PT9_F.Enable_3 := TRUE;
+	                            END_IF;
+	                        END_IF;
+	                        
+	                        
+	                        
+	                    END_REGION
+	                    
+	                    "After ARS_Enable Alarms" := FALSE;
+	                END_REGION
+	            END_IF;
+	        END_IF;
+	
+	        
+	        
+	    END_REGION
+	
+	    
+	    
+	    
+	    
+	    
+	    
+	    
+	    
+	END_REGION
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+END_FUNCTION_BLOCK
+

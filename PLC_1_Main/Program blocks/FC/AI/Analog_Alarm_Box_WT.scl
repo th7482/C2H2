@@ -1,0 +1,93 @@
+﻿FUNCTION "Analog_Alarm_Box_WT" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      AI_Display : DInt;
+      Map_Source : Array[0..3] of Int;
+   END_VAR
+
+   VAR_IN_OUT 
+      InOut_1 : "Analog Alarm Data type";
+   END_VAR
+
+   VAR_TEMP 
+      "Alarm_Not use" : Bool;
+      Timer_start : Bool;
+      Timer_trigger : Bool;
+      Map_Dest : Array[0..3] of Int;
+   END_VAR
+
+
+BEGIN
+	IF #InOut_1."Alarm Condition" = 0       //LOW
+	THEN
+	    IF #AI_Display < INT_TO_DINT(#InOut_1."Alarm Setpoint"*10) //Setpoint *10為了HMI 小數點2位 
+	        AND (#InOut_1.Enable_1 = TRUE
+	        OR #InOut_1.Enable_2 = TRUE
+	        OR #InOut_1.Enable_3 = TRUE
+	        OR #InOut_1.Enable_4 = TRUE)
+	    THEN
+	        #Timer_start := TRUE;
+	    ELSE
+	        #Timer_start := FALSE;
+	    END_IF;
+	    #"Alarm_Not use" := FALSE;
+	ELSIF #InOut_1."Alarm Condition" = 1       //HIGH
+	THEN
+	    IF #AI_Display > INT_TO_DINT(#InOut_1."Alarm Setpoint"*10)//Setpoint *10為了HMI 小數點2位 
+	        AND (#InOut_1.Enable_1 = TRUE
+	        OR #InOut_1.Enable_2 = TRUE
+	        OR #InOut_1.Enable_3 = TRUE
+	        OR #InOut_1.Enable_4 = TRUE)
+	    THEN
+	        #Timer_start := TRUE;
+	    ELSE
+	        #Timer_start := FALSE;
+	    END_IF;
+	    #"Alarm_Not use" := FALSE;
+	ELSIF #InOut_1."Alarm Condition" = 2
+	THEN
+	    #"Alarm_Not use" := TRUE;
+	END_IF;
+	#InOut_1.Timer.TON(IN := #Timer_start,
+	                   PT := DINT_TO_TIME(INT_TO_DINT(#InOut_1."Delay Time") * 1000),
+	                   Q => #Timer_trigger);
+	IF #"Alarm_Not use" = FALSE
+	THEN
+	    IF #Timer_trigger = TRUE
+	    THEN
+	        IF #InOut_1."Alarm Type" = 0    //SD Alarm    
+	        THEN
+	            #InOut_1.SD_AL := TRUE;
+	        ELSIF #InOut_1."Alarm Type" = 1    //FT Alarm    
+	        THEN
+	            #InOut_1.FT_AL := TRUE;
+	        ELSIF #InOut_1."Alarm Type" = 2    //NL Alarm
+	        THEN
+	            #InOut_1.NL_AL := TRUE;
+	        END_IF;
+	    ELSE
+	        #InOut_1.NL_AL := FALSE;
+	    END_IF;
+	ELSE
+	    #InOut_1.SD_AL := FALSE;
+	    #InOut_1.FT_AL := FALSE;
+	    #InOut_1.NL_AL := FALSE;
+	END_IF;
+	
+	
+	MOVE_BLK(IN := #Map_Source[0],
+	         COUNT := 4,
+	         OUT => #Map_Dest[0]);
+	
+	
+	
+	#InOut_1."Alarm Condition" := #Map_Dest[0];
+	#InOut_1."Alarm Type" := #Map_Dest[1];
+	#InOut_1."Delay Time" := #Map_Dest[2];
+	#InOut_1."Alarm Setpoint" := #Map_Dest[3];
+	
+	
+	
+END_FUNCTION
+

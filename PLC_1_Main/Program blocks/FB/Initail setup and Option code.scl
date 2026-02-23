@@ -1,0 +1,423 @@
+﻿FUNCTION_BLOCK "Initail setup and Option code"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+
+BEGIN
+	IF "Data_ModBusData"."MB[775].2_OPTION_WRITE"
+	THEN
+	    "Alarm_Delay_ON" := FALSE;
+	    "PW ON_Alarm delay" := FALSE;
+	    REGION OP SET FUNCTION
+	        // Statement section REGION
+	        // 
+	        
+	        IF "Data_Option_Code"."OP[31]_HeatTrace"
+	        THEN
+	            "Data_ModBusData"."MB[1253]_HeatTrace_L_SV" := 300;
+	            "Data_ModBusData"."MB[1254]_HeatTrace_R_SV" := 300;
+	        END_IF;
+	        IF "Data_Option_Code"."OP[48]_InletHeater"
+	        THEN
+	            "Data_ModBusData"."MB[1255]_InletHeater_SV" := 500;
+	        END_IF;
+	        
+	        IF "Data_Option_Code"."OP[22]_Exhaust" = FALSE
+	        THEN
+	            "Data_ModBusData"."MB[176]_Low_Exhaust_R_Condition" := 2;
+	            "Data_ModBusData"."MB[136]_Low_Exhaust_L_Condition" := 2;
+	        END_IF;
+	        
+	        IF "Data_Option_Code"."OP[16]_DualEnclosure" = FALSE
+	        THEN
+	            "Data_ModBusData"."MB[176]_Low_Exhaust_R_Condition" := 2;
+	            "Data_ModBusData"."MB[166]_Uvir_Fault_R_Condition" := 2;
+	            "Data_ModBusData"."MB[171]_High_Temperature_R_Condition" := 2;
+	            "Data_ModBusData"."MB[181]_Flame_Detect_R_Condition" := 2;
+	            "Data_ModBusData"."MB[216]_SMOKE_Detect_R_Condition" := 2;
+	            
+	        END_IF;
+	        
+	        IF "Data_Option_Code"."OP[9]_HPLeakPanel"
+	        THEN
+	            "Data_Option_Code"."OP[12]_valve10" := TRUE;
+	            "Data_Option_Code"."OP[13]_Valve11" := TRUE;
+	        ELSE
+	            
+	            "Data_Analog_Alarm"."AI1_6_LOW_HP_PURGE_PT1-L_F"."Alarm Type" := 2;
+	            "Data_Analog_Alarm"."AI1_10_HIGH_HP_PURGE_PT1-L_F"."Alarm Type" := 2;
+	            "Data_Analog_Alarm"."AI5_6_LOW HP PURGE PT1-R_F"."Alarm Type" := 2;
+	            "Data_Analog_Alarm"."AI5_10_HIGH_HP_PURGE_PT1-R_F"."Alarm Type" := 2;
+	        END_IF;
+	        
+	        IF "Data_Option_Code"."OP[15]_Vent Switch" = FALSE
+	        THEN
+	            "Data_ModBusData"."MB[106]_VENT_UNAVAILABLE_Condition" := 2;
+	        END_IF;
+	        
+	        IF "Data_Option_Code"."OP[19]_TemperatureSwitch" = FALSE
+	        THEN
+	            "Data_ModBusData"."MB[146]_High_Temperature_L_Condition" := 2;
+	            "Data_ModBusData"."MB[171]_High_Temperature_R_Condition" := 2;
+	        END_IF;
+	        
+	        
+	        
+	        IF "Data_Option_Code"."OP[18]_UVIR" = FALSE
+	        THEN
+	            "Data_ModBusData"."MB[141]_Uvir_Fault_L_Condition" := 2;
+	            "Data_ModBusData"."MB[151]_Flame_Detect_L_Condition" := 2;
+	            
+	            "Data_ModBusData"."MB[166]_Uvir_Fault_R_Condition" := 2;
+	            "Data_ModBusData"."MB[181]_Flame_Detect_R_Condition" := 2;
+	        END_IF;
+	        
+	        IF "Data_Option_Code"."OP[33]_Ex. Flow Sw. (LP)" = FALSE
+	        THEN
+	            "Data_ModBusData"."MB[126]_Excess_Flow_L_Condition" := 2;
+	            "Data_ModBusData"."MB[131]_Excess_Flow_R_Condition" := 2;
+	        END_IF;
+	        
+	        
+	        IF "Data_Option_Code"."OP[52]_SmokeDet" = FALSE
+	        THEN
+	            "Data_ModBusData"."MB[211]_SMOKE_Detect_L_Condition" := 2;
+	            "Data_ModBusData"."MB[216]_SMOKE_Detect_R_Condition" := 2;
+	        END_IF;
+	        
+	        IF "Data_Option_Code"."OP[41]_Redundant PS" = FALSE
+	        THEN
+	            "Data_ModBusData"."MB[206]_POWER_SUPPLY_#1_Condition" := 2;
+	        END_IF;
+	        
+	        IF "Data_Option_Code"."OP[59]PT10" = FALSE
+	        THEN
+	            "Data_ModBusData".MB_AI20_1[0] := 2;
+	            "Data_ModBusData".MB_AI20_2[0] := 2;
+	            "Data_ModBusData".MB_AI21_1[0] := 2;
+	            "Data_ModBusData".MB_AI21_2[0] := 2;
+	        END_IF;
+	        
+	        
+	        IF "Data_Option_Code"."OP[60]PT11"
+	        THEN
+	            
+	            "Data_Internal_Flag_and_Alarm"."Flag[54]_LOW_VAC_PT11_L"."Alarm Type" := 2;
+	            
+	            "Data_ModBusData"."MB[1245]_Flag_54_DelayTime" := 255;
+	            "Data_Internal_Flag_and_Alarm"."Flag[55]_LOW_VAC_PT11_R"."Alarm Type" := 2;
+	            "Data_ModBusData"."MB[1246]_Flag_55_DelayTime" := 255;
+	        END_IF;
+	        
+	        
+	    END_REGION
+	    
+	    
+	    "Data_ModBusData"."MB[111]_Remote_Shutdown_Condition" := 1;
+	    
+	    //**Relay defaultin itial value**//////////////////
+	    "Data_ModBusData"."MB[756].10_Hrdw_Mstr_Res_RY_Def" := TRUE;
+	    "Data_ModBusData"."MB[756].11_Fault_Alarm_Lamp_RY_Def" := TRUE;
+	    "Data_ModBusData"."MB[756].12_ShutDown_Alarm_Lamp_RY_Def" := TRUE;
+	    "Data_ModBusData"."MB[756].13_Normal_Lamp_RY_Def" := TRUE;
+	    "Data_ModBusData"."MB[756].14_Buzzer_RY_Def" := TRUE;
+	    "Data_ModBusData"."MB[756].15_Master_Valve_RY_Def" := TRUE;
+	    "Data_ModBusData"."MB[756].0_Gas_Unavail_L_RY_Def" := TRUE;
+	    "Data_ModBusData"."MB[756].1_Gas_Unavail_R_RY_Def" := TRUE;
+	    "Data_ModBusData"."MB[756].2_Shutdown_Alarm_EX_RY_Def" := TRUE;
+	    "Data_ModBusData"."MB[756].3_Fault_Alarm_EX_RY_Def" := TRUE;
+	    "Data_ModBusData"."MB[756].4_UVIR_Alarm_L_RY_Def" := TRUE;
+	    "Data_ModBusData"."MB[756].5_UVIR_Shutdown_L_RY_Def" := TRUE;
+	    "Data_ModBusData"."MB[756].6_Smoke_Detector_Reset_1_RY_Def" := TRUE;
+	    "Data_ModBusData"."MB[756].7_Inlet_Heater_On_Off_RY_Def" := TRUE;
+	    "Data_ModBusData"."MB[757].8_UVIR_Alarm_R_RY_Def" := TRUE;
+	    "Data_ModBusData"."MB[757].9_UVIR_Shutdown_R_RY_Def" := TRUE;
+	    "Data_ModBusData"."MB[757].10_HEAT_TRACE_L_RY_Def" := TRUE;
+	    "Data_ModBusData"."MB[757].11_HEAT_TRACE_R_RY_Def" := TRUE;
+	    
+	    
+	    //IternalFlg
+	    //
+	    
+	    
+	    "Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED"."Alarm Type" := 1;  //fix fault trpe
+	    
+	    "Data_Internal_Flag_and_Alarm"."Flag[10]_UVIR_FLAME_VERFY_L"."Alarm Type" := 2;  //fix SD trpe
+	    "Data_Internal_Flag_and_Alarm"."Flag[11]_UVIR_FLAME_VERFY_R"."Alarm Type" := 2;  //fix SD trpe
+	    
+	    "Data_Internal_Flag_and_Alarm"."Flag[16]_HIGH_TEMPERATURE"."Alarm Type" := 2;  //fix SD trpe
+	    "Data_Internal_Flag_and_Alarm"."Flag[17]_HIGH_TEMPERATURE_R"."Alarm Type" := 2;  //fix SD trpe
+	    
+	    
+	    "Data_Internal_Flag_and_Alarm"."Flag[22]_LOW_VACUUM_PT2_L"."Alarm Type" := 2;  //fix SD trpe
+	    "Data_Internal_Flag_and_Alarm"."Flag[69]_LOW_VACUUM_PT2_R"."Alarm Type" := 2;  //fix SD trpe
+	    
+	    "Data_Internal_Flag_and_Alarm"."Flag[23]_LOW_PRG_PRESS_PT2_L"."Alarm Type" := 2;  //fix SD trpe
+	    "Data_Internal_Flag_and_Alarm"."Flag[66]_LOW_PRG_PRESS_PT2_R"."Alarm Type" := 2;  //fix SD trpe
+	    
+	    "Data_Internal_Flag_and_Alarm"."Flag[24]_V3_NOT_ACTUATING_L"."Alarm Type" := 2;  //fix SD trpe
+	    "Data_Internal_Flag_and_Alarm"."Flag[67]_V3_NOT_ACTUATING_R"."Alarm Type" := 2; //fix SD trpe
+	    
+	    "Data_Internal_Flag_and_Alarm"."Flag[25]_LOW_VACUUM_PT1_L"."Alarm Type" := 2;  //fix SD trpe
+	    "Data_Internal_Flag_and_Alarm"."Flag[68]_LOW_VACUUM_PT1_R"."Alarm Type" := 2; //fix SD 
+	    
+	    
+	    "Data_Internal_Flag_and_Alarm"."Flag[60]_CrossoverInitiated"."Alarm Type" := 1;  //fix FT trpe
+	    
+	    IF "Data_Option_Code"."OP[15]_Vent Switch"
+	    THEN
+	        "Data_Internal_Flag_and_Alarm"."Flag[3]_VENT_UNAVAILABLE_L"."Alarm Type" := 1;
+	        "Data_Internal_Flag_and_Alarm"."Flag[4]_VENT_UNAVAILABLE_R"."Alarm Type" := 1;
+	    ELSE
+	        "Data_Internal_Flag_and_Alarm"."Flag[3]_VENT_UNAVAILABLE_L"."Alarm Type" := 0;
+	        "Data_Internal_Flag_and_Alarm"."Flag[4]_VENT_UNAVAILABLE_R"."Alarm Type" := 0;
+	    END_IF;
+	    
+	    
+	    IF "Data_Option_Code"."OP[68]Door_Open"
+	    THEN
+	        "Data_ModBusData".DI_ARRAY[1473] := 1; //type fault 
+	        "Data_ModBusData".DI_ARRAY[1476] := 1; //type fault 
+	        
+	        "Data_ModBusData".DI_ARRAY[1472] := 1; //Condi open
+	        "Data_ModBusData".DI_ARRAY[1475] := 1;//Condi open
+	    END_IF;
+	    
+	    
+	    //Iflg delay time
+	    //L
+	    
+	    "Data_Internal_Flag_and_Alarm"."Flag[22]_LOW_VACUUM_PT2_L"."Delay Time" := 255;
+	    "Data_Internal_Flag_and_Alarm"."Flag[23]_LOW_PRG_PRESS_PT2_L"."Delay Time" := 255;
+	    "Data_Internal_Flag_and_Alarm"."Flag[24]_V3_NOT_ACTUATING_L"."Delay Time" := 255;
+	    "Data_ModBusData"."MB[738]_Flag25_LoVac_PT1_Dely" := 30; //預設為30
+	    
+	    //R
+	    //
+	    "Data_Internal_Flag_and_Alarm"."Flag[69]_LOW_VACUUM_PT2_R"."Delay Time" := 255;
+	    "Data_Internal_Flag_and_Alarm"."Flag[66]_LOW_PRG_PRESS_PT2_R"."Delay Time" := 255;
+	    "Data_Internal_Flag_and_Alarm"."Flag[67]_V3_NOT_ACTUATING_R"."Delay Time" := 255;
+	    
+	    "Data_ModBusData"."MB[750]_Flag68_LoVac_PT1R_Dely" := 30;
+	    
+	    //Inter alarm
+	    //L
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[3]_OPERATOR_INPUT_TIME_OUT_L"."Delay Time" := 0;
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[4]_LEAK_CHECK_FAILURE_L"."Delay Time" := 0;
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[27]_OPERATOR_INPUT_TIME_OUT_R"."Delay Time" := 0;
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[28]_LEAK_CHECK_FAILURE_R"."Delay Time" := 0;
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[29]_WAIT_FOR_ALARM_TIME_OUT_R"."Delay Time" := 0;
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[5]_I/O_ERROR"."Alarm Type" := 2; //SD ALM
+	    
+	    
+	    IF "Data_Option_Code"."OP[39]_PT1_Delay_Det"
+	    THEN
+	        "Data_ModBusData".MB_AI1_3[0] := 0;
+	        "Data_ModBusData".MB_AI1_3[1] := 2;
+	        "Data_ModBusData".MB_AI1_3[2] := 3;
+	    ELSE
+	        "Data_ModBusData".MB_AI1_3[0] := 1;
+	        "Data_ModBusData".MB_AI1_3[1] := 0;
+	        "Data_ModBusData".MB_AI1_3[2] := 0;
+	    END_IF;
+	    
+	    
+	    //L/R SUB SEQ 次數同步
+	    "Data_ModBusData"."MB[520]_SubCycle_HP_R_Cycles_Set" := "Data_ModBusData"."MB[512]_SubCycle_HP_L_Cycles_Set";
+	    "Data_ModBusData"."MB[514]_SubCycle_LP_L_Cycles_Set" := "Data_ModBusData"."MB[512]_SubCycle_HP_L_Cycles_Set";
+	    "Data_ModBusData"."MB[516]_SubCycle_LP_Panel_L_Cycles_Set" := "Data_ModBusData"."MB[512]_SubCycle_HP_L_Cycles_Set";
+	    "Data_ModBusData"."MB[522]_SubCycle_LP_R_Cycles_Set" := "Data_ModBusData"."MB[514]_SubCycle_LP_L_Cycles_Set";
+	    "Data_ModBusData"."MB[524]_SubCycle_LP_Panel_R_Cycles_Set" := "Data_ModBusData"."MB[516]_SubCycle_LP_Panel_L_Cycles_Set";
+	    "Data_ModBusData"."MB[526]_SubCycle_Cond_R_Cycles_Set" := "Data_ModBusData"."MB[518]_SubCycle_Cond_L_Cycles_Set";
+	    
+	    REGION GAS TYPE & MM HEX TO CHAR
+	        // GAS TYPE
+	        "Data_ModBusData"."MB[1195]" := WORD_TO_BYTE("Data_ModBusData"."MB[1300]_Gas_Type");
+	        "Data_ModBusData"."MB[1195.5]" := WORD_TO_BYTE("Data_ModBusData"."MB[1301]_Gas_Type");
+	        "Data_ModBusData"."MB[1196]" := WORD_TO_BYTE("Data_ModBusData"."MB[1302]_Gas_Type");
+	        "Data_ModBusData"."MB[1196.5]" := WORD_TO_BYTE("Data_ModBusData"."MB[1303]_Gas_Type");
+	        "Data_ModBusData"."MB[1197]" := WORD_TO_BYTE("Data_ModBusData"."MB[1304]_Gas_Type");
+	        "Data_ModBusData"."MB[1197.5]" := WORD_TO_BYTE("Data_ModBusData"."MB[1305]_Gas_Type");
+	        "Data_ModBusData"."MB[1198]" := WORD_TO_BYTE("Data_ModBusData"."MB[1306]_Gas_Type");
+	        "Data_ModBusData"."MB[1198.5]" := WORD_TO_BYTE("Data_ModBusData"."MB[1307]_Gas_Type");
+	        "Data_ModBusData"."MB[1199]" := WORD_TO_BYTE("Data_ModBusData"."MB[1308]_Gas_Type");
+	        "Data_ModBusData"."MB[1199.5]" := WORD_TO_BYTE("Data_ModBusData"."MB[1309]_Gas_Type");
+	        
+	        
+	        //MM NUMBER
+	        
+	        "Data_ModBusData"."MB[1200]" := WORD_TO_BYTE("Data_ModBusData"."MB[1310]_MM_NUMBER");
+	        "Data_ModBusData"."MB[1200.5]" := WORD_TO_BYTE("Data_ModBusData"."MB[1311]_MM_NUMBER");
+	        "Data_ModBusData"."MB[1201]" := WORD_TO_BYTE("Data_ModBusData"."MB[1312]_MM_NUMBER");
+	        "Data_ModBusData"."MB[1201.5]" := WORD_TO_BYTE("Data_ModBusData"."MB[1313]_MM_NUMBER");
+	        "Data_ModBusData"."MB[1202]" := WORD_TO_BYTE("Data_ModBusData"."MB[1314]_MM_NUMBER");
+	        "Data_ModBusData"."MB[1202.5]" := WORD_TO_BYTE("Data_ModBusData"."MB[1315]_MM_NUMBER");
+	        "Data_ModBusData"."MB[1203]" := WORD_TO_BYTE("Data_ModBusData"."MB[1316]_MM_NUMBER");
+	        "Data_ModBusData"."MB[1203.5]" := WORD_TO_BYTE("Data_ModBusData"."MB[1317]_MM_NUMBER");
+	        "Data_ModBusData"."MB[1204]" := WORD_TO_BYTE("Data_ModBusData"."MB[1318]_MM_NUMBER");
+	        "Data_ModBusData"."MB[1204.5]" := WORD_TO_BYTE("Data_ModBusData"."MB[1319]_MM_NUMBER");
+	    END_REGION
+	    
+	    REGION Crossover Temp Alm type set
+	        // Statement section REGION
+	        // 
+	        IF "Data_Option_Code"."OP[45]_X-Logix" = FALSE
+	        THEN
+	            "Data_ModBusData".MB_AI1_2[1] := 1;
+	            "Data_ModBusData".MB_AI2_5[1] := 1;
+	            "Data_ModBusData".MB_AI3_2[1] := 1;
+	            "Data_ModBusData".MB_AI6_5[1] := 1;
+	            "Data_ModBusData".MB_AI5_2[1] := 1;
+	            "Data_ModBusData".MB_AI7_2[1] := 1;
+	            
+	        ELSE
+	            "Data_ModBusData".MB_AI1_2[1] := 0;
+	            "Data_ModBusData".MB_AI2_5[1] := 0;
+	            "Data_ModBusData".MB_AI3_2[1] := 0;
+	            "Data_ModBusData".MB_AI6_5[1] := 0;
+	            "Data_ModBusData".MB_AI5_2[1] := 0;
+	            "Data_ModBusData".MB_AI7_2[1] := 0;
+	            
+	        END_IF;
+	        REGION NXN OP
+	            // Statement section REGION
+	            IF "Data_ModBusData"."MB[765].7_OP[64]_4X4"
+	            THEN
+	                "Data_ModBusData"."MB[765].6_OP[63]_3X3" := TRUE;
+	                "Data_ModBusData"."MB[765].4_OP[61]_2X2_SCALE" := TRUE;
+	            END_IF;
+	            
+	            IF "Data_ModBusData"."MB[765].6_OP[63]_3X3"
+	            THEN
+	                "Data_ModBusData"."MB[765].4_OP[61]_2X2_SCALE" := TRUE;
+	            END_IF;
+	            
+	            
+	            
+	        END_REGION
+	        
+	        REGION 2X2 AND SCALE OPTION
+	            // Statement section REGION
+	            
+	            IF "Data_Option_Code"."OP[7]_Left Scale" AND "Data_Option_Code"."OP[8]_Right Scale" AND "Data_Option_Code"."OP[61]CYL_2X2"
+	            THEN
+	                "Data_ModBusData"."MB[1277]_ScaleR2_SCALE_Min" := "Data_ModBusData"."MB[31]_Scale_R1_SCALE_Min";
+	                "Data_ModBusData"."MB[1278]_ScaleR2_SCALE_Max" := "Data_ModBusData"."MB[32]_Scale_R1_SCALE_Max";
+	                
+	                "Data_ModBusData"."MB[1272]_ScaleL2_SCALE_Min" := "Data_ModBusData"."MB[11]_Scale_L1_SCALE_Min";
+	                "Data_ModBusData"."MB[1273]_ScaleL2_SCALE_Max" := "Data_ModBusData"."MB[12]_Scale_L1_SCALE_Max";
+	                
+	                
+	                "Data_ModBusData".MB_AI3_4[0] := 2;
+	                "Data_ModBusData".MB_AI3_4[1] := 2;
+	                "Data_ModBusData".MB_AI3_4[2] := 0;
+	                "Data_ModBusData".MB_AI3_4[3] := 0;
+	                
+	                    
+	                    "Data_ModBusData".MB_AI7_4[0] := 2;
+	                    "Data_ModBusData".MB_AI7_4[1] := 2;
+	                    "Data_ModBusData".MB_AI7_4[2] := 0;
+	                    "Data_ModBusData".MB_AI7_4[3] := 0;
+	                
+	                
+	                
+	                
+	                "Data_ModBusData".MB_AI17_1 := "Data_ModBusData".MB_AI3_1;
+	                "Data_ModBusData".MB_AI17_2 := "Data_ModBusData".MB_AI3_2;
+	                "Data_ModBusData".MB_AI17_3 := "Data_ModBusData".MB_AI3_3;
+	                "Data_ModBusData".MB_AI17_4 := "Data_ModBusData".MB_AI3_4;
+	                "Data_ModBusData".MB_AI18_1 := "Data_ModBusData".MB_AI7_1;
+	                "Data_ModBusData".MB_AI18_2 := "Data_ModBusData".MB_AI7_2;
+	                "Data_ModBusData".MB_AI18_3 := "Data_ModBusData".MB_AI7_3;
+	                "Data_ModBusData".MB_AI18_4 := "Data_ModBusData".MB_AI7_4;
+	               
+	               
+	               
+	                
+	            END_IF;
+	        END_REGION
+	        
+	        
+	        "Data_Analog_Alarm".PT1L_V_LOW_AlmType_Temp := "Data_ModBusData".MB_AI1_2[1];
+	        "Data_Analog_Alarm".PT2L_V_LOW_AlmType_Temp := "Data_ModBusData".MB_AI2_5[1];
+	        "Data_Analog_Alarm".ScaleL_V_LOW_AlmType_Temp := "Data_ModBusData".MB_AI3_2[1];
+	        
+	        "Data_Analog_Alarm".PT1R_V_LOW_AlmType_Temp := "Data_ModBusData".MB_AI6_5[1];
+	        "Data_Analog_Alarm".PT2R_V_LOW_AlmType_Temp := "Data_ModBusData".MB_AI5_2[1];
+	        "Data_Analog_Alarm".ScaleR_V_LOW_AlmType_Temp := "Data_ModBusData".MB_AI7_2[1];
+	        
+	        "Data_Analog_Alarm".ScaleL2_V_LOW_AlmType_Temp := "Data_ModBusData".MB_AI17_2[1];
+	        
+	        "Data_Analog_Alarm".ScaleR2_V_LOW_AlmType_Temp := "Data_ModBusData".MB_AI18_2[1];
+	        
+	        IF "Data_Option_Code"."OP[29]_LL Flt Alarm" = FALSE
+	        THEN
+	            "Data_ModBusData".MB_AI1_7[0] := 2;
+	            "Data_ModBusData".MB_AI2_6[0] := 2;
+	            "Data_ModBusData".MB_AI3_3[0] := 2;
+	            "Data_ModBusData".MB_AI17_2[1] := 2;
+	            
+	            "Data_ModBusData".MB_AI5_7[0] := 2;
+	            "Data_ModBusData".MB_AI6_6[0] := 2;
+	            "Data_ModBusData".MB_AI7_3[0] := 2;
+	            "Data_ModBusData".MB_AI18_2[1] := 2;
+	            
+	            
+	        END_IF;
+	        
+	        
+	        "Data_ModBusData".MB_Bool2[791].%X8 := "Data_Option_Code"."OP[29]_LL Flt Alarm";  //HMI Show bit SYNC
+	        
+	        
+	        REGION Sub Minmum set
+	            // Statement section REGION
+	            
+	            "Data_ModBusData"."MB[504]_DECAY_Leak_Test_Minmum" := "Data_ModBusData"."MB[505]_DECAY_Leak_Test_Duration_Set";
+	            
+	            "Data_ModBusData"."MB[501]_CYL_Leak_Test_Minmum" := "Data_ModBusData"."MB[502]_CYL_Leak_Test_Duration_Set";
+	            
+	            "Data_ModBusData"."MB[507]_V3_Leak_Test_Minmum" := "Data_ModBusData"."MB[508]_V3_Leak_Test_Duration_Set";
+	            
+	            "Data_ModBusData"."MB[510]_HP_Leak_Test_Minmum" := "Data_ModBusData"."MB[511]_HP_Leak_Test_Duration_Set";
+	            
+	            "Data_ModBusData"."MB[1262]_Stable_Leak_Test_Minmum" := "Data_ModBusData"."MB[1263]_Stable_Leak_Test_Duration_Set";
+	            
+	            
+	            IF "Data_Option_Code"."OP[4]_Extra_Purge" = FALSE
+	            THEN
+	                "Data_ModBusData"."MB[1320]_SubCycle_EX_Purge_L_Cycles_Set" := 0;
+	                "Data_ModBusData"."MB[1322]_SubCycle_EX_Purge_R_Cycles_Set" := 0;
+	            END_IF;
+	            
+	            IF "Data_Option_Code"."OP[9]_HPLeakPanel" = FALSE
+	            THEN
+	                "Data_ModBusData"."MB[511]_HP_Leak_Test_Duration_Set" := 0;
+	                "Data_ModBusData"."MB[1263]_Stable_Leak_Test_Duration_Set" := 0;
+	            END_IF;
+	            
+	            
+	        END_REGION
+	        
+	        "Data_ModBusData"."MB[1353]_Crossover_DelayTime" := 0;
+	        
+	        REGION "V29"
+	            // Statement section REGION
+	            "Data_ModBusData"."MB[800].4_V29_Enable" := TRUE;
+	            "Data_ModBusData"."MB[800].5_V29_1_Enable" := TRUE;
+	            "Data_ModBusData"."MB[800].6_V29_2_Enable" := TRUE;
+	            "Data_ModBusData"."MB[800].7_V29_3_Enable" := TRUE;
+	        END_REGION
+	        
+	        
+	        
+	    END_REGION
+	    
+	    "Data_ModBusData"."MB[1389]_ARS_TIME_SET" := 480;
+	
+	
+	END_IF;
+	    
+	"Data_ModBusData"."MB[1325]_PLC_Version" := 100; //C2H2 初版,由V29 G3.53 修改
+	    
+	    
+END_FUNCTION_BLOCK
+

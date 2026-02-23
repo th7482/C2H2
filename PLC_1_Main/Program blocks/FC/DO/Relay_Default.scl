@@ -1,0 +1,37 @@
+﻿FUNCTION "Relay_Default" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT 
+      "Software status" : Bool;
+      Relay_default : Bool;
+   END_VAR
+
+   VAR_OUTPUT 
+      RY_Output : Bool;
+   END_VAR
+
+
+BEGIN
+	IF #"Software status" = 1 THEN                     //software real internal output
+	    IF #Relay_default = 0 THEN          //Relay default setting; 0=DE-Ene, 1=Ene
+	        #RY_Output := 0;
+	    END_IF;
+	    IF #Relay_default = 1 THEN          //Relay default setting; 0=DE-Ene, 1=Ene
+	        #RY_Output := 1;
+	    END_IF;
+	END_IF;
+	
+	IF #"Software status" = 0 THEN                     //software real internal output
+	    IF #Relay_default = 0 THEN          //Relay default setting; 0=DE-Ene, 1=Ene
+	        #RY_Output := 1;
+	    END_IF;
+	    IF #Relay_default = 1 THEN          //Relay default setting; 0=DE-Ene, 1=Ene
+	        #RY_Output := 0;
+	    END_IF;
+	END_IF;
+	    
+	    
+	    
+	    
+END_FUNCTION
+

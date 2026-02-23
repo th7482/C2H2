@@ -1,0 +1,308 @@
+﻿FUNCTION_BLOCK "DI_IntFlg_IntAlm_Alarm"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+
+BEGIN
+	
+	
+	
+	/////IntFlag Setting//////////
+	//Ene_Den:= 1:ENG  0: DEN
+	//Alarm Type 0: NL 1: FT 2: SD  (預設NL TYPE)
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[1]_PurgeComplete_L");
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[2]_PurgeComplete_R");
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[3]_VENT_UNAVAILABLE_L");
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[4]_VENT_UNAVAILABLE_R");
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[5]_Internal_Flag_5");
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[6]_Internal_Flag_6");
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED");
+	"Data_Internal_Flag_and_Alarm"."Flag[7]_ACTION_REQUIRED"."Alarm Type" := 1;
+	
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[8]_UVIR1AlarmFlag_L");
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[9]_UVIR2AlarmFlag_R");
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[10]_UVIR_FLAME_VERFY_L");
+	
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[11]_UVIR_FLAME_VERFY_R");
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[12]_B_UDisable");
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[13]_Process_Flag_L");
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[14]_Process_Flag_R");
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[15]_Internal_Flag_15");
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[16]_HIGH_TEMPERATURE");
+	
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[17]_HIGH_TEMPERATURE_R");
+	
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[18]_V4Lock_L");
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[19]_V4Lock_R");
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[20]_V5Lock_L");
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[21]_V5Lock_R");
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=0,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[22]_LOW_VACUUM_PT2_L");
+	
+	
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=0,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[23]_LOW_PRG_PRESS_PT2_L");
+	
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=0,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[24]_V3_NOT_ACTUATING_L");
+	
+	
+	
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=0,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[25]_LOW_VACUUM_PT1_L");
+	
+	
+	"IntFlg_Alarm_Box"(Ene_Den := 0,
+	                   InOut_1 := "Data_Internal_Flag_and_Alarm"."Flag[54]_LOW_VAC_PT11_L");
+	"IntFlg_Alarm_Box"(Ene_Den := 0,
+	                   InOut_1 := "Data_Internal_Flag_and_Alarm"."Flag[55]_LOW_VAC_PT11_R");
+	
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[26]_PrcBckgrndL");
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=0,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[27]_PrcBckgrndL1");
+	
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[28]_PrcBckgrndR");
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=0,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[29]_PrcBckgrndR1");
+	
+	"IntFlg_Alarm_Box"(Ene_Den := 1,
+	                   InOut_1 := "Data_Internal_Flag_and_Alarm"."Flag[30]_Cond_L");
+	
+	"Data_Internal_Flag_and_Alarm"."Flag[30]_Cond_L"."Alarm Type" := 0;
+	"Data_Internal_Flag_and_Alarm"."Flag[31]_Cond_R"."Alarm Type" := 0;
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[31]_Cond_R");
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[32]_FirstCondPromptL");
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[33]_FirstCondPromptR");
+	"IntFlg_Alarm_Box"(Ene_Den := 1,
+	                   InOut_1 := "Data_Internal_Flag_and_Alarm"."Flag[34]_Internal_Flag_34");
+	
+	
+	
+	
+	
+	
+	
+	// "IntFlg_Alarm_Box"(Ene_Den:=0,
+	//                    InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[39]_HT1L_Hardwire");
+	
+	// "IntFlg_Alarm_Box"(Ene_Den:=0,
+	//                    InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[40]_HT2L_Hardwire");
+	
+	// "IntFlg_Alarm_Box"(Ene_Den:=0,
+	//                    InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[41]_HT1R_Hardwire");
+	
+	// "IntFlg_Alarm_Box"(Ene_Den:=0,
+	//                    InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[42]_HT2R_Hardwire");
+	
+	
+	// "IntFlg_Alarm_Box"(Ene_Den:=1,
+	//                    InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[43]_CYLHTRLeftOFF");
+	// "IntFlg_Alarm_Box"(Ene_Den:=1,
+	//                    InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[44]_CYLHTRRightOff");
+	
+	
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=0,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[52]_ARS_Occurred_L");
+	"IntFlg_Alarm_Box"(Ene_Den:=0,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[53]_ARS_Occurred_R");
+	
+	
+	
+	
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[56]_Ready_to_Xver_L");
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[57]_Ready_to_Xver_R");
+	
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=1,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[60]_CrossoverInitiated");
+	
+	
+	
+	// "IntFlg_Alarm_Box"(Ene_Den:=1,
+	//                    InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[65]_InletHeater_Hardwire");
+	
+	
+	"IntFlg_Alarm_Box"(Ene_Den:=0,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[69]_LOW_VACUUM_PT2_R");
+	"IntFlg_Alarm_Box"(Ene_Den:=0,
+	                   InOut_1:= "Data_Internal_Flag_and_Alarm"."Flag[66]_LOW_PRG_PRESS_PT2_R");
+	"IntFlg_Alarm_Box"(Ene_Den:=0,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[67]_V3_NOT_ACTUATING_R");
+	"IntFlg_Alarm_Box"(Ene_Den:=0,
+	                   InOut_1:="Data_Internal_Flag_and_Alarm"."Flag[68]_LOW_VACUUM_PT1_R");
+	
+	
+	
+	
+	REGION Internal Alarm
+	    //Internal_Alarm Setting
+	    //Alarm_Type 2: NL 1:FT 0:SD
+	    //Condition  0: Proce Line Only  1: All Proce Line
+	    //
+	    "Internal_Alarm_Box"(Alarm_Type := 0,
+	                         Cond := 1,
+	                         InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[1]_POWER_UP");
+	    
+	 
+	    
+	    "Internal_Alarm_Box"(Alarm_Type := 0,
+	                         Cond := 0,
+	                         InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[3]_OPERATOR_INPUT_TIME_OUT_L");
+	    
+	    "Internal_Alarm_Box"(Alarm_Type := 0,
+	                         Cond := 0,
+	                         InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[4]_LEAK_CHECK_FAILURE_L");
+	    
+	    
+	    
+	    
+	    // "Internal_Alarm_Box"(Alarm_Type := 0,
+	    //                      Cond := 1,
+	    //                      InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[5]_I/O_ERROR");
+	    //                      
+	    //目前抓AI overload觸發IO ERROR 在ALARM RESPONSE
+	    "IntFlg_Alarm_Box"(Ene_Den:=1,
+	                         InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[5]_I/O_ERROR");
+	   
+	    
+	    
+	    "Internal_Alarm_Box"(Alarm_Type := 1,
+	                         Cond := 1,
+	                         InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[6]_NETWORK_COMM_FAILURE");
+	  
+	    
+	    "Internal_Alarm_Box"(Alarm_Type := 0,
+	                         Cond := 0,
+	                         InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[8]_INVALID_COMMAND");
+	    
+	    "Internal_Alarm_Box"(Alarm_Type := 0,
+	                         Cond := 1,
+	                         InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[9]_TEST_GLOBAL_SHUTDOWN");
+	    
+	    "Internal_Alarm_Box"(Alarm_Type := 1,
+	                         Cond := 1,
+	                         InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[10]_TEST_GLOBAL_FAULT");
+	    
+	   
+	    
+	    "Internal_Alarm_Box"(Alarm_Type := 1,
+	                         Cond := 0,
+	                         InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[14]_IGNORED_VALVE_LOCK");
+	    
+	    "Internal_Alarm_Box"(Alarm_Type := 1,
+	                         Cond := 0,
+	                         InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[15]_IGNORED_V_AND_VLR");
+	    
+	  
+	    // ARS PLC Type換成 Flag Alm  
+	   
+	    "IntFlg_Alarm_Box"(Ene_Den := 1,
+	                       InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[18]_ARS_PLC_FAULT");
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[18]_ARS_PLC_FAULT"."Alarm Type" := 1;
+	    
+	    "Internal_Alarm_Box"(Alarm_Type := 0,
+	                         Cond := 0,
+	                         InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[20]_WAIT_FOR_ALARM_TIME_OUT_L");
+	   
+	    
+	    
+	  
+	    
+	   
+	    
+	    //給鋼瓶過期判定的alarm用 L1
+	    "IntFlg_Alarm_Box"(Ene_Den:=1,
+	                       InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[22]_Expiration date 1st notice Left source");
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[22]_Expiration date 1st notice Left source"."Alarm Type" := 1;
+	    //給鋼瓶過期判定的alarm用 L2
+	    //
+	    "IntFlg_Alarm_Box"(Ene_Den := 1,
+	                       InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[23]_Expiration date 2nd notice Left source");
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[23]_Expiration date 2nd notice Left source"."Alarm Type" := 1;
+	
+	 //給鋼瓶過期判定的alarm用 R1
+	    "IntFlg_Alarm_Box"(Ene_Den := 1,
+	                       InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[25]_Expiration date 1st notice Right source");
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[25]_Expiration date 1st notice Right source"."Alarm Type" := 1;
+	 
+	
+	    
+	    //給鋼瓶過期判定的alarm用 R2
+	    "IntFlg_Alarm_Box"(Ene_Den := 1,
+	                       InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[26]_Expiration date 2nd notice Right source");
+	    "Data_Internal_Flag_and_Alarm"."IAlarm[26]_Expiration date 2nd notice Right source"."Alarm Type" := 1;
+	  
+	    
+	    // "Internal_Alarm_Box"(Alarm_Type := 1,
+	    //                      Cond := 1,
+	    //                      InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[30]_Internal_Alarm_30");
+	    // "Internal_Alarm_Box"(Alarm_Type := 1,
+	    //                      Cond := 1,
+	    //                      InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[31]_Internal_Alarm_31");
+	    
+	  
+	    
+	    
+	    "Internal_Alarm_Box"(Alarm_Type := 0,
+	                         Cond := 0,
+	                         InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[27]_OPERATOR_INPUT_TIME_OUT_R");
+	    "Internal_Alarm_Box"(Alarm_Type := 0,
+	                         Cond := 0,
+	                         InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[28]_LEAK_CHECK_FAILURE_R");
+	    "Internal_Alarm_Box"(Alarm_Type := 0,
+	                         Cond := 0,
+	                         InOut_1 := "Data_Internal_Flag_and_Alarm"."IAlarm[29]_WAIT_FOR_ALARM_TIME_OUT_R");
+	END_REGION
+	
+	
+	
+	
+END_FUNCTION_BLOCK
+
